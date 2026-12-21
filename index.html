@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tổng hợp kiến thức HTML &amp; CSS</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --surface-alt: #f0f4fa;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --shadow: 0 18px 40px rgba(15, 23, 42, 0.16);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 80px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      padding: 36px 20px 30px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      font-size: 0.98rem;
+      opacity: 0.92;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .toolbar {
+      max-width: 1140px;
+      margin: -22px auto 26px;
+      padding: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-box {
+      flex: 1 1 260px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    main {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .section-block {
+      margin-bottom: 32px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: #0f172a;
+    }
+
+    .section-badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .topic-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      outline: none;
+    }
+
+    .topic-card:hover,
+    .topic-card:focus-visible,
+    .topic-card.is-active {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.12);
+    }
+
+    .topic-name {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+      word-break: break-word;
+    }
+
+    .topic-short {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Floating Popup */
+    .popup {
+      position: fixed;
+      z-index: 1000;
+      width: min(420px, calc(100vw - 24px));
+      background: var(--surface);
+      border: 1px solid #cbd5e1;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 18px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(6px) scale(0.98);
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .popup.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    .popup-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .popup-title {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .popup-cat {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .popup-desc {
+      font-size: 0.92rem;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .popup-note {
+      font-size: 0.84rem;
+      background: var(--warn-soft);
+      color: var(--warn);
+      border-left: 3px solid #f59e0b;
+      padding: 8px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .popup-code-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 5px;
+    }
+
+    .popup-code {
+      background: var(--code-bg);
+      color: var(--code-text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.83rem;
+      padding: 10px 12px;
+      border-radius: 10px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--muted);
+      display: none;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .section-header .section-title {
+      margin-bottom: 0;
+    }
+
+    .practice-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid #bfdbfe;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .practice-btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .practice-btn.all-done {
+      background: var(--accent-soft);
+      border-color: #99f6e4;
+      color: var(--accent);
+    }
+
+    /* Practice Modal */
+    .practice-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .practice-backdrop.open {
+      display: flex;
+    }
+
+    .practice-modal {
+      width: min(1040px, 100%);
+      max-height: 92vh;
+      background: var(--surface);
+      border-radius: 18px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .practice-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      background: #f8fafc;
+    }
+
+    .practice-top h3 {
+      font-size: 1.05rem;
+      color: #0f172a;
+    }
+
+    .practice-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ex-tab {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .ex-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .ex-tab.done:not(.active) {
+      background: var(--accent-soft);
+      border-color: #99f6e4;
+      color: var(--accent);
+    }
+
+    .close-modal {
+      border: none;
+      background: transparent;
+      font-size: 1.5rem;
+      line-height: 1;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 8px;
+    }
+
+    .close-modal:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .practice-body {
+      padding: 16px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .ex-prompt {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+
+    .ex-prompt strong {
+      display: block;
+      margin-bottom: 4px;
+      color: #1e3a8a;
+    }
+
+    .ex-hint-box {
+      display: none;
+      background: var(--warn-soft);
+      border-left: 4px solid #f59e0b;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      color: var(--warn);
+    }
+
+    .ex-hint-box.visible {
+      display: block;
+    }
+
+    .practice-workspace {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      min-height: 300px;
+    }
+
+    .pane {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .pane-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 8px 12px;
+      background: #f1f5f9;
+      color: #475569;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .code-editor {
+      flex: 1;
+      min-height: 270px;
+      width: 100%;
+      border: none;
+      resize: vertical;
+      padding: 12px;
+      background: var(--code-bg);
+      color: var(--code-text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      outline: none;
+    }
+
+    .preview-frame {
+      flex: 1;
+      min-height: 270px;
+      width: 100%;
+      border: none;
+      background: #fff;
+    }
+
+    .practice-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .action-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .check-feedback {
+      font-size: 0.88rem;
+      padding: 10px 14px;
+      border-radius: 10px;
+      display: none;
+    }
+
+    .check-feedback.pass {
+      display: block;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+
+    .check-feedback.fail {
+      display: block;
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    @media (max-width: 760px) {
+      .practice-workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      header h1 {
+        font-size: 1.5rem;
+      }
+      .toolbar {
+        margin-top: -16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Bảng tổng hợp kiến thức HTML &amp; CSS</h1>
+    <p>Trỏ chuột vào từng thẻ / khái niệm (hoặc chạm trên điện thoại) để xem popup giải thích dễ hiểu, lưu ý và ví dụ thực tế.</p>
+  </header>
+
+  <div class="toolbar">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Tìm nhanh: ví dụ form, flex, rem, position, table..." />
+    </div>
+    <div class="filters" id="filterBar"></div>
+  </div>
+
+  <main id="contentRoot"></main>
+  <div class="empty-state" id="emptyState">Không tìm thấy kiến thức nào khớp với từ khóa của bạn.</div>
+
+  <div class="popup" id="popup" role="dialog" aria-live="polite">
+    <div class="popup-header">
+      <div class="popup-title" id="popupTitle"></div>
+      <div class="popup-cat" id="popupCat"></div>
+    </div>
+    <div class="popup-desc" id="popupDesc"></div>
+    <div class="popup-note" id="popupNote"></div>
+    <div class="popup-code-label">Ví dụ minh họa</div>
+    <pre class="popup-code" id="popupCode"></pre>
+  </div>
+
+  <div class="practice-backdrop" id="practiceBackdrop" role="dialog" aria-modal="true">
+    <div class="practice-modal">
+      <div class="practice-top">
+        <div>
+          <h3 id="practiceTitle">Bài tập thực hành</h3>
+        </div>
+        <div class="practice-tabs" id="practiceTabs"></div>
+        <button class="close-modal" id="closePractice" title="Đóng">&times;</button>
+      </div>
+      <div class="practice-body">
+        <div class="ex-prompt">
+          <strong id="exTitle"></strong>
+          <div id="exDesc"></div>
+        </div>
+        <div class="ex-hint-box" id="exHintBox"></div>
+        <div class="practice-workspace">
+          <div class="pane">
+            <div class="pane-label">Code của bạn (HTML &amp; CSS)</div>
+            <textarea class="code-editor" id="codeEditor" spellcheck="false"></textarea>
+          </div>
+          <div class="pane">
+            <div class="pane-label">Kết quả xem trước</div>
+            <iframe class="preview-frame" id="previewFrame" sandbox="allow-same-origin"></iframe>
+          </div>
+        </div>
+        <div class="practice-actions">
+          <div class="action-group">
+            <button class="btn-primary" id="checkBtn">Kiểm tra kết quả</button>
+            <button class="btn-secondary" id="hintBtn">Xem gợi ý</button>
+            <button class="btn-secondary" id="solutionBtn">Xem đáp án mẫu</button>
+            <button class="btn-secondary" id="resetBtn">Làm lại</button>
+          </div>
+        </div>
+        <div class="check-feedback" id="checkFeedback"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const KNOWLEDGE_GROUPS = [
+      {
+        id: "html-basic",
+        title: "HTML Cơ bản & Cấu trúc",
+        items: [
+          {
+            name: "<!DOCTYPE html>",
+            short: "Khai báo chuẩn HTML5",
+            desc: "Luôn đặt ở dòng đầu tiên của file HTML để trình duyệt biết đây là tài liệu HTML5 và hiển thị đúng chuẩn.",
+            note: "Nếu thiếu dòng này, trình duyệt có thể rơi vào chế độ cũ (quirks mode) làm sai bố cục.",
+            code: "<!DOCTYPE html>\n<html lang=\"vi\">\n  ...\n</html>"
+          },
+          {
+            name: "<head> & <body>",
+            short: "Phần cấu hình vs phần hiển thị",
+            desc: "<head> chứa thông tin cấu hình cho trình duyệt (tiêu đề tab, bảng mã, file CSS). <body> chứa toàn bộ nội dung người dùng nhìn thấy trên trang.",
+            note: "Nội dung hiển thị luôn nằm trong <body>, không đặt trong <head>.",
+            code: "<head>\n  <meta charset=\"UTF-8\">\n  <title>Trang của tôi</title>\n</head>\n<body>\n  <h1>Xin chào</h1>\n</body>"
+          },
+          {
+            name: "<meta>",
+            short: "Khai báo UTF-8 & Viewport",
+            desc: "Thẻ rỗng đặt trong <head>. Quan trọng nhất là charset=\"UTF-8\" để hiện đúng tiếng Việt có dấu và viewport để hiển thị chuẩn trên điện thoại.",
+            note: "Thẻ rỗng nên không có thẻ đóng </meta>.",
+            code: "<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">"
+          },
+          {
+            name: "<h1> – <h6> & <p>",
+            short: "Tiêu đề và đoạn văn bản",
+            desc: "<h1> đến <h6> là các cấp tiêu đề (<h1> lớn và quan trọng nhất). <p> dùng cho một đoạn văn bản thông thường.",
+            note: "Mỗi trang nên có duy nhất một <h1> và không nhảy cóc cấp tiêu đề (vd: từ <h1> xuống thẳng <h4>).",
+            code: "<h1>Giới thiệu khóa học</h1>\n<h2>Bài 1: HTML</h2>\n<p>Học cách dựng khung trang web.</p>"
+          },
+          {
+            name: "<ul>, <ol>, <li>",
+            short: "Danh sách không/có thứ tự",
+            desc: "<ul> tạo danh sách dấu chấm tròn; <ol> tạo danh sách đánh số 1, 2, 3... Mỗi mục bên trong bắt buộc dùng thẻ <li>.",
+            note: "<ul> và <ol> chỉ nên chứa trực tiếp các thẻ <li>.",
+            code: "<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n</ul>"
+          },
+          {
+            name: "<a> & <img>",
+            short: "Liên kết và hình ảnh",
+            desc: "<a> tạo link chuyển trang bằng thuộc tính href. <img> là thẻ rỗng chèn ảnh bằng src và mô tả thay thế alt.",
+            note: "Luôn viết thuộc tính alt cho <img> để hỗ trợ người khiếm thị và hiện chữ khi ảnh bị lỗi.",
+            code: "<a href=\"https://google.com\" target=\"_blank\">Mở Google</a>\n<img src=\"anh.jpg\" alt=\"Ảnh minh họa\" width=\"300\">"
+          },
+          {
+            name: "<table>, <tr>, <th>, <td>",
+            short: "Tạo bảng dữ liệu",
+            desc: "<table> bao toàn bộ bảng; <tr> là một hàng; <th> là ô tiêu đề (chữ đậm, căn giữa); <td> là ô dữ liệu thường.",
+            note: "Dùng colspan để gộp cột ngang và rowspan để gộp hàng dọc.",
+            code: "<table>\n  <tr><th>Tên</th><th>Điểm</th></tr>\n  <tr><td>An</td><td>9.5</td></tr>\n</table>"
+          }
+        ]
+      },
+      {
+        id: "html-form",
+        title: "Form & Semantic HTML5",
+        items: [
+          {
+            name: "<form>",
+            short: "Gom dữ liệu gửi lên server",
+            desc: "Bao quanh các ô nhập liệu và nút gửi. Thuộc tính action chỉ nơi nhận dữ liệu, method chọn GET (gửi qua URL) hoặc POST (gửi ngầm trong body).",
+            note: "Dữ liệu nhạy cảm như mật khẩu luôn phải dùng method=\"POST\".",
+            code: "<form action=\"/login\" method=\"POST\">\n  ...\n</form>"
+          },
+          {
+            name: "<label> & <input>",
+            short: "Nhãn mô tả & ô nhập liệu",
+            desc: "<input> tạo ô nhập theo type (text, email, password, number, date, radio, checkbox...). <label> gắn nhãn cho ô nhập.",
+            note: "Đặt for của <label> trùng với id của <input> để bấm vào chữ cũng chọn được ô nhập.",
+            code: "<label for=\"email\">Email:</label>\n<input type=\"email\" id=\"email\" name=\"email\" required>"
+          },
+          {
+            name: "<select>, <textarea>, <button>",
+            short: "Dropdown, nhập nhiều dòng, nút bấm",
+            desc: "<select> tạo menu thả xuống chứa các <option>; <textarea> nhập văn bản dài nhiều dòng; <button> tạo nút gửi (submit) hoặc xóa (reset).",
+            note: "Giá trị gửi đi của <select> nằm trong thuộc tính value của <option>.",
+            code: "<select name=\"lop\">\n  <option value=\"k26\">K26</option>\n</select>\n<button type=\"submit\">Gửi</button>"
+          },
+          {
+            name: "<header>, <nav>, <main>, <footer>",
+            short: "Khung bố cục ngữ nghĩa chính",
+            desc: "Giúp máy tìm kiếm (SEO) và trình đọc màn hình hiểu rõ cấu trúc trang: đầu trang (<header>), thanh menu (<nav>), nội dung chính (<main>), chân trang (<footer>).",
+            note: "Mỗi trang chỉ nên có 1 thẻ <main> duy nhất.",
+            code: "<header>\n  <nav><a href=\"#\">Trang chủ</a></nav>\n</header>\n<main>Nội dung chính</main>\n<footer>Bản quyền 2026</footer>"
+          },
+          {
+            name: "<article>, <section>, <aside>",
+            short: "Phân chia khối nội dung",
+            desc: "<article> chứa một bài viết độc lập; <section> gom một chủ đề (nên có tiêu đề); <aside> chứa nội dung phụ (sidebar, gợi ý).",
+            note: "Ưu tiên dùng các thẻ ngữ nghĩa này trước khi nghĩ tới thẻ <div>.",
+            code: "<article>\n  <section>\n    <h2>Tóm tắt</h2>\n    <p>Nội dung...</p>\n  </section>\n</article>"
+          },
+          {
+            name: "<div> & <span>",
+            short: "Thẻ gom nhóm không ngữ nghĩa",
+            desc: "<div> là thẻ khối (block) dùng để gom nhóm chia bố cục; <span> là thẻ cùng dòng (inline) dùng để tô kiểu cho một đoạn chữ nhỏ.",
+            note: "Chỉ dùng khi không có thẻ Semantic HTML5 nào phù hợp.",
+            code: "<div class=\"card\">\n  Giá: <span class=\"price\">99.000đ</span>\n</div>"
+          }
+        ]
+      },
+      {
+        id: "css-basic",
+        title: "CSS Cơ bản & Selectors",
+        items: [
+          {
+            name: "3 cách nhúng CSS",
+            short: "Inline, Internal, External",
+            desc: "Inline viết trực tiếp trong thuộc tính style=\"...\"; Internal đặt trong cặp thẻ <style> ở <head>; External tách ra file .css riêng rồi nối bằng <link rel=\"stylesheet\">.",
+            note: "Thực tế luôn ưu tiên External CSS để code gọn và tái sử dụng cho nhiều trang.",
+            code: "<link rel=\"stylesheet\" href=\"style.css\">"
+          },
+          {
+            name: "Tag, .Class, #ID, *",
+            short: "Các bộ chọn CSS cơ bản",
+            desc: "Tag (p) chọn mọi thẻ cùng tên; .class chọn nhóm phần tử dùng chung kiểu; #id chọn 1 phần tử duy nhất; * chọn tất cả.",
+            note: "Nên dùng .class để viết CSS, hạn chế dùng #id vì độ ưu tiên quá cao khó ghi đè.",
+            code: ".btn { color: white; }\n#header { height: 60px; }\n* { margin: 0; }"
+          },
+          {
+            name: "Specificity (Độ ưu tiên)",
+            short: "Quy tắc thắng thua trong CSS",
+            desc: "Thứ tự mạnh dần: Thẻ (1) < Class (10) < ID (100) < Inline style (1000). Nếu bằng điểm, quy tắc viết sau sẽ thắng.",
+            note: "Tránh lạm dụng !important vì nó phá vỡ quy tắc xếp tầng và làm code rất khó sửa.",
+            code: "/* #title (100đ) thắng .heading (10đ) */\n.heading { color: blue; }\n#title { color: red; }"
+          },
+          {
+            name: "Bộ chọn kết hợp",
+            short: "A B, A > B, A, B, .a.b",
+            desc: "A B chọn B nằm trong A ở mọi cấp; A > B chỉ chọn con trực tiếp; A, B gom kiểu cho nhiều bộ chọn; .a.b chọn thẻ có đồng thời cả 2 class.",
+            note: "Giữ bộ chọn ngắn gọn (2–3 cấp) để CSS chạy nhanh và dễ đọc.",
+            code: "nav a { text-decoration: none; }\nsection > p { line-height: 1.6; }\n.btn.primary { background: blue; }"
+          },
+          {
+            name: "Biến CSS (--var & var())",
+            short: "Lưu giá trị dùng lại nhiều nơi",
+            desc: "Khai báo biến trong :root với dấu -- phía trước, sau đó gọi lại ở bất kỳ đâu bằng hàm var().",
+            note: "Rất tiện khi cần đổi màu chủ đạo của cả website chỉ bằng 1 dòng.",
+            code: ":root { --main-color: #2563eb; }\nh1 { color: var(--main-color); }"
+          },
+          {
+            name: "Typography & Color",
+            short: "color, font-*, line-height, text-*",
+            desc: "color đặt màu chữ; font-family chọn phông; font-size cỡ chữ; font-weight độ đậm (400/700); line-height giãn dòng; text-align căn lề.",
+            note: "line-height nên viết số không đơn vị (vd: 1.6) để tự nhân theo cỡ chữ hiện tại.",
+            code: "body {\n  color: #1e293b;\n  font-family: Arial, sans-serif;\n  line-height: 1.6;\n}"
+          }
+        ]
+      },
+      {
+        id: "css-box",
+        title: "Đơn vị đo & Box Model",
+        items: [
+          {
+            name: "px (Pixels)",
+            short: "Đơn vị tuyệt đối cố định",
+            desc: "Kích thước cố định theo điểm ảnh chuẩn, không tự thay đổi theo thẻ cha hay kích thước màn hình.",
+            note: "Phù hợp cho viền (border), đổ bóng, hoặc chi tiết nhỏ cần độ chính xác.",
+            code: ".card {\n  border: 1px solid #ccc;\n  border-radius: 12px;\n}"
+          },
+          {
+            name: "rem vs em",
+            short: "Đơn vị tương đối theo cỡ chữ",
+            desc: "rem tính theo font-size của thẻ gốc <html> (mặc định 16px). em tính theo font-size của chính phần tử đó (hoặc thẻ cha).",
+            note: "Nên dùng rem cho cỡ chữ và khoảng cách toàn trang vì không bị cộng dồn phức tạp như em.",
+            code: "html { font-size: 16px; }\nh1 { font-size: 2rem; } /* = 32px */"
+          },
+          {
+            name: "%, vw, vh",
+            short: "Tỷ lệ theo cha & màn hình",
+            desc: "% tính theo kích thước của thẻ cha. vw là 1% chiều rộng màn hình (viewport); vh là 1% chiều cao màn hình.",
+            note: "100vh thường dùng để làm banner mở đầu cao bằng đúng màn hình.",
+            code: ".hero {\n  width: 100%;\n  height: 100vh;\n}"
+          },
+          {
+            name: "padding, border, margin",
+            short: "3 lớp của mô hình hộp (Box Model)",
+            desc: "padding là khoảng đệm bên trong (giữa chữ và viền); border là đường viền; margin là khoảng cách đẩy các phần tử khác ra xa ở bên ngoài.",
+            note: "margin: 0 auto; giúp căn giữa một khối có width cố định theo chiều ngang.",
+            code: ".box {\n  padding: 16px;\n  border: 2px solid #2563eb;\n  margin: 20px auto;\n}"
+          },
+          {
+            name: "box-sizing: border-box",
+            short: "Giữ cố định kích thước hộp",
+            desc: "Mặc định (content-box), thêm padding và border sẽ làm hộp bị phình to hơn width. Đặt border-box để width/height bao gồm luôn padding và border.",
+            note: "Nên đặt * { box-sizing: border-box; } ngay đầu file CSS.",
+            code: "* {\n  box-sizing: border-box;\n}"
+          }
+        ]
+      },
+      {
+        id: "css-pos",
+        title: "Position, Pseudo & Background",
+        items: [
+          {
+            name: "position: relative & absolute",
+            short: "Định vị phần tử tự do",
+            desc: "relative dịch chuyển nhẹ so với vị trí gốc. absolute tách khỏi luồng chuẩn và bám vào phần tử cha gần nhất có position khác static.",
+            note: "Mẹo kinh điển: Cha đặt position: relative; Con đặt position: absolute; rồi căn bằng top/right/bottom/left.",
+            code: ".card { position: relative; }\n.badge {\n  position: absolute;\n  top: 8px; right: 8px;\n}"
+          },
+          {
+            name: "position: fixed & sticky",
+            short: "Cố định khi cuộn trang",
+            desc: "fixed ghim chặt vào khung nhìn trình duyệt (luôn đứng yên khi cuộn). sticky bình thường trôi theo trang, tới ngưỡng top sẽ dính lại.",
+            note: "fixed thường dùng cho nút Back-to-top hoặc Header cố định.",
+            code: ".navbar {\n  position: sticky;\n  top: 0;\n}"
+          },
+          {
+            name: "Pseudo-classes (:hover...)",
+            short: "Lớp giả theo trạng thái",
+            desc: "Áp dụng CSS khi phần tử rơi vào trạng thái đặc biệt như rê chuột (:hover), đang bấm (:active), đang focus (:focus), con đầu tiên (:first-child).",
+            note: "Dùng :hover kết hợp transition để tạo hiệu ứng mượt mà.",
+            code: ".btn:hover {\n  background-color: #1d4ed8;\n}"
+          },
+          {
+            name: "Pseudo-elements (::before, ::after)",
+            short: "Tạo phần tử giả bằng CSS",
+            desc: "Chèn thêm nội dung trang trí trước (::before) hoặc sau (::after) nội dung thật của thẻ mà không cần sửa HTML.",
+            note: "Bắt buộc phải có thuộc tính content: \"\"; thì ::before / ::after mới hiện ra.",
+            code: ".hot::after {\n  content: \" NEW\";\n  color: red;\n}"
+          },
+          {
+            name: "Background CSS",
+            short: "image, size, position",
+            desc: "background-image chèn ảnh nền; background-size: cover phủ kín khung; background-position: center căn giữa ảnh nền.",
+            note: "Có thể viết gộp bằng shorthand: background: url(...) center/cover no-repeat;",
+            code: ".banner {\n  background: url(\"bg.jpg\") center / cover no-repeat;\n}"
+          }
+        ]
+      },
+      {
+        id: "css-layout",
+        title: "Flexbox, BEM & Responsive",
+        items: [
+          {
+            name: "display: flex",
+            short: "Bật bố cục Flexbox",
+            desc: "Đặt lên thẻ cha để sắp xếp các thẻ con nằm ngang (hoặc dọc) linh hoạt, dễ căn giữa và chia khoảng cách.",
+            note: "Mặc định flex-direction là row (nằm ngang từ trái sang phải).",
+            code: ".row {\n  display: flex;\n  gap: 16px;\n}"
+          },
+          {
+            name: "justify-content & align-items",
+            short: "Căn chỉnh trục chính & trục phụ",
+            desc: "justify-content căn dọc theo trục chính (thường là ngang: center, space-between). align-items căn theo trục vuông góc (thường là dọc: center).",
+            note: "Combo căn giữa hoàn hảo: display: flex; justify-content: center; align-items: center;",
+            code: ".center-box {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}"
+          },
+          {
+            name: "flex-wrap: wrap",
+            short: "Tự xuống dòng khi hết chỗ",
+            desc: "Cho phép các thẻ con trong Flexbox tự động rớt xuống hàng mới khi chiều rộng màn hình không đủ chứa.",
+            note: "Rất hữu ích khi làm lưới danh sách sản phẩm hoặc thẻ bài viết.",
+            code: ".list {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px;\n}"
+          },
+          {
+            name: "Chuẩn BEM",
+            short: "Block__Element--Modifier",
+            desc: "Quy ước đặt tên class: Block (khối lớn), __Element (thành phần con bên trong), --Modifier (biến thể màu sắc/kích thước).",
+            note: "Giúp tên class rõ nghĩa, không bao giờ bị trùng lặp CSS ở dự án lớn.",
+            code: "<button class=\"btn btn--primary\">\n  <span class=\"btn__icon\">★</span> Lưu\n</button>"
+          },
+          {
+            name: "@media queries",
+            short: "Responsive theo kích thước màn hình",
+            desc: "Viết CSS riêng áp dụng khi màn hình đạt điều kiện chiều rộng (vd: điện thoại <= 740px, tablet <= 1023px).",
+            note: "Thường kết hợp với thẻ <meta name=\"viewport\"> để chạy đúng trên di động.",
+            code: "@media (max-width: 740px) {\n  .grid { grid-template-columns: 1fr; }\n}"
+          }
+        ]
+      },
+      {
+        id: "modern-web",
+        title: "HTML & CSS Hiện đại (Mới)",
+        items: [
+          {
+            name: "display: grid",
+            short: "Bố cục lưới 2 chiều (hàng & cột)",
+            desc: "Cho phép chia trang thành các hàng và cột cùng lúc rất gọn, thay cho việc lồng nhiều tầng Flexbox.",
+            note: "Dùng đơn vị fr (phân số) và repeat(auto-fit, minmax(...)) để tự động chia cột Responsive.",
+            code: ".grid {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 16px;\n}"
+          },
+          {
+            name: "CSS Nesting",
+            short: "Viết CSS lồng nhau trực tiếp",
+            desc: "Trình duyệt hiện đại cho phép viết bộ chọn con lồng trực tiếp bên trong bộ chọn cha mà không cần cài Sass/SCSS.",
+            note: "Dùng dấu & để đại diện cho bộ chọn cha (rất tiện cho :hover hoặc modifier).",
+            code: ".card {\n  padding: 16px;\n  & h2 { font-size: 1.2rem; }\n  &:hover { border-color: #2563eb; }\n}"
+          },
+          {
+            name: ":has() Selector",
+            short: "Chọn thẻ cha dựa theo thẻ con",
+            desc: "Giúp CSS tự đổi kiểu của thẻ cha nếu bên trong nó có chứa một thẻ con hoặc trạng thái cụ thể (vd: checkbox đang được tick).",
+            note: "Trước đây việc này bắt buộc phải dùng JavaScript, nay chỉ cần 1 dòng CSS.",
+            code: ".card:has(input:checked) {\n  border-color: #2563eb;\n  background: #eff6ff;\n}"
+          },
+          {
+            name: "@container",
+            short: "Responsive theo kích thước thẻ cha",
+            desc: "Thay vì đo toàn bộ màn hình như @media, @container giúp một khối tự đổi bố cục dựa trên độ rộng của khung chứa nó.",
+            note: "Rất hữu ích khi cùng một thẻ Card nhưng lúc đặt ở sidebar hẹp, lúc đặt ở vùng nội dung rộng.",
+            code: ".wrapper { container-type: inline-size; }\n@container (max-width: 400px) {\n  .card { flex-direction: column; }\n}"
+          },
+          {
+            name: "dvh, svh, lvh",
+            short: "Đơn vị chiều cao màn hình động",
+            desc: "Thay thế 100vh trên điện thoại: dvh tự co giãn theo thanh địa chỉ trình duyệt khi người dùng cuộn trang.",
+            note: "Giúp phần chân trang hoặc nút bấm dưới cùng không bị thanh công cụ trình duyệt di động che mất.",
+            code: ".full-screen {\n  min-height: 100dvh;\n}"
+          },
+          {
+            name: "clamp(min, val, max)",
+            short: "Kích thước co giãn có giới hạn",
+            desc: "Cho phép cỡ chữ hoặc khoảng cách tự to/nhỏ theo màn hình nhưng luôn nằm trong khoảng chặn dưới (min) và chặn trên (max).",
+            note: "Giúp chữ tự đẹp trên cả điện thoại lẫn màn hình lớn mà không cần viết nhiều @media.",
+            code: "h1 {\n  font-size: clamp(1.5rem, 4vw, 2.5rem);\n}"
+          },
+          {
+            name: "<dialog>",
+            short: "Tạo Modal/Popup chuẩn HTML5",
+            desc: "Thẻ HTML5 chuyên dụng để làm hộp thoại bật lên, có sẵn lớp nền mờ (::backdrop) và tự hỗ trợ nhấn phím ESC để đóng.",
+            note: "Gọn nhẹ và chuẩn trợ năng hơn hẳn việc tự chế modal bằng <div>.",
+            code: "<dialog id=\"myModal\">\n  <p>Thông báo mới!</p>\n</dialog>\n<button onclick=\"myModal.showModal()\">Mở popup</button>"
+          }
+        ]
+      }
+    ];
+
+    const filterBar = document.getElementById("filterBar");
+    const contentRoot = document.getElementById("contentRoot");
+    const searchInput = document.getElementById("searchInput");
+    const emptyState = document.getElementById("emptyState");
+
+    const popup = document.getElementById("popup");
+    const popupTitle = document.getElementById("popupTitle");
+    const popupCat = document.getElementById("popupCat");
+    const popupDesc = document.getElementById("popupDesc");
+    const popupNote = document.getElementById("popupNote");
+    const popupCode = document.getElementById("popupCode");
+
+    let activeGroup = "all";
+    let hideTimer = null;
+    let currentCard = null;
+
+    function renderFilters() {
+      const allBtn = createFilterBtn("all", "Tất cả");
+      filterBar.appendChild(allBtn);
+      KNOWLEDGE_GROUPS.forEach((g) => {
+        filterBar.appendChild(createFilterBtn(g.id, g.title));
+      });
+    }
+
+    function createFilterBtn(id, label) {
+      const btn = document.createElement("button");
+      btn.className = "filter-btn" + (id === activeGroup ? " active" : "");
+      btn.textContent = label;
+      btn.addEventListener("click", () => {
+        activeGroup = id;
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderContent();
+      });
+      return btn;
+    }
+
+    function renderContent() {
+      const keyword = searchInput.value.trim().toLowerCase();
+      contentRoot.innerHTML = "";
+      let totalVisible = 0;
+
+      KNOWLEDGE_GROUPS.forEach((group) => {
+        if (activeGroup !== "all" && activeGroup !== group.id) return;
+
+        const matched = group.items.filter((item) => {
+          if (!keyword) return true;
+          return (
+            item.name.toLowerCase().includes(keyword) ||
+            item.short.toLowerCase().includes(keyword) ||
+            item.desc.toLowerCase().includes(keyword)
+          );
+        });
+
+        if (matched.length === 0) return;
+        totalVisible += matched.length;
+
+        const section = document.createElement("section");
+        section.className = "section-block";
+
+        const header = document.createElement("div");
+        header.className = "section-header";
+
+        const title = document.createElement("h2");
+        title.className = "section-title";
+        title.innerHTML = `${group.title} <span class="section-badge">${matched.length} mục</span>`;
+        header.appendChild(title);
+
+        const groupExercises = EXERCISES[group.id] || [];
+        if (groupExercises.length > 0) {
+          const doneCount = groupExercises.filter((ex) => solvedMap[ex.id]).length;
+          const pBtn = document.createElement("button");
+          pBtn.className = "practice-btn" + (doneCount === groupExercises.length ? " all-done" : "");
+          pBtn.textContent =
+            doneCount === groupExercises.length
+              ? `✓ Bài tập (${doneCount}/${groupExercises.length})`
+              : `💻 Bài tập thực hành (${doneCount}/${groupExercises.length})`;
+          pBtn.addEventListener("click", () => openPractice(group));
+          header.appendChild(pBtn);
+        }
+
+        section.appendChild(header);
+
+        const grid = document.createElement("div");
+        grid.className = "grid";
+
+        matched.forEach((item) => {
+          const card = document.createElement("div");
+          card.className = "topic-card";
+          card.tabIndex = 0;
+
+          const nameEl = document.createElement("div");
+          nameEl.className = "topic-name";
+          nameEl.textContent = item.name;
+
+          const shortEl = document.createElement("div");
+          shortEl.className = "topic-short";
+          shortEl.textContent = item.short;
+
+          card.appendChild(nameEl);
+          card.appendChild(shortEl);
+
+          card.addEventListener("mouseenter", () => showPopup(card, item, group.title));
+          card.addEventListener("mouseleave", scheduleHide);
+          card.addEventListener("focus", () => showPopup(card, item, group.title));
+          card.addEventListener("blur", scheduleHide);
+          card.addEventListener("click", (e) => {
+            e.stopPropagation();
+            showPopup(card, item, group.title);
+          });
+
+          grid.appendChild(card);
+        });
+
+        section.appendChild(grid);
+        contentRoot.appendChild(section);
+      });
+
+      emptyState.style.display = totalVisible === 0 ? "block" : "none";
+    }
+
+    function showPopup(card, item, groupTitle) {
+      clearTimeout(hideTimer);
+      if (currentCard) currentCard.classList.remove("is-active");
+      currentCard = card;
+      card.classList.add("is-active");
+
+      popupTitle.textContent = item.name;
+      popupCat.textContent = groupTitle;
+      popupDesc.textContent = item.desc;
+      popupNote.textContent = "Lưu ý: " + item.note;
+      popupCode.textContent = item.code;
+
+      popup.classList.add("visible");
+      positionPopup(card);
+    }
+
+    function positionPopup(card) {
+      const rect = card.getBoundingClientRect();
+      const popRect = popup.getBoundingClientRect();
+      const margin = 12;
+
+      let left = rect.left;
+      if (left + popRect.width > window.innerWidth - margin) {
+        left = window.innerWidth - popRect.width - margin;
+      }
+      if (left < margin) left = margin;
+
+      let top = rect.bottom + 10;
+      if (top + popRect.height > window.innerHeight - margin) {
+        const aboveTop = rect.top - popRect.height - 10;
+        top = aboveTop >= margin ? aboveTop : Math.max(margin, window.innerHeight - popRect.height - margin);
+      }
+
+      popup.style.left = left + "px";
+      popup.style.top = top + "px";
+    }
+
+    function scheduleHide() {
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(() => {
+        popup.classList.remove("visible");
+        if (currentCard) {
+          currentCard.classList.remove("is-active");
+          currentCard = null;
+        }
+      }, 150);
+    }
+
+    popup.addEventListener("mouseenter", () => clearTimeout(hideTimer));
+    popup.addEventListener("mouseleave", scheduleHide);
+    document.addEventListener("click", () => {
+      popup.classList.remove("visible");
+      if (currentCard) {
+        currentCard.classList.remove("is-active");
+        currentCard = null;
+      }
+    });
+    window.addEventListener("scroll", () => {
+      if (popup.classList.contains("visible") && currentCard) {
+        positionPopup(currentCard);
+      }
+    }, { passive: true });
+
+    searchInput.addEventListener("input", renderContent);
+
+    const EXERCISES = {
+      "html-basic": [
+        {
+          id: "hb-1",
+          title: "Bài 1: Thẻ giới thiệu bản thân",
+          desc: "Tạo 1 tiêu đề <h1>, 1 đoạn mô tả <p>, 1 danh sách <ul> có ít nhất 2 thẻ <li>, và 1 link <a> mở tab mới (target=\"_blank\").",
+          hint: "Dùng <h1>Tên</h1>, <p>Mô tả</p>, <ul><li>...</li><li>...</li></ul> và <a href=\"https://google.com\" target=\"_blank\">Link</a>.",
+          starter: "<!-- Viết code HTML của bạn bên dưới -->\n<h1></h1>\n<p></p>\n",
+          solution: "<h1>Nguyễn Văn An</h1>\n<p>Mình đang học lập trình web cơ bản.</p>\n<ul>\n  <li>Thích viết HTML &amp; CSS</li>\n  <li>Thích đọc sách</li>\n</ul>\n<a href=\"https://google.com\" target=\"_blank\">Tìm hiểu thêm</a>",
+          check: (doc) => {
+            const h1 = doc.querySelector("h1");
+            const p = doc.querySelector("p");
+            const lis = doc.querySelectorAll("ul li");
+            const a = doc.querySelector("a[href][target='_blank']");
+            if (!h1 || !h1.textContent.trim()) return "Cần có thẻ <h1> có nội dung chữ.";
+            if (!p || !p.textContent.trim()) return "Cần có thẻ <p> có nội dung chữ.";
+            if (lis.length < 2) return "Cần có <ul> chứa ít nhất 2 thẻ <li>.";
+            if (!a) return "Cần có thẻ <a> có thuộc tính href và target=\"_blank\".";
+            return null;
+          }
+        },
+        {
+          id: "hb-2",
+          title: "Bài 2: Tạo bảng điểm 2 cột",
+          desc: "Tạo 1 bảng <table> có ít nhất 2 hàng <tr>: hàng đầu dùng <th> (tiêu đề), hàng thứ hai dùng <td> (dữ liệu).",
+          hint: "Cấu trúc: <table><tr><th>Môn</th><th>Điểm</th></tr><tr><td>HTML</td><td>10</td></tr></table>",
+          starter: "<style>\n  table, th, td { border: 1px solid #94a3b8; border-collapse: collapse; padding: 6px 12px; }\n</style>\n<table>\n  <!-- Thêm các hàng tr vào đây -->\n</table>",
+          solution: "<style>\n  table, th, td { border: 1px solid #94a3b8; border-collapse: collapse; padding: 6px 12px; }\n</style>\n<table>\n  <tr>\n    <th>Môn học</th>\n    <th>Điểm</th>\n  </tr>\n  <tr>\n    <td>HTML &amp; CSS</td>\n    <td>9.5</td>\n  </tr>\n</table>",
+          check: (doc) => {
+            const table = doc.querySelector("table");
+            if (!table) return "Chưa có thẻ <table>.";
+            const rows = table.querySelectorAll("tr");
+            if (rows.length < 2) return "Bảng cần ít nhất 2 hàng <tr>.";
+            if (table.querySelectorAll("th").length < 2) return "Hàng tiêu đề cần ít nhất 2 ô <th>.";
+            if (table.querySelectorAll("td").length < 2) return "Hàng dữ liệu cần ít nhất 2 ô <td>.";
+            return null;
+          }
+        }
+      ],
+      "html-form": [
+        {
+          id: "hf-1",
+          title: "Bài 1: Form đăng nhập chuẩn",
+          desc: "Tạo <form> chứa <label> gắn với <input type=\"email\"> (trùng for và id), 1 <input type=\"password\" required>, và nút <button type=\"submit\">.",
+          hint: "<label for=\"mail\">Email</label><input id=\"mail\" type=\"email\">",
+          starter: "<form>\n  <!-- Thêm label, input email, password và button -->\n</form>",
+          solution: "<form>\n  <div>\n    <label for=\"user-email\">Email:</label><br>\n    <input type=\"email\" id=\"user-email\" required>\n  </div>\n  <div style=\"margin-top:8px\">\n    <label for=\"user-pass\">Mật khẩu:</label><br>\n    <input type=\"password\" id=\"user-pass\" required>\n  </div>\n  <button type=\"submit\" style=\"margin-top:10px\">Đăng nhập</button>\n</form>",
+          check: (doc) => {
+            const form = doc.querySelector("form");
+            if (!form) return "Cần bọc tất cả trong thẻ <form>.";
+            const email = form.querySelector("input[type='email']");
+            if (!email || !email.id) return "Cần <input type=\"email\"> có thuộc tính id.";
+            const label = form.querySelector(`label[for="${email.id}"]`);
+            if (!label) return `Cần thẻ <label for="${email.id}"> khớp với id của ô email.`;
+            const pass = form.querySelector("input[type='password'][required]");
+            if (!pass) return "Cần <input type=\"password\" required>.";
+            const btn = form.querySelector("button[type='submit']");
+            if (!btn) return "Cần nút <button type=\"submit\">.";
+            return null;
+          }
+        },
+        {
+          id: "hf-2",
+          title: "Bài 2: Khung trang Semantic HTML5",
+          desc: "Dựng khung trang web chuẩn ngữ nghĩa gồm đủ 4 thẻ: <header> (chứa <nav>), <main>, và <footer>.",
+          hint: "Đặt <nav> bên trong <header>, sau đó tới <main> và <footer>.",
+          starter: "<!-- Dựng khung Semantic HTML5 -->\n",
+          solution: "<header>\n  <h2>Blog Công Nghệ</h2>\n  <nav><a href=\"#\">Trang chủ</a> | <a href=\"#\">Bài viết</a></nav>\n</header>\n<main>\n  <article>\n    <h3>Bài viết đầu tiên</h3>\n    <p>Học Semantic HTML5 rất dễ.</p>\n  </article>\n</main>\n<footer>\n  <p>&copy; 2026</p>\n</footer>",
+          check: (doc) => {
+            const header = doc.querySelector("header");
+            if (!header) return "Thiếu thẻ <header>.";
+            if (!header.querySelector("nav")) return "Bên trong <header> cần có thẻ <nav>.";
+            if (!doc.querySelector("main")) return "Thiếu thẻ <main>.";
+            if (!doc.querySelector("footer")) return "Thiếu thẻ <footer>.";
+            return null;
+          }
+        }
+      ],
+      "css-basic": [
+        {
+          id: "cb-1",
+          title: "Bài 1: Class & ID Selector",
+          desc: "Tạo nút <button class=\"btn\"> có nền xanh (#2563eb), chữ trắng (#ffffff); và đoạn <p id=\"vip\"> có chữ màu đỏ (#dc2626).",
+          hint: "Dùng .btn { background-color: #2563eb; color: #ffffff; } và #vip { color: #dc2626; }",
+          starter: "<style>\n  /* Viết CSS của bạn ở đây */\n</style>\n<button class=\"btn\">Nút bấm</button>\n<p id=\"vip\">Đoạn văn đặc biệt</p>",
+          solution: "<style>\n  .btn {\n    background-color: #2563eb;\n    color: #ffffff;\n    padding: 8px 16px;\n    border: none;\n    border-radius: 8px;\n  }\n  #vip {\n    color: #dc2626;\n    font-weight: bold;\n  }\n</style>\n<button class=\"btn\">Nút bấm</button>\n<p id=\"vip\">Đoạn văn đặc biệt</p>",
+          check: (doc, win) => {
+            const btn = doc.querySelector(".btn");
+            const vip = doc.querySelector("#vip");
+            if (!btn) return "Giữ nguyên phần tử .btn trong HTML.";
+            if (!vip) return "Giữ nguyên phần tử #vip trong HTML.";
+            const btnStyle = win.getComputedStyle(btn);
+            const vipStyle = win.getComputedStyle(vip);
+            if (btnStyle.backgroundColor !== "rgb(37, 99, 235)") return "Nút .btn cần có nền màu #2563eb.";
+            if (btnStyle.color !== "rgb(255, 255, 255)") return "Nút .btn cần có chữ màu trắng (#ffffff).";
+            if (vipStyle.color !== "rgb(220, 38, 38)") return "Đoạn #vip cần có chữ màu đỏ (#dc2626).";
+            return null;
+          }
+        },
+        {
+          id: "cb-2",
+          title: "Bài 2: Biến CSS & Line-height",
+          desc: "Khai báo biến --brand-color trong :root, dùng var(--brand-color) làm màu chữ cho <h1>, và đặt line-height: 1.6 cho thẻ <p>.",
+          hint: ":root { --brand-color: #0f766e; } h1 { color: var(--brand-color); } p { line-height: 1.6; }",
+          starter: "<style>\n  /* Khai báo :root và style h1, p */\n</style>\n<h1>Tiêu đề trang</h1>\n<p>Đoạn văn bản mẫu để kiểm tra độ giãn dòng dễ đọc hơn.</p>",
+          solution: "<style>\n  :root {\n    --brand-color: #0f766e;\n  }\n  h1 {\n    color: var(--brand-color);\n  }\n  p {\n    line-height: 1.6;\n  }\n</style>\n<h1>Tiêu đề trang</h1>\n<p>Đoạn văn bản mẫu để kiểm tra độ giãn dòng dễ đọc hơn.</p>",
+          check: (doc, win, raw) => {
+            if (!raw.includes("--brand-color") || !raw.includes("var(--brand-color)")) {
+              return "Cần khai báo --brand-color trong :root và gọi lại bằng var(--brand-color).";
+            }
+            const p = doc.querySelector("p");
+            const pStyle = win.getComputedStyle(p);
+            const lh = parseFloat(pStyle.lineHeight);
+            const fs = parseFloat(pStyle.fontSize);
+            if (!lh || Math.abs(lh / fs - 1.6) > 0.1) {
+              return "Thẻ <p> cần có line-height: 1.6.";
+            }
+            return null;
+          }
+        }
+      ],
+      "css-box": [
+        {
+          id: "bx-1",
+          title: "Bài 1: Box Model & border-box",
+          desc: "Áp dụng box-sizing: border-box cho .card, đặt width: 220px, padding: 20px và border: 2px solid #2563eb.",
+          hint: "Khi có box-sizing: border-box, tổng chiều rộng thực tế của .card vẫn đúng 220px.",
+          starter: "<style>\n  .card {\n    /* Thêm box-sizing, width, padding, border */\n  }\n</style>\n<div class=\"card\">Hộp nội dung chuẩn</div>",
+          solution: "<style>\n  .card {\n    box-sizing: border-box;\n    width: 220px;\n    padding: 20px;\n    border: 2px solid #2563eb;\n    background: #eff6ff;\n  }\n</style>\n<div class=\"card\">Hộp nội dung chuẩn</div>",
+          check: (doc, win) => {
+            const card = doc.querySelector(".card");
+            if (!card) return "Thiếu thẻ .card.";
+            const st = win.getComputedStyle(card);
+            if (st.boxSizing !== "border-box") return ".card cần có box-sizing: border-box.";
+            if (parseFloat(st.paddingTop) !== 20) return ".card cần có padding: 20px.";
+            if (parseFloat(st.borderTopWidth) < 1) return ".card cần có border hiển thị.";
+            if (Math.round(card.getBoundingClientRect().width) !== 220) return "Tổng chiều rộng .card phải đúng 220px.";
+            return null;
+          }
+        },
+        {
+          id: "bx-2",
+          title: "Bài 2: Đơn vị rem & vh",
+          desc: "Đặt font-size: 16px cho html, đặt font-size: 2rem cho .title (tương đương 32px), và đặt height: 50vh cho .banner.",
+          hint: "2rem khi html là 16px sẽ cho ra cỡ chữ tính toán là 32px.",
+          starter: "<style>\n  /* Viết CSS cho html, .title, .banner */\n</style>\n<div class=\"banner\">\n  <h2 class=\"title\">Đơn vị tương đối</h2>\n</div>",
+          solution: "<style>\n  html { font-size: 16px; }\n  .title { font-size: 2rem; }\n  .banner {\n    height: 50vh;\n    background: #dbeafe;\n    padding: 16px;\n  }\n</style>\n<div class=\"banner\">\n  <h2 class=\"title\">Đơn vị tương đối</h2>\n</div>",
+          check: (doc, win, raw) => {
+            const title = doc.querySelector(".title");
+            if (!raw.includes("rem")) return "Hãy dùng đơn vị rem cho .title.";
+            if (!raw.includes("vh")) return "Hãy dùng đơn vị vh cho .banner.";
+            if (parseFloat(win.getComputedStyle(title).fontSize) !== 32) {
+              return "Cỡ chữ của .title cần bằng 32px (2rem khi html là 16px).";
+            }
+            return null;
+          }
+        }
+      ],
+      "css-pos": [
+        {
+          id: "ps-1",
+          title: "Bài 1: Huy hiệu góc trên phải",
+          desc: "Đặt position: relative cho .card, và đặt .badge ở góc trên bên phải bằng position: absolute, top: 8px, right: 8px.",
+          hint: "Cha là relative, con là absolute thì con sẽ bám theo khung của cha.",
+          starter: "<style>\n  .card {\n    width: 240px;\n    height: 120px;\n    background: #f1f5f9;\n    padding: 16px;\n  }\n  .badge {\n    background: #ef4444;\n    color: white;\n    padding: 2px 8px;\n    border-radius: 99px;\n    font-size: 12px;\n  }\n</style>\n<div class=\"card\">\n  Sản phẩm mới\n  <span class=\"badge\">HOT</span>\n</div>",
+          solution: "<style>\n  .card {\n    position: relative;\n    width: 240px;\n    height: 120px;\n    background: #f1f5f9;\n    padding: 16px;\n  }\n  .badge {\n    position: absolute;\n    top: 8px;\n    right: 8px;\n    background: #ef4444;\n    color: white;\n    padding: 2px 8px;\n    border-radius: 99px;\n    font-size: 12px;\n  }\n</style>\n<div class=\"card\">\n  Sản phẩm mới\n  <span class=\"badge\">HOT</span>\n</div>",
+          check: (doc, win) => {
+            const card = doc.querySelector(".card");
+            const badge = doc.querySelector(".badge");
+            if (win.getComputedStyle(card).position !== "relative") return ".card cần có position: relative.";
+            const bStyle = win.getComputedStyle(badge);
+            if (bStyle.position !== "absolute") return ".badge cần có position: absolute.";
+            if (bStyle.top !== "8px" || bStyle.right !== "8px") return ".badge cần đặt top: 8px và right: 8px.";
+            return null;
+          }
+        },
+        {
+          id: "ps-2",
+          title: "Bài 2: Lớp giả :hover & ::after",
+          desc: "Tạo hiệu ứng :hover đổi màu cho .btn và dùng ::after thêm chữ \" ★\" phía sau phần tử .tag.",
+          hint: "Nhớ rằng ::after bắt buộc phải có thuộc tính content: \" ★\";.",
+          starter: "<style>\n  .btn { padding: 8px 14px; background: #2563eb; color: #fff; border: none; }\n  /* Thêm .btn:hover và .tag::after */\n</style>\n<button class=\"btn\">Rê chuột vào tôi</button>\n<p class=\"tag\">Khóa học hay</p>",
+          solution: "<style>\n  .btn { padding: 8px 14px; background: #2563eb; color: #fff; border: none; cursor: pointer; }\n  .btn:hover { background: #1e40af; }\n  .tag::after { content: \" ★\"; color: #f59e0b; }\n</style>\n<button class=\"btn\">Rê chuột vào tôi</button>\n<p class=\"tag\">Khóa học hay</p>",
+          check: (doc, win, raw) => {
+            if (!raw.includes(":hover")) return "Cần viết quy tắc :hover cho nút.";
+            const tag = doc.querySelector(".tag");
+            const afterContent = win.getComputedStyle(tag, "::after").content;
+            if (!afterContent || afterContent === "none" || afterContent === "\"\"") {
+              return ".tag::after cần có thuộc tính content khác rỗng.";
+            }
+            return null;
+          }
+        }
+      ],
+      "css-layout": [
+        {
+          id: "fl-1",
+          title: "Bài 1: Căn giữa hoàn hảo với Flexbox",
+          desc: "Dùng display: flex, justify-content: center và align-items: center để căn hộp .item vào chính giữa khung .box.",
+          hint: "Đặt cả 3 thuộc tính Flexbox lên thẻ cha .box.",
+          starter: "<style>\n  .box {\n    width: 100%;\n    height: 180px;\n    background: #eff6ff;\n    border: 1px dashed #2563eb;\n  }\n  .item { padding: 12px 20px; background: #2563eb; color: white; border-radius: 8px; }\n</style>\n<div class=\"box\">\n  <div class=\"item\">Ở chính giữa</div>\n</div>",
+          solution: "<style>\n  .box {\n    display: flex;\n    justify-content: center;\n    align-items: center;\n    width: 100%;\n    height: 180px;\n    background: #eff6ff;\n    border: 1px dashed #2563eb;\n  }\n  .item { padding: 12px 20px; background: #2563eb; color: white; border-radius: 8px; }\n</style>\n<div class=\"box\">\n  <div class=\"item\">Ở chính giữa</div>\n</div>",
+          check: (doc, win) => {
+            const box = doc.querySelector(".box");
+            const st = win.getComputedStyle(box);
+            if (st.display !== "flex") return ".box cần có display: flex.";
+            if (st.justifyContent !== "center") return ".box cần có justify-content: center.";
+            if (st.alignItems !== "center") return ".box cần có align-items: center.";
+            return null;
+          }
+        },
+        {
+          id: "fl-2",
+          title: "Bài 2: Đặt tên chuẩn BEM & @media",
+          desc: "Tạo thẻ .card có phần tử con theo chuẩn BEM (.card__title) và viết 1 @media query cho màn hình nhỏ.",
+          hint: "Ví dụ: <div class=\"card\"><h3 class=\"card__title\">Tiêu đề</h3></div> và @media (max-width: 600px) { ... }",
+          starter: "<style>\n  .card { padding: 16px; background: #f8fafc; }\n  /* Thêm .card__title và @media */\n</style>\n<div class=\"card\">\n  <!-- Thêm .card__title -->\n</div>",
+          solution: "<style>\n  .card { padding: 16px; background: #f8fafc; border: 1px solid #cbd5e1; }\n  .card__title { color: #1e3a8a; margin: 0; }\n  @media (max-width: 600px) {\n    .card__title { font-size: 16px; }\n  }\n</style>\n<div class=\"card\">\n  <h3 class=\"card__title\">Thẻ chuẩn BEM</h3>\n</div>",
+          check: (doc, win, raw) => {
+            if (!doc.querySelector(".card .card__title")) return "Cần có phần tử .card__title nằm bên trong .card.";
+            if (!/@media\s*\(/.test(raw)) return "Cần viết ít nhất 1 quy tắc @media (...).";
+            return null;
+          }
+        }
+      ],
+      "modern-web": [
+        {
+          id: "mw-1",
+          title: "Bài 1: Chia 3 cột bằng CSS Grid",
+          desc: "Biến .grid thành bố cục 3 cột đều nhau bằng display: grid, grid-template-columns: repeat(3, 1fr) và gap: 12px.",
+          hint: "Đặt display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; lên .grid.",
+          starter: "<style>\n  .grid {\n    /* Thêm CSS Grid */\n  }\n  .cell { background: #dbeafe; padding: 16px; text-align: center; border-radius: 8px; }\n</style>\n<div class=\"grid\">\n  <div class=\"cell\">1</div>\n  <div class=\"cell\">2</div>\n  <div class=\"cell\">3</div>\n</div>",
+          solution: "<style>\n  .grid {\n    display: grid;\n    grid-template-columns: repeat(3, 1fr);\n    gap: 12px;\n  }\n  .cell { background: #dbeafe; padding: 16px; text-align: center; border-radius: 8px; }\n</style>\n<div class=\"grid\">\n  <div class=\"cell\">1</div>\n  <div class=\"cell\">2</div>\n  <div class=\"cell\">3</div>\n</div>",
+          check: (doc, win, raw) => {
+            const grid = doc.querySelector(".grid");
+            const st = win.getComputedStyle(grid);
+            if (st.display !== "grid") return ".grid cần có display: grid.";
+            if (!raw.includes("grid-template-columns")) return "Cần dùng grid-template-columns để chia 3 cột.";
+            if (parseFloat(st.gap) < 1 && parseFloat(st.columnGap) < 1) return "Cần thêm gap (vd: 12px) giữa các cột.";
+            return null;
+          }
+        },
+        {
+          id: "mw-2",
+          title: "Bài 2: Chọn cha bằng :has() & clamp()",
+          desc: "Dùng :has(input:checked) để đổi nền .option khi checkbox được tick, và dùng clamp() cho cỡ chữ của <h2>.",
+          hint: ".option:has(input:checked) { background: #dbeafe; } — Thử tick vào ô trong khung xem trước!",
+          starter: "<style>\n  .option { display: inline-block; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 8px; }\n  /* Thêm .option:has(input:checked) và h2 với clamp() */\n</style>\n<h2>Tiêu đề co giãn</h2>\n<label class=\"option\">\n  <input type=\"checkbox\"> Chọn mục này\n</label>",
+          solution: "<style>\n  h2 { font-size: clamp(1.2rem, 3vw, 2rem); }\n  .option { display: inline-block; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 8px; cursor: pointer; }\n  .option:has(input:checked) {\n    background: #dbeafe;\n    border-color: #2563eb;\n  }\n</style>\n<h2>Tiêu đề co giãn</h2>\n<label class=\"option\">\n  <input type=\"checkbox\"> Chọn mục này\n</label>",
+          check: (doc, win, raw) => {
+            if (!raw.includes(":has(")) return "Cần sử dụng bộ chọn :has(...) trong CSS.";
+            if (!raw.includes("clamp(")) return "Cần sử dụng hàm clamp(...) cho cỡ chữ.";
+            return null;
+          }
+        }
+      ]
+    };
+
+    const STORAGE_KEY = "html_css_knowledge_solved_v1";
+    let solvedMap = {};
+    try {
+      solvedMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    } catch (_) {
+      solvedMap = {};
+    }
+
+    const practiceBackdrop = document.getElementById("practiceBackdrop");
+    const practiceTitle = document.getElementById("practiceTitle");
+    const practiceTabs = document.getElementById("practiceTabs");
+    const closePractice = document.getElementById("closePractice");
+    const exTitle = document.getElementById("exTitle");
+    const exDesc = document.getElementById("exDesc");
+    const exHintBox = document.getElementById("exHintBox");
+    const codeEditor = document.getElementById("codeEditor");
+    const previewFrame = document.getElementById("previewFrame");
+    const checkBtn = document.getElementById("checkBtn");
+    const hintBtn = document.getElementById("hintBtn");
+    const solutionBtn = document.getElementById("solutionBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const checkFeedback = document.getElementById("checkFeedback");
+
+    let activePracticeGroup = null;
+    let activeExIndex = 0;
+
+    function openPractice(group) {
+      activePracticeGroup = group;
+      activeExIndex = 0;
+      practiceTitle.textContent = "Bài tập: " + group.title;
+      practiceBackdrop.classList.add("open");
+      renderPracticeTabs();
+      loadExercise(0);
+    }
+
+    function renderPracticeTabs() {
+      const list = EXERCISES[activePracticeGroup.id] || [];
+      practiceTabs.innerHTML = "";
+      list.forEach((ex, idx) => {
+        const btn = document.createElement("button");
+        const isDone = !!solvedMap[ex.id];
+        btn.className =
+          "ex-tab" +
+          (idx === activeExIndex ? " active" : "") +
+          (isDone ? " done" : "");
+        btn.textContent = (isDone ? "✓ " : "") + `Bài ${idx + 1}`;
+        btn.addEventListener("click", () => loadExercise(idx));
+        practiceTabs.appendChild(btn);
+      });
+    }
+
+    function loadExercise(idx) {
+      const list = EXERCISES[activePracticeGroup.id] || [];
+      activeExIndex = idx;
+      const ex = list[idx];
+      exTitle.textContent = ex.title;
+      exDesc.textContent = ex.desc;
+      exHintBox.textContent = "Gợi ý: " + ex.hint;
+      exHintBox.classList.remove("visible");
+      checkFeedback.className = "check-feedback";
+      checkFeedback.textContent = "";
+      codeEditor.value = ex.starter;
+      renderPracticeTabs();
+      updatePreview();
+    }
+
+    function updatePreview() {
+      const doc = previewFrame.contentDocument;
+      if (!doc) return;
+      doc.open();
+      doc.write("<!DOCTYPE html><html><body style='font-family:system-ui,sans-serif;padding:14px;margin:0;'>" + codeEditor.value + "</body></html>");
+      doc.close();
+    }
+
+    codeEditor.addEventListener("input", updatePreview);
+    codeEditor.addEventListener("keydown", (e) => {
+      if (e.key === "Tab") {
+        e.preventDefault();
+        const start = codeEditor.selectionStart;
+        const end = codeEditor.selectionEnd;
+        codeEditor.value = codeEditor.value.substring(0, start) + "  " + codeEditor.value.substring(end);
+        codeEditor.selectionStart = codeEditor.selectionEnd = start + 2;
+        updatePreview();
+      }
+    });
+
+    checkBtn.addEventListener("click", () => {
+      updatePreview();
+      const ex = EXERCISES[activePracticeGroup.id][activeExIndex];
+      const doc = previewFrame.contentDocument;
+      const win = previewFrame.contentWindow;
+      const errorMsg = ex.check(doc, win, codeEditor.value);
+      if (!errorMsg) {
+        solvedMap[ex.id] = true;
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(solvedMap));
+        } catch (_) {}
+        checkFeedback.className = "check-feedback pass";
+        checkFeedback.textContent = "🎉 Chính xác! Bạn đã hoàn thành " + ex.title + ".";
+        renderPracticeTabs();
+        renderContent();
+      } else {
+        checkFeedback.className = "check-feedback fail";
+        checkFeedback.textContent = "Chưa đạt: " + errorMsg;
+      }
+    });
+
+    hintBtn.addEventListener("click", () => {
+      exHintBox.classList.toggle("visible");
+    });
+
+    solutionBtn.addEventListener("click", () => {
+      const ex = EXERCISES[activePracticeGroup.id][activeExIndex];
+      codeEditor.value = ex.solution;
+      updatePreview();
+    });
+
+    resetBtn.addEventListener("click", () => {
+      loadExercise(activeExIndex);
+    });
+
+    closePractice.addEventListener("click", () => practiceBackdrop.classList.remove("open"));
+    practiceBackdrop.addEventListener("click", (e) => {
+      if (e.target === practiceBackdrop) practiceBackdrop.classList.remove("open");
+    });
+
+    renderFilters();
+    renderContent();
+  </script>
+</body>
+</html>
