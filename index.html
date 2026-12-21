@@ -335,6 +335,90 @@
       display: inline-block;
     }
 
+    /* Visual Syntax Anatomy */
+    .anatomy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .anatomy-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+
+    .anatomy-card h3 {
+      font-size: 0.96rem;
+      color: #0f172a;
+      margin-bottom: 10px;
+    }
+
+    .syntax-line {
+      background: var(--code-bg);
+      color: #e2e8f0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9rem;
+      padding: 14px 12px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      line-height: 1.8;
+    }
+
+    .tok {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-weight: 700;
+      position: relative;
+    }
+
+    .tok-label {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.65rem;
+      font-weight: 600;
+      line-height: 1.1;
+      opacity: 0.92;
+      margin-top: 2px;
+    }
+
+    .tok-sel { background: rgba(59, 130, 246, 0.25); color: #93c5fd; border: 1px solid rgba(96, 165, 250, 0.5); }
+    .tok-prop { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.5); }
+    .tok-val { background: rgba(245, 158, 11, 0.22); color: #fcd34d; border: 1px solid rgba(251, 191, 36, 0.5); }
+    .tok-block { border: 1px dashed rgba(148, 163, 184, 0.6); border-radius: 8px; padding: 4px 8px; display: inline-flex; align-items: center; gap: 3px; }
+    .tok-attr { background: rgba(168, 85, 247, 0.22); color: #d8b4fe; border: 1px solid rgba(192, 132, 252, 0.5); }
+
+    .anatomy-legend {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 6px 12px;
+      font-size: 0.83rem;
+      color: var(--text);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .legend-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      transform: translateY(1px);
+    }
+
     .section-header {
       display: flex;
       flex-wrap: wrap;
@@ -1082,51 +1166,6 @@
 
     const GLOSSARY_TERMS = [
       {
-        term: "CSS Rule / Ruleset (Quy tắc CSS)",
-        meaning: "Toàn bộ một câu lệnh CSS hoàn chỉnh gồm bộ chọn và khối khai báo trong dấu ngoặc nhọn.",
-        example: ".btn { color: white; }"
-      },
-      {
-        term: "Selector (Bộ chọn)",
-        meaning: "Phần đứng trước dấu { dùng để chỉ định thẻ HTML nào sẽ nhận CSS (.btn là Class Selector, #header là ID Selector, * là Universal Selector).",
-        example: ".btn  |  #header  |  *  |  p"
-      },
-      {
-        term: "Declaration Block (Khối khai báo)",
-        meaning: "Toàn bộ phần nằm bên trong cặp dấu ngoặc nhọn { ... } chứa một hoặc nhiều dòng khai báo CSS.",
-        example: "{ color: white; height: 60px; }"
-      },
-      {
-        term: "Declaration (Khai báo CSS)",
-        meaning: "Một cặp thuộc tính và giá trị hoàn chỉnh bên trong khối khai báo, kết thúc bằng dấu chấm phẩy (;).",
-        example: "color: white;"
-      },
-      {
-        term: "Property (Thuộc tính CSS)",
-        meaning: "Tên đặc điểm bạn muốn thay đổi (nằm bên trái dấu hai chấm :).",
-        example: "color  |  height  |  margin"
-      },
-      {
-        term: "Value (Giá trị CSS)",
-        meaning: "Giá trị cụ thể gán cho thuộc tính (nằm bên phải dấu hai chấm :).",
-        example: "white  |  60px  |  0"
-      },
-      {
-        term: "HTML Element (Phần tử HTML)",
-        meaning: "Cả cụm gồm thẻ mở, nội dung bên trong và thẻ đóng (hoặc thẻ rỗng như <img>, <br>).",
-        example: "<a href=\"https://google.com\">Google</a>"
-      },
-      {
-        term: "Opening / Closing Tag (Thẻ mở / đóng)",
-        meaning: "Ký hiệu đánh dấu điểm bắt đầu (<a>) và điểm kết thúc (</a>) của một phần tử HTML.",
-        example: "<a> ... </a>  |  <p> ... </p>"
-      },
-      {
-        term: "Attribute (Thuộc tính HTML)",
-        meaning: "Thông tin bổ sung đặt trong thẻ mở, gồm Attribute Name (tên) và Attribute Value (giá trị).",
-        example: "href=\"https://google.com\"  |  class=\"btn\""
-      },
-      {
         term: "DOM (Document Object Model)",
         meaning: "Cây cấu trúc các thẻ HTML mà trình duyệt tạo ra trong bộ nhớ để hiển thị và tương tác với trang web.",
         example: "document.querySelector('h1') lấy thẻ <h1> từ DOM"
@@ -1328,6 +1367,54 @@
           title.innerHTML = `Bảng thuật ngữ chuyên ngành &amp; Ví dụ <span class="section-badge">${matchedTerms.length} thuật ngữ</span>`;
           header.appendChild(title);
           section.appendChild(header);
+
+          if (!keyword) {
+            const anatomy = document.createElement("div");
+            anatomy.className = "anatomy-grid";
+            anatomy.innerHTML = `
+              <div class="anatomy-card">
+                <h3>Giải phẫu 1 câu lệnh CSS (CSS Rule / Ruleset)</h3>
+                <div class="syntax-line">
+                  <span class="tok tok-sel">.btn<span class="tok-label">Selector</span></span>
+                  <span class="tok-block">
+                    <span>{</span>
+                    <span class="tok tok-prop">color<span class="tok-label">Property</span></span>
+                    <span>:</span>
+                    <span class="tok tok-val">white<span class="tok-label">Value</span></span>
+                    <span>;</span>
+                    <span>}</span>
+                  </span>
+                </div>
+                <div class="anatomy-legend">
+                  <div class="legend-item"><span class="legend-dot" style="background:#3b82f6"></span><span><b>Selector</b>: Bộ chọn (<code>.btn</code> Class, <code>#id</code> ID, <code>*</code> Toàn cục)</span></div>
+                  <div class="legend-item"><span class="legend-dot" style="background:#94a3b8"></span><span><b>Declaration Block</b>: Cả cụm <code>{ ... }</code></span></div>
+                  <div class="legend-item"><span class="legend-dot" style="background:#10b981"></span><span><b>Property</b>: Thuộc tính (bên trái dấu <code>:</code>)</span></div>
+                  <div class="legend-item"><span class="legend-dot" style="background:#f59e0b"></span><span><b>Value</b>: Giá trị (bên phải dấu <code>:</code>)</span></div>
+                  <div class="legend-item"><span class="legend-dot" style="background:#64748b"></span><span><b>Declaration</b>: Một dòng <code>color: white;</code></span></div>
+                </div>
+              </div>
+              <div class="anatomy-card">
+                <h3>Giải phẫu 1 phần tử HTML (HTML Element)</h3>
+                <div class="syntax-line">
+                  <span class="tok tok-sel">&lt;a<span class="tok-label">Opening Tag</span></span>
+                  <span class="tok tok-attr">href<span class="tok-label">Attr Name</span></span>
+                  <span>=</span>
+                  <span class="tok tok-val">"..."<span class="tok-label">Attr Value</span></span>
+                  <span>&gt;</span>
+                  <span class="tok tok-prop">Google<span class="tok-label">Content</span></span>
+                  <span class="tok tok-sel">&lt;/a&gt;<span class="tok-label">Closing Tag</span></span>
+                </div>
+                <div class="anatomy-legend">
+                  <div class="legend-item"><span class="legend-dot" style="background:#3b82f6"></span><span><b>Opening / Closing Tag</b>: Thẻ mở / Thẻ đóng</span></div>
+                  <div class="legend-item"><span class="legend-dot" style="background:#a855f7"></span><span><b>Attribute Name</b>: Tên thuộc tính (<code>href</code>, <code>class</code>)</span></div>
+                  <div class="legend-item"><span class="legend-dot" style="background:#f59e0b"></span><span><b>Attribute Value</b>: Giá trị thuộc tính</span></div>
+                  <div class="legend-item"><span class="legend-dot" style="background:#10b981"></span><span><b>Content</b>: Nội dung hiển thị bên trong</span></div>
+                  <div class="legend-item"><span class="legend-dot" style="background:#64748b"></span><span><b>Attribute</b>: Cả cụm <code>href="..."</code></span></div>
+                </div>
+              </div>
+            `;
+            section.appendChild(anatomy);
+          }
 
           const wrap = document.createElement("div");
           wrap.className = "glossary-wrap";
