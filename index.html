@@ -1082,6 +1082,51 @@
 
     const GLOSSARY_TERMS = [
       {
+        term: "CSS Rule / Ruleset (Quy tắc CSS)",
+        meaning: "Toàn bộ một câu lệnh CSS hoàn chỉnh gồm bộ chọn và khối khai báo trong dấu ngoặc nhọn.",
+        example: ".btn { color: white; }"
+      },
+      {
+        term: "Selector (Bộ chọn)",
+        meaning: "Phần đứng trước dấu { dùng để chỉ định thẻ HTML nào sẽ nhận CSS (.btn là Class Selector, #header là ID Selector, * là Universal Selector).",
+        example: ".btn  |  #header  |  *  |  p"
+      },
+      {
+        term: "Declaration Block (Khối khai báo)",
+        meaning: "Toàn bộ phần nằm bên trong cặp dấu ngoặc nhọn { ... } chứa một hoặc nhiều dòng khai báo CSS.",
+        example: "{ color: white; height: 60px; }"
+      },
+      {
+        term: "Declaration (Khai báo CSS)",
+        meaning: "Một cặp thuộc tính và giá trị hoàn chỉnh bên trong khối khai báo, kết thúc bằng dấu chấm phẩy (;).",
+        example: "color: white;"
+      },
+      {
+        term: "Property (Thuộc tính CSS)",
+        meaning: "Tên đặc điểm bạn muốn thay đổi (nằm bên trái dấu hai chấm :).",
+        example: "color  |  height  |  margin"
+      },
+      {
+        term: "Value (Giá trị CSS)",
+        meaning: "Giá trị cụ thể gán cho thuộc tính (nằm bên phải dấu hai chấm :).",
+        example: "white  |  60px  |  0"
+      },
+      {
+        term: "HTML Element (Phần tử HTML)",
+        meaning: "Cả cụm gồm thẻ mở, nội dung bên trong và thẻ đóng (hoặc thẻ rỗng như <img>, <br>).",
+        example: "<a href=\"https://google.com\">Google</a>"
+      },
+      {
+        term: "Opening / Closing Tag (Thẻ mở / đóng)",
+        meaning: "Ký hiệu đánh dấu điểm bắt đầu (<a>) và điểm kết thúc (</a>) của một phần tử HTML.",
+        example: "<a> ... </a>  |  <p> ... </p>"
+      },
+      {
+        term: "Attribute (Thuộc tính HTML)",
+        meaning: "Thông tin bổ sung đặt trong thẻ mở, gồm Attribute Name (tên) và Attribute Value (giá trị).",
+        example: "href=\"https://google.com\"  |  class=\"btn\""
+      },
+      {
         term: "DOM (Document Object Model)",
         meaning: "Cây cấu trúc các thẻ HTML mà trình duyệt tạo ra trong bộ nhớ để hiển thị và tương tác với trang web.",
         example: "document.querySelector('h1') lấy thẻ <h1> từ DOM"
