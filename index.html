@@ -691,9 +691,37 @@
           {
             name: "<table>, <tr>, <th>, <td>",
             short: "Tạo bảng dữ liệu",
-            desc: "<table> bao toàn bộ bảng; <tr> là một hàng; <th> là ô tiêu đề (chữ đậm, căn giữa); <td> là ô dữ liệu thường.",
-            note: "Dùng colspan để gộp cột ngang và rowspan để gộp hàng dọc.",
-            code: "<table>\n  <tr><th>Tên</th><th>Điểm</th></tr>\n  <tr><td>An</td><td>9.5</td></tr>\n</table>"
+            desc: "<table> bao toàn bộ bảng; <tr> là một hàng; <th> là ô tiêu đề (chữ đậm, căn giữa, nên có scope=\"col\"/\"row\"); <td> là ô dữ liệu thường.",
+            note: "Dùng colspan để gộp cột ngang và rowspan để gộp hàng dọc. Chỉ dùng cho dữ liệu dạng bảng.",
+            code: "<table>\n  <tr><th scope=\"col\">Tên</th><th scope=\"col\">Điểm</th></tr>\n  <tr><td>An</td><td>9.5</td></tr>\n</table>"
+          },
+          {
+            name: "<caption>, <thead>, <tbody>, <tfoot>",
+            short: "Cấu trúc chuẩn của bảng HTML",
+            desc: "<caption> đặt tên cho bảng (ngay sau <table>); <thead> gom hàng tiêu đề; <tbody> gom dữ liệu chính; <tfoot> gom hàng tổng kết ở chân bảng.",
+            note: "Giúp mã nguồn rõ ràng và hỗ trợ trình đọc màn hình đọc bảng chính xác.",
+            code: "<table>\n  <caption>Bảng giá sách</caption>\n  <thead><tr><th>Loại</th><th>Giá</th></tr></thead>\n  <tbody><tr><td>Tản văn</td><td>86.000đ</td></tr></tbody>\n  <tfoot><tr><td colspan=\"2\">Đã gồm VAT</td></tr></tfoot>\n</table>"
+          },
+          {
+            name: "<br>, <hr> & <!-- ... -->",
+            short: "Ngắt dòng, kẻ ngang, ghi chú",
+            desc: "<br> xuống dòng ngay trong đoạn văn; <hr> tạo đường kẻ ngang ngăn cách nội dung; <!-- ... --> là ghi chú (comment) trình duyệt bỏ qua.",
+            note: "<br> và <hr> là thẻ rỗng (không có thẻ đóng).",
+            code: "<!-- Thông tin tác giả -->\n<p>Tác giả: Thu Miên<br>Thể loại: Tản văn</p>\n<hr>"
+          },
+          {
+            name: "<strong>, <b>, <em>, <i>",
+            short: "Nhấn mạnh & định dạng chữ",
+            desc: "<strong> đánh dấu nội dung quan trọng (đậm); <b> in đậm từ khóa; <em> nhấn giọng (nghiêng); <i> đánh dấu thuật ngữ/từ nước ngoài (nghiêng).",
+            note: "Ưu tiên <strong> và <em> khi muốn mang ý nghĩa ngữ nghĩa cho trình đọc màn hình.",
+            code: "<p><strong>Lưu ý:</strong> Đọc kỹ <em>một</em> lần trước khi <b>nộp</b> (<i>Deadline</i>).</p>"
+          },
+          {
+            name: "<blockquote>",
+            short: "Trích dẫn đoạn văn dài",
+            desc: "Đánh dấu đoạn trích dẫn từ nguồn khác (thẻ block), mặc định trình duyệt thụt lề hai bên 40px.",
+            note: "Thường bọc thẻ <p> bên trong <blockquote>.",
+            code: "<blockquote>\n  <p>Đèn hiên chỉ đủ sáng một trang sách.</p>\n</blockquote>"
           }
         ]
       },
@@ -742,6 +770,13 @@
             desc: "<div> là thẻ khối (block) dùng để gom nhóm chia bố cục; <span> là thẻ cùng dòng (inline) dùng để tô kiểu cho một đoạn chữ nhỏ.",
             note: "Chỉ dùng khi không có thẻ Semantic HTML5 nào phù hợp.",
             code: "<div class=\"card\">\n  Giá: <span class=\"price\">99.000đ</span>\n</div>"
+          },
+          {
+            name: "<dialog>",
+            short: "Tạo Modal/Popup chuẩn HTML5",
+            desc: "Thẻ HTML5 chuyên dụng để làm hộp thoại bật lên, có sẵn lớp nền mờ (::backdrop) và tự hỗ trợ nhấn phím ESC để đóng.",
+            note: "Gọn nhẹ và chuẩn trợ năng hơn hẳn việc tự chế modal bằng <div>.",
+            code: "<dialog id=\"myModal\">\n  <p>Thông báo mới!</p>\n</dialog>\n<button onclick=\"myModal.showModal()\">Mở popup</button>"
           }
         ]
       },
@@ -787,9 +822,30 @@
           {
             name: "Typography & Color",
             short: "color, font-*, line-height, text-*",
-            desc: "color đặt màu chữ; font-family chọn phông; font-size cỡ chữ; font-weight độ đậm (400/700); line-height giãn dòng; text-align căn lề.",
-            note: "line-height nên viết số không đơn vị (vd: 1.6) để tự nhân theo cỡ chữ hiện tại.",
-            code: "body {\n  color: #1e293b;\n  font-family: Arial, sans-serif;\n  line-height: 1.6;\n}"
+            desc: "color đặt màu chữ; background-color màu nền (hỗ trợ rgba()); font-family/size/weight chọn phông & độ đậm; line-height giãn dòng; text-transform/decoration/letter-spacing/align định dạng chữ.",
+            note: "text-decoration: none không kế thừa xuống thẻ <a>, phải chọn trực tiếp thẻ a (vd: nav a). Không dùng <!-- --> trong file .css, chỉ dùng /* ... */.",
+            code: "body {\n  color: #1e293b;\n  font-family: 'Be Vietnam Pro', Arial, sans-serif;\n  line-height: 1.6;\n}\nnav a { text-decoration: none; letter-spacing: 1px; }"
+          },
+          {
+            name: "Google Fonts (preconnect & @import)",
+            short: "Nhúng phông chữ từ bên ngoài",
+            desc: "Dùng <link rel=\"preconnect\"> tới fonts.googleapis.com và fonts.gstatic.com để tải font nhanh hơn; hoặc dùng @import đặt ở dòng đầu tiên của file CSS.",
+            note: "Ưu tiên dùng thẻ <link> trong <head> vì tải nhanh hơn @import.",
+            code: "<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Lora&display=swap\">"
+          },
+          {
+            name: "CSS Nesting",
+            short: "Viết CSS lồng nhau trực tiếp",
+            desc: "Trình duyệt hiện đại cho phép viết bộ chọn con lồng trực tiếp bên trong bộ chọn cha mà không cần cài Sass/SCSS.",
+            note: "Dùng dấu & để đại diện cho bộ chọn cha (rất tiện cho :hover hoặc modifier).",
+            code: ".card {\n  padding: 16px;\n  & h2 { font-size: 1.2rem; }\n  &:hover { border-color: #2563eb; }\n}"
+          },
+          {
+            name: ":has() Selector",
+            short: "Chọn thẻ cha dựa theo thẻ con",
+            desc: "Giúp CSS tự đổi kiểu của thẻ cha nếu bên trong nó có chứa một thẻ con hoặc trạng thái cụ thể (vd: checkbox đang được tick).",
+            note: "Trước đây việc này bắt buộc phải dùng JavaScript, nay chỉ cần 1 dòng CSS.",
+            code: ".card:has(input:checked) {\n  border-color: #2563eb;\n  background: #eff6ff;\n}"
           }
         ]
       },
@@ -807,30 +863,44 @@
           {
             name: "rem vs em",
             short: "Đơn vị tương đối theo cỡ chữ",
-            desc: "rem tính theo font-size của thẻ gốc <html> (mặc định 16px). em tính theo font-size của chính phần tử đó (hoặc thẻ cha).",
-            note: "Nên dùng rem cho cỡ chữ và khoảng cách toàn trang vì không bị cộng dồn phức tạp như em.",
-            code: "html { font-size: 16px; }\nh1 { font-size: 2rem; } /* = 32px */"
+            desc: "rem (root em) tính theo cỡ chữ thẻ gốc <html> (mặc định 16px, nếu người dùng chỉnh Chrome cỡ Lớn sẽ thành 20px; đổi từ px: chia 16). em trong font-size tính theo thẻ cha; em ở thuộc tính khác (width, padding...) tính theo cỡ chữ chính nó.",
+            note: "Không dùng em cho danh mục lồng nhiều cấp vì bị nhân cộng dồn; hãy dùng rem cho cỡ chữ toàn trang.",
+            code: "/* 32px / 16 = 2rem; 14px / 16 = 0.875rem */\nh1 { font-size: 2rem; }\nfooter { font-size: 0.875rem; }"
           },
           {
             name: "%, vw, vh",
             short: "Tỷ lệ theo cha & màn hình",
-            desc: "% tính theo kích thước của thẻ cha. vw là 1% chiều rộng màn hình (viewport); vh là 1% chiều cao màn hình.",
-            note: "100vh thường dùng để làm banner mở đầu cao bằng đúng màn hình.",
-            code: ".hero {\n  width: 100%;\n  height: 100vh;\n}"
+            desc: "% tính theo kích thước thẻ cha. vw là 1% bề rộng khung nhìn (viewport); vh là 1% chiều cao khung nhìn.",
+            note: "height: 100% không có tác dụng nếu thẻ cha (body) chưa có chiều cao cố định — khi cần cao bằng màn hình hãy dùng 100vh.",
+            code: "table { width: 100%; }\n.hero { height: 100vh; }"
           },
           {
             name: "padding, border, margin",
-            short: "3 lớp của mô hình hộp (Box Model)",
-            desc: "padding là khoảng đệm bên trong (giữa chữ và viền); border là đường viền; margin là khoảng cách đẩy các phần tử khác ra xa ở bên ngoài.",
-            note: "margin: 0 auto; giúp căn giữa một khối có width cố định theo chiều ngang.",
-            code: ".box {\n  padding: 16px;\n  border: 2px solid #2563eb;\n  margin: 20px auto;\n}"
+            short: "4 lớp mô hình hộp (Box Model)",
+            desc: "Từ trong ra ngoài: Content -> Padding (đệm trong, có nền) -> Border (viền: độ dày, kiểu nét solid, màu) -> Margin (lề ngoài, trong suốt). Viết gọn 4 giá trị theo chiều kim đồng hồ: Trên - Phải - Dưới - Trái.",
+            note: "Thiếu kiểu nét (solid) viền sẽ đo 0px. margin: 0 auto; chỉ căn giữa được khi khối có width nhỏ hơn thẻ cha.",
+            code: "body { width: 90%; margin: 0 auto; }\n.book-card {\n  padding: 16px 24px;\n  border: 1px solid #d9d2c5;\n  border-radius: 8px;\n}"
           },
           {
             name: "box-sizing: border-box",
             short: "Giữ cố định kích thước hộp",
-            desc: "Mặc định (content-box), thêm padding và border sẽ làm hộp bị phình to hơn width. Đặt border-box để width/height bao gồm luôn padding và border.",
-            note: "Nên đặt * { box-sizing: border-box; } ngay đầu file CSS.",
+            desc: "Mặc định (content-box): width chỉ tính vùng nội dung, thêm padding và border sẽ làm hộp phình to và dễ gây cuộn ngang trên điện thoại. Đặt border-box để width bao gồm cả nội dung, padding và border.",
+            note: "Quy ước luôn đặt * { box-sizing: border-box; } ngay đầu file CSS để quy tắc viết sau còn ghi đè được.",
             code: "* {\n  box-sizing: border-box;\n}"
+          },
+          {
+            name: "dvh, svh, lvh",
+            short: "Đơn vị chiều cao màn hình động",
+            desc: "Thay thế 100vh trên điện thoại: dvh tự co giãn theo thanh địa chỉ trình duyệt khi người dùng cuộn trang.",
+            note: "Giúp phần chân trang hoặc nút bấm dưới cùng không bị thanh công cụ trình duyệt di động che mất.",
+            code: ".full-screen {\n  min-height: 100dvh;\n}"
+          },
+          {
+            name: "clamp(min, val, max)",
+            short: "Kích thước co giãn có giới hạn",
+            desc: "Cho phép cỡ chữ hoặc khoảng cách tự to/nhỏ theo màn hình nhưng luôn nằm trong khoảng chặn dưới (min) và chặn trên (max).",
+            note: "Giúp chữ tự đẹp trên cả điện thoại lẫn màn hình lớn mà không cần viết nhiều @media.",
+            code: "h1 {\n  font-size: clamp(1.5rem, 4vw, 2.5rem);\n}"
           }
         ]
       },
@@ -839,18 +909,25 @@
         title: "Position, Pseudo & Background",
         items: [
           {
-            name: "position: relative & absolute",
-            short: "Định vị phần tử tự do",
-            desc: "relative dịch chuyển nhẹ so với vị trí gốc. absolute tách khỏi luồng chuẩn và bám vào phần tử cha gần nhất có position khác static.",
-            note: "Mẹo kinh điển: Cha đặt position: relative; Con đặt position: absolute; rồi căn bằng top/right/bottom/left.",
-            code: ".card { position: relative; }\n.badge {\n  position: absolute;\n  top: 8px; right: 8px;\n}"
+            name: "position: static, relative, absolute",
+            short: "Luồng chuẩn & định vị theo điểm tựa",
+            desc: "static (mặc định): theo luồng từ trên xuống, top/right/bottom/left vô tác dụng. relative: giữ chỗ gốc, dời hình nhẹ. absolute: tách khỏi luồng và bám vào điểm tựa (tổ tiên gần nhất có position khác static).",
+            note: "Quên đặt position: relative ở thẻ cha sẽ làm con chạy ra góc trang. Nhớ đặt margin: 0 cho thẻ con (vd: <p class=\"badge\">) để lề mặc định không cộng vào top.",
+            code: ".book-card { position: relative; }\n.badge {\n  position: absolute;\n  top: 1rem; right: 1rem;\n  margin: 0;\n}"
           },
           {
             name: "position: fixed & sticky",
             short: "Cố định khi cuộn trang",
-            desc: "fixed ghim chặt vào khung nhìn trình duyệt (luôn đứng yên khi cuộn). sticky bình thường trôi theo trang, tới ngưỡng top sẽ dính lại.",
-            note: "fixed thường dùng cho nút Back-to-top hoặc Header cố định.",
-            code: ".navbar {\n  position: sticky;\n  top: 0;\n}"
+            desc: "fixed tách khỏi luồng và ghim chặt vào khung nhìn trình duyệt. sticky vẫn theo luồng, khi cuộn tới ngưỡng top: 0 thì dính mép trên trong phạm vi khối cha.",
+            note: "Thanh header sticky cần có background-color (nền) và z-index nhỏ để nội dung bên dưới không lộ xuyên qua khi cuộn.",
+            code: "header {\n  position: sticky;\n  top: 0;\n  z-index: 10;\n  background-color: #fbf7f0;\n}"
+          },
+          {
+            name: "z-index & Stacking Context",
+            short: "Thứ tự lớp & ngữ cảnh xếp chồng",
+            desc: "z-index quyết định phần tử nào nằm trên (số lớn nằm trên, chỉ chạy khi position khác static). Nếu không đặt z-index, phần tử định vị viết sau nằm trên. Phần tử sticky/fixed/có z-index tạo một ngữ cảnh xếp chồng riêng cho các con bên trong.",
+            note: "z-index: 999999 đặt ở thẻ con vẫn nằm dưới nếu thẻ cha (như header sticky) chưa đặt z-index.",
+            code: "header { position: sticky; top: 0; z-index: 10; }\n.book-card { position: relative; }"
           },
           {
             name: "Pseudo-classes (:hover...)",
@@ -877,7 +954,7 @@
       },
       {
         id: "css-layout",
-        title: "Flexbox, BEM & Responsive",
+        title: "Layout, BEM & Responsive",
         items: [
           {
             name: "display: flex",
@@ -901,6 +978,13 @@
             code: ".list {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px;\n}"
           },
           {
+            name: "display: grid",
+            short: "Bố cục lưới 2 chiều (hàng & cột)",
+            desc: "Cho phép chia trang thành các hàng và cột cùng lúc rất gọn, thay cho việc lồng nhiều tầng Flexbox.",
+            note: "Dùng đơn vị fr (phân số) và repeat(auto-fit, minmax(...)) để tự động chia cột Responsive.",
+            code: ".grid {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 16px;\n}"
+          },
+          {
             name: "Chuẩn BEM",
             short: "Block__Element--Modifier",
             desc: "Quy ước đặt tên class: Block (khối lớn), __Element (thành phần con bên trong), --Modifier (biến thể màu sắc/kích thước).",
@@ -913,33 +997,6 @@
             desc: "Viết CSS riêng áp dụng khi màn hình đạt điều kiện chiều rộng (vd: điện thoại <= 740px, tablet <= 1023px).",
             note: "Thường kết hợp với thẻ <meta name=\"viewport\"> để chạy đúng trên di động.",
             code: "@media (max-width: 740px) {\n  .grid { grid-template-columns: 1fr; }\n}"
-          }
-        ]
-      },
-      {
-        id: "modern-web",
-        title: "HTML & CSS Hiện đại (Mới)",
-        items: [
-          {
-            name: "display: grid",
-            short: "Bố cục lưới 2 chiều (hàng & cột)",
-            desc: "Cho phép chia trang thành các hàng và cột cùng lúc rất gọn, thay cho việc lồng nhiều tầng Flexbox.",
-            note: "Dùng đơn vị fr (phân số) và repeat(auto-fit, minmax(...)) để tự động chia cột Responsive.",
-            code: ".grid {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 16px;\n}"
-          },
-          {
-            name: "CSS Nesting",
-            short: "Viết CSS lồng nhau trực tiếp",
-            desc: "Trình duyệt hiện đại cho phép viết bộ chọn con lồng trực tiếp bên trong bộ chọn cha mà không cần cài Sass/SCSS.",
-            note: "Dùng dấu & để đại diện cho bộ chọn cha (rất tiện cho :hover hoặc modifier).",
-            code: ".card {\n  padding: 16px;\n  & h2 { font-size: 1.2rem; }\n  &:hover { border-color: #2563eb; }\n}"
-          },
-          {
-            name: ":has() Selector",
-            short: "Chọn thẻ cha dựa theo thẻ con",
-            desc: "Giúp CSS tự đổi kiểu của thẻ cha nếu bên trong nó có chứa một thẻ con hoặc trạng thái cụ thể (vd: checkbox đang được tick).",
-            note: "Trước đây việc này bắt buộc phải dùng JavaScript, nay chỉ cần 1 dòng CSS.",
-            code: ".card:has(input:checked) {\n  border-color: #2563eb;\n  background: #eff6ff;\n}"
           },
           {
             name: "@container",
@@ -947,27 +1004,6 @@
             desc: "Thay vì đo toàn bộ màn hình như @media, @container giúp một khối tự đổi bố cục dựa trên độ rộng của khung chứa nó.",
             note: "Rất hữu ích khi cùng một thẻ Card nhưng lúc đặt ở sidebar hẹp, lúc đặt ở vùng nội dung rộng.",
             code: ".wrapper { container-type: inline-size; }\n@container (max-width: 400px) {\n  .card { flex-direction: column; }\n}"
-          },
-          {
-            name: "dvh, svh, lvh",
-            short: "Đơn vị chiều cao màn hình động",
-            desc: "Thay thế 100vh trên điện thoại: dvh tự co giãn theo thanh địa chỉ trình duyệt khi người dùng cuộn trang.",
-            note: "Giúp phần chân trang hoặc nút bấm dưới cùng không bị thanh công cụ trình duyệt di động che mất.",
-            code: ".full-screen {\n  min-height: 100dvh;\n}"
-          },
-          {
-            name: "clamp(min, val, max)",
-            short: "Kích thước co giãn có giới hạn",
-            desc: "Cho phép cỡ chữ hoặc khoảng cách tự to/nhỏ theo màn hình nhưng luôn nằm trong khoảng chặn dưới (min) và chặn trên (max).",
-            note: "Giúp chữ tự đẹp trên cả điện thoại lẫn màn hình lớn mà không cần viết nhiều @media.",
-            code: "h1 {\n  font-size: clamp(1.5rem, 4vw, 2.5rem);\n}"
-          },
-          {
-            name: "<dialog>",
-            short: "Tạo Modal/Popup chuẩn HTML5",
-            desc: "Thẻ HTML5 chuyên dụng để làm hộp thoại bật lên, có sẵn lớp nền mờ (::backdrop) và tự hỗ trợ nhấn phím ESC để đóng.",
-            note: "Gọn nhẹ và chuẩn trợ năng hơn hẳn việc tự chế modal bằng <div>.",
-            code: "<dialog id=\"myModal\">\n  <p>Thông báo mới!</p>\n</dialog>\n<button onclick=\"myModal.showModal()\">Mở popup</button>"
           }
         ]
       }
@@ -1382,12 +1418,10 @@
             if (!/@media\s*\(/.test(raw)) return "Cần viết ít nhất 1 quy tắc @media (...).";
             return null;
           }
-        }
-      ],
-      "modern-web": [
+        },
         {
           id: "mw-1",
-          title: "Bài 1: Chia 3 cột bằng CSS Grid",
+          title: "Bài 3: Chia 3 cột bằng CSS Grid",
           desc: "Biến .grid thành bố cục 3 cột đều nhau bằng display: grid, grid-template-columns: repeat(3, 1fr) và gap: 12px.",
           hint: "Đặt display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; lên .grid.",
           starter: "<style>\n  .grid {\n    /* Thêm CSS Grid */\n  }\n  .cell { background: #dbeafe; padding: 16px; text-align: center; border-radius: 8px; }\n</style>\n<div class=\"grid\">\n  <div class=\"cell\">1</div>\n  <div class=\"cell\">2</div>\n  <div class=\"cell\">3</div>\n</div>",
@@ -1398,19 +1432,6 @@
             if (st.display !== "grid") return ".grid cần có display: grid.";
             if (!raw.includes("grid-template-columns")) return "Cần dùng grid-template-columns để chia 3 cột.";
             if (parseFloat(st.gap) < 1 && parseFloat(st.columnGap) < 1) return "Cần thêm gap (vd: 12px) giữa các cột.";
-            return null;
-          }
-        },
-        {
-          id: "mw-2",
-          title: "Bài 2: Chọn cha bằng :has() & clamp()",
-          desc: "Dùng :has(input:checked) để đổi nền .option khi checkbox được tick, và dùng clamp() cho cỡ chữ của <h2>.",
-          hint: ".option:has(input:checked) { background: #dbeafe; } — Thử tick vào ô trong khung xem trước!",
-          starter: "<style>\n  .option { display: inline-block; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 8px; }\n  /* Thêm .option:has(input:checked) và h2 với clamp() */\n</style>\n<h2>Tiêu đề co giãn</h2>\n<label class=\"option\">\n  <input type=\"checkbox\"> Chọn mục này\n</label>",
-          solution: "<style>\n  h2 { font-size: clamp(1.2rem, 3vw, 2rem); }\n  .option { display: inline-block; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 8px; cursor: pointer; }\n  .option:has(input:checked) {\n    background: #dbeafe;\n    border-color: #2563eb;\n  }\n</style>\n<h2>Tiêu đề co giãn</h2>\n<label class=\"option\">\n  <input type=\"checkbox\"> Chọn mục này\n</label>",
-          check: (doc, win, raw) => {
-            if (!raw.includes(":has(")) return "Cần sử dụng bộ chọn :has(...) trong CSS.";
-            if (!raw.includes("clamp(")) return "Cần sử dụng hàm clamp(...) cho cỡ chữ.";
             return null;
           }
         }
