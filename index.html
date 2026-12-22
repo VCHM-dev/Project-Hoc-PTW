@@ -709,6 +709,245 @@
       }
     }
 
+    /* Popup "Dùng khi nào?" & Jargon tooltips */
+    .popup-when {
+      font-size: 0.85rem;
+      background: #ecfdf5;
+      color: #065f46;
+      border-left: 3px solid #10b981;
+      padding: 7px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      display: none;
+    }
+
+    .popup-when.visible {
+      display: block;
+    }
+
+    .jargon-tip {
+      border-bottom: 1.5px dotted #2563eb;
+      color: #1d4ed8;
+      cursor: help;
+      font-weight: 600;
+    }
+
+    /* Box Model 4-Color Simulator */
+    .bm-grid {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .bm-sliders {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bm-slider-row label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .bm-slider-row input[type="range"] {
+      width: 100%;
+    }
+
+    .bm-toggle-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .bm-mode-btn {
+      flex: 1 1 115px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .bm-mode-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .bm-visual-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      overflow-x: auto;
+    }
+
+    .bm-layer {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      transition: padding 0.12s ease, border-width 0.12s ease;
+    }
+
+    .bm-layer-tag {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 2px;
+      line-height: 1;
+    }
+
+    .bm-margin {
+      background: #ffedd5;
+      border: 1px dashed #fb923c;
+      color: #9a3412;
+    }
+
+    .bm-border {
+      background: #fef3c7;
+      border: 4px solid #f59e0b;
+      color: #92400e;
+      padding: 0;
+    }
+
+    .bm-padding {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .bm-content {
+      background: #dbeafe;
+      color: #1e3a8a;
+      font-weight: 700;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      height: 54px;
+      border-radius: 4px;
+      padding: 0 6px;
+    }
+
+    .bm-readout {
+      margin-top: 10px;
+      font-size: 0.86rem;
+      color: #0f172a;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    /* Before / After Toggle Demos */
+    .ba-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .ba-tab {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: #334155;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .ba-tab.active {
+      background: #0f172a;
+      border-color: #0f172a;
+      color: #fff;
+    }
+
+    .ba-stage {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 10px;
+    }
+
+    .ba-switch-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .ba-switch {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .ba-switch button {
+      border: none;
+      background: transparent;
+      padding: 6px 14px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: #475569;
+    }
+
+    .ba-switch button.bad.active {
+      background: #dc2626;
+      color: #fff;
+    }
+
+    .ba-switch button.good.active {
+      background: #059669;
+      color: #fff;
+    }
+
+    .ba-explain {
+      font-size: 0.88rem;
+      padding: 9px 12px;
+      border-radius: 8px;
+    }
+
+    .ba-explain.is-bad {
+      background: #fef2f2;
+      color: #991b1b;
+      border-left: 3px solid #dc2626;
+    }
+
+    .ba-explain.is-good {
+      background: #ecfdf5;
+      color: #065f46;
+      border-left: 3px solid #059669;
+    }
+
+    @media (max-width: 720px) {
+      .bm-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .section-header {
       display: flex;
       flex-wrap: wrap;
@@ -1026,6 +1265,7 @@
       <div class="popup-cat" id="popupCat"></div>
     </div>
     <div class="popup-desc" id="popupDesc"></div>
+    <div class="popup-when" id="popupWhen"></div>
     <div class="popup-note" id="popupNote"></div>
     <div class="popup-code-label">Ví dụ minh họa</div>
     <pre class="popup-code" id="popupCode"></pre>
@@ -1636,6 +1876,12 @@
         if (!keyword && group.id === "css-basic") {
           section.appendChild(buildSpecificityCard());
         }
+        if (!keyword && group.id === "css-box") {
+          section.appendChild(buildBoxModelCard());
+        }
+        if (!keyword && group.id === "css-pos") {
+          section.appendChild(buildBeforeAfterCard());
+        }
         if (!keyword && group.id === "css-layout") {
           section.appendChild(buildFlexPlaygroundCard());
         }
@@ -1758,6 +2004,96 @@
       emptyState.style.display = totalVisible === 0 ? "block" : "none";
     }
 
+    const WHEN_TO_USE = {
+      "<!DOCTYPE html>": "Dòng đầu tiên của mọi file HTML khi bắt đầu làm trang web.",
+      "<head> & <body>": "Đặt cài đặt/link CSS vào <head>; đặt toàn bộ chữ, ảnh, nút nhìn thấy vào <body>.",
+      "<meta>": "Mọi trang web tiếng Việt và muốn hiển thị đẹp trên điện thoại.",
+      "<h1> – <h6> & <p>": "<h1> cho tiêu đề chính của trang, <h2>/<h3> cho mục nhỏ, <p> cho đoạn văn.",
+      "<ul>, <ol>, <li>": "Làm menu điều hướng, danh sách tính năng hoặc các bước hướng dẫn.",
+      "<a> & <img>": "Chèn link chuyển trang, mở website ngoài và hiển thị ảnh sản phẩm/bìa sách.",
+      "<table>, <tr>, <th>, <td>": "Hiển thị dữ liệu dạng bảng như bảng giá, thời khóa biểu, bảng điểm.",
+      "<caption>, <thead>, <tbody>, <tfoot>": "Khi làm bảng dữ liệu chuẩn, dễ đọc cho cả người dùng lẫn trình đọc màn hình.",
+      "<br>, <hr> & <!-- ... -->": "Xuống dòng ngắn trong địa chỉ/thơ (<br>), kẻ vạch ngăn mục (<hr>), ghi chú nhắc mình.",
+      "<strong>, <b>, <em>, <i>": "Nhấn mạnh cảnh báo quan trọng (<strong>) hoặc từ khóa dễ nhìn (<b>).",
+      "<blockquote>": "Trích dẫn một câu nói hay hoặc đoạn văn từ nguồn khác.",
+      "<form>": "Trang đăng nhập, đăng ký, tìm kiếm, đặt hàng hoặc liên hệ.",
+      "<label> & <input>": "Tạo các ô nhập tên, email, mật khẩu, số điện thoại, tick chọn...",
+      "<select>, <textarea>, <button>": "Chọn tỉnh/thành (<select>), nhập ghi chú dài (<textarea>), nút Gửi (<button>).",
+      "<header>, <nav>, <main>, <footer>": "Dựng bộ khung chuẩn cho mọi website chuyên nghiệp.",
+      "<article>, <section>, <aside>": "Tách từng bài viết (<article>), từng khu vực nội dung (<section>) và cột phụ (<aside>).",
+      "<div> & <span>": "Khi cần gom hộp để làm CSS mà không có thẻ Semantic nào phù hợp.",
+      "<dialog>": "Làm hộp thông báo/popup xác nhận bật lên giữa màn hình.",
+      "3 cách nhúng CSS": "Hầu như luôn dùng file .css riêng (External) để code gọn và tái sử dụng.",
+      "Tag, .Class, #ID, *": "Dùng .class để tạo kiểu hàng loạt; dùng * cho reset cơ bản đầu file.",
+      "Specificity (Độ ưu tiên)": "Khi bạn viết CSS mà màu/cỡ chữ không chịu đổi vì bị dòng khác ghi đè.",
+      "Bộ chọn kết hợp": "Muốn chỉ đổi kiểu cho thẻ <a> bên trong <nav> mà không ảnh hưởng chỗ khác.",
+      "Biến CSS (--var & var())": "Khi cả web dùng chung 1–2 màu chủ đạo — đổi 1 chỗ là cả web đổi theo.",
+      "Typography & Color": "Mọi lúc chỉnh màu chữ, phông chữ, độ đậm và giãn dòng dễ đọc.",
+      "Google Fonts (preconnect & @import)": "Khi muốn dùng phông chữ đẹp từ Google Fonts (Be Vietnam Pro, Lora...).",
+      "CSS Nesting": "Khi muốn viết CSS gọn hơn, gom các kiểu con ngay trong khối cha.",
+      ":has() Selector": "Khi muốn đổi màu cả thẻ cha nếu ô checkbox bên trong được tick chọn.",
+      "px (Pixels)": "Chỉnh viền mảnh (1px), bo góc nhỏ (8px) hoặc kích thước cố định.",
+      "rem vs em": "Luôn dùng rem cho cỡ chữ để chữ tự to lên khi người đọc chỉnh cỡ chữ trình duyệt.",
+      "%, vw, vh": "Dùng % cho bề rộng theo thẻ cha; dùng vh khi muốn khối cao bằng màn hình.",
+      "padding, border, margin": "padding đẩy chữ cách mép thẻ; border vẽ viền; margin đẩy các thẻ khác ra xa.",
+      "box-sizing: border-box": "Luôn đặt ngay đầu file CSS để thêm padding/border không làm vỡ khung.",
+      "dvh, svh, lvh": "Làm banner toàn màn hình trên điện thoại mà không bị thanh địa chỉ che mất.",
+      "clamp(min, val, max)": "Làm tiêu đề lớn tự nhỏ lại trên điện thoại mà không cần viết @media.",
+      "position: static, relative, absolute": "Ghim nhãn SALE/HOT hoặc nút đóng (×) vào góc của một thẻ sản phẩm.",
+      "position: fixed & sticky": "Làm thanh menu bám trên đầu khi cuộn trang (sticky) hoặc nút Lên đầu trang (fixed).",
+      "z-index & Stacking Context": "Khi thanh menu bị nội dung bên dưới đè lên khi cuộn trang.",
+      "Pseudo-classes (:hover...)": "Đổi màu nút khi rê chuột vào hoặc làm nổi bật ô đang gõ chữ.",
+      "Pseudo-elements (::before, ::after)": "Thêm chữ/icon trang trí (vd: NEW, dấu *) mà không phải sửa HTML.",
+      "Background CSS": "Làm ảnh nền phủ kín banner (cover) mà không bị méo ảnh.",
+      "display: flex": "Xếp menu, danh sách nút, hoặc ảnh + chữ nằm ngang trên 1 hàng.",
+      "justify-content & align-items": "Căn giữa 1 nút/chữ nằm gọn chính giữa màn hình hoặc đẩy 2 đầu header.",
+      "flex-wrap: wrap": "Làm danh sách thẻ sản phẩm tự rớt xuống dòng khi màn hình hẹp.",
+      "display: grid": "Chia lưới nhiều hàng × nhiều cột (như trang danh sách sản phẩm).",
+      "Chuẩn BEM": "Khi dự án lớn dần và muốn tên class rõ nghĩa, không bao giờ đụng nhau.",
+      "@media queries": "Khi giao diện đẹp trên máy tính nhưng bị vỡ/tràn trên điện thoại.",
+      "@container": "Khi 1 thẻ Card dùng ở cả cột phụ hẹp lẫn vùng nội dung rộng."
+    };
+
+    const JARGON_MAP = {
+      "viewport": "Khung nhìn: vùng màn hình thực tế hiển thị trang web trong trình duyệt.",
+      "cascade": "Xếp tầng: cùng độ ưu tiên thì dòng CSS viết sau ghi đè dòng trước.",
+      "specificity": "Độ ưu tiên: so sánh #ID > .class > thẻ để xem dòng CSS nào thắng.",
+      "semantic": "Ngữ nghĩa: đặt thẻ đúng vai trò (header, nav, main...) để dễ đọc & SEO.",
+      "padding": "Đệm trong: khoảng trống nằm bên trong đường viền (có màu nền).",
+      "margin": "Lề ngoài: khoảng trống bên ngoài đường viền (trong suốt).",
+      "border": "Đường viền bao quanh phần nội dung và padding.",
+      "block": "Thẻ khối: chiếm trọn 1 hàng ngang và tự xuống dòng mới.",
+      "inline": "Thẻ cùng dòng: chỉ rộng vừa nội dung, nằm cạnh nhau trên 1 hàng.",
+      "sticky": "Dính: trôi theo trang, cuộn tới ngưỡng (vd top: 0) thì dính lại.",
+      "absolute": "Tuyệt đối: tách khỏi luồng chuẩn, bám vào cha gần nhất có position khác static.",
+      "relative": "Tương đối: giữ chỗ gốc, dùng để làm điểm tựa cho con absolute.",
+      "fixed": "Cố định: ghim chặt vào màn hình, không trôi khi cuộn trang.",
+      "static": "Mặc định của HTML: top/right/bottom/left không có tác dụng.",
+      "selector": "Bộ chọn: phần đứng trước dấu { để chọn thẻ HTML cần tô CSS."
+    };
+
+    const jargonRegex = new RegExp("\\b(" + Object.keys(JARGON_MAP).join("|") + ")\\b", "gi");
+
+    function renderWithJargon(targetEl, text) {
+      targetEl.innerHTML = "";
+      let lastIndex = 0;
+      text.replace(jargonRegex, (match, _g, offset) => {
+        if (offset > lastIndex) {
+          targetEl.appendChild(document.createTextNode(text.slice(lastIndex, offset)));
+        }
+        const span = document.createElement("span");
+        span.className = "jargon-tip";
+        span.title = JARGON_MAP[match.toLowerCase()];
+        span.textContent = match;
+        targetEl.appendChild(span);
+        lastIndex = offset + match.length;
+        return match;
+      });
+      if (lastIndex < text.length) {
+        targetEl.appendChild(document.createTextNode(text.slice(lastIndex)));
+      }
+    }
+
     function showPopup(card, item, groupTitle) {
       clearTimeout(hideTimer);
       if (currentCard) currentCard.classList.remove("is-active");
@@ -1766,8 +2102,18 @@
 
       popupTitle.textContent = item.name;
       popupCat.textContent = groupTitle;
-      popupDesc.textContent = item.desc;
-      popupNote.textContent = "Lưu ý: " + item.note;
+      renderWithJargon(popupDesc, item.desc);
+
+      const whenEl = document.getElementById("popupWhen");
+      const whenText = item.when || WHEN_TO_USE[item.name] || "";
+      if (whenText) {
+        whenEl.textContent = "Dùng khi nào? " + whenText;
+        whenEl.classList.add("visible");
+      } else {
+        whenEl.classList.remove("visible");
+      }
+
+      renderWithJargon(popupNote, "Lưu ý: " + item.note);
       popupCode.textContent = item.code;
 
       popup.classList.add("visible");
@@ -2530,6 +2876,211 @@
       });
 
       updateFlex();
+      return card;
+    }
+
+    const bmState = { pad: 20, border: 4, margin: 16, mode: "border-box" };
+    const baState = { active: "box-sizing", fixed: false };
+
+    function buildBoxModelCard() {
+      const card = document.createElement("div");
+      card.className = "lab-card";
+      card.innerHTML = `
+        <div class="lab-head">
+          <h3>📦 Box Model 4 màu — Kéo thanh trượt xem hộp biến đổi</h3>
+          <span class="lab-tag">Học trực quan</span>
+        </div>
+        <div class="bm-grid">
+          <div class="bm-sliders">
+            <div class="bm-slider-row">
+              <label for="bmPad"><span style="color:#166534;">Padding (đệm trong)</span><span id="bmPadVal">20px</span></label>
+              <input type="range" id="bmPad" min="0" max="40" value="20" />
+            </div>
+            <div class="bm-slider-row">
+              <label for="bmBorder"><span style="color:#b45309;">Border (đường viền)</span><span id="bmBorderVal">4px</span></label>
+              <input type="range" id="bmBorder" min="0" max="16" value="4" />
+            </div>
+            <div class="bm-slider-row">
+              <label for="bmMargin"><span style="color:#c2410c;">Margin (lề ngoài)</span><span id="bmMarginVal">16px</span></label>
+              <input type="range" id="bmMargin" min="0" max="32" value="16" />
+            </div>
+            <div class="bm-toggle-row">
+              <button type="button" class="bm-mode-btn" id="bmContentBox">content-box</button>
+              <button type="button" class="bm-mode-btn" id="bmBorderBox">border-box</button>
+            </div>
+            <div style="font-size:0.78rem;color:#64748b;">Cố định <code>width: 200px</code> để so sánh sự khác nhau giữa 2 chế độ.</div>
+          </div>
+          <div class="bm-visual-wrap">
+            <div class="bm-layer bm-margin" id="bmLayerMargin">
+              <span class="bm-layer-tag">Margin (trong suốt)</span>
+              <div class="bm-layer bm-border" id="bmLayerBorder">
+                <div class="bm-layer bm-padding" id="bmLayerPadding">
+                  <span class="bm-layer-tag">Padding</span>
+                  <div class="bm-content" id="bmLayerContent">Content<br>width: 200px</div>
+                </div>
+              </div>
+            </div>
+            <div class="bm-readout" id="bmReadout"></div>
+          </div>
+        </div>
+      `;
+
+      const padIn = card.querySelector("#bmPad");
+      const borIn = card.querySelector("#bmBorder");
+      const marIn = card.querySelector("#bmMargin");
+      const btnCB = card.querySelector("#bmContentBox");
+      const btnBB = card.querySelector("#bmBorderBox");
+      const lMargin = card.querySelector("#bmLayerMargin");
+      const lBorder = card.querySelector("#bmLayerBorder");
+      const lPadding = card.querySelector("#bmLayerPadding");
+      const lContent = card.querySelector("#bmLayerContent");
+      const readout = card.querySelector("#bmReadout");
+
+      function updateBM() {
+        bmState.pad = Number(padIn.value);
+        bmState.border = Number(borIn.value);
+        bmState.margin = Number(marIn.value);
+
+        card.querySelector("#bmPadVal").textContent = bmState.pad + "px";
+        card.querySelector("#bmBorderVal").textContent = bmState.border + "px";
+        card.querySelector("#bmMarginVal").textContent = bmState.margin + "px";
+
+        btnCB.classList.toggle("active", bmState.mode === "content-box");
+        btnBB.classList.toggle("active", bmState.mode === "border-box");
+
+        lMargin.style.padding = bmState.margin + "px";
+        lBorder.style.borderWidth = bmState.border + "px";
+        lPadding.style.padding = bmState.pad + "px";
+
+        const setW = 200;
+        let totalW, contentW;
+        if (bmState.mode === "border-box") {
+          totalW = setW;
+          contentW = Math.max(40, setW - bmState.pad * 2 - bmState.border * 2);
+          lContent.style.width = contentW + "px";
+          lContent.innerHTML = `Content<br>${contentW}px`;
+          readout.innerHTML = `✅ <b>border-box:</b> Tổng chiều rộng hộp (gồm viền) giữ đúng <b>${totalW}px</b>`;
+        } else {
+          contentW = setW;
+          totalW = setW + bmState.pad * 2 + bmState.border * 2;
+          lContent.style.width = contentW + "px";
+          lContent.innerHTML = `Content<br>${contentW}px`;
+          readout.innerHTML = `⚠️ <b>content-box:</b> Bị phình thành <b>${totalW}px</b> (200 + ${bmState.pad * 2} pad + ${bmState.border * 2} viền)`;
+        }
+      }
+
+      padIn.value = bmState.pad;
+      borIn.value = bmState.border;
+      marIn.value = bmState.margin;
+      [padIn, borIn, marIn].forEach((el) => el.addEventListener("input", updateBM));
+      btnCB.addEventListener("click", () => { bmState.mode = "content-box"; updateBM(); });
+      btnBB.addEventListener("click", () => { bmState.mode = "border-box"; updateBM(); });
+
+      updateBM();
+      return card;
+    }
+
+    function buildBeforeAfterCard() {
+      const DEMOS = {
+        "box-sizing": {
+          label: "1. Quên border-box",
+          badText: "SAI: Đặt width: 220px nhưng thêm padding + border nên hộp bị phình to tràn ra khỏi khung xám.",
+          goodText: "ĐÚNG: Có box-sizing: border-box nên hộp vẫn nằm gọn đúng 220px trong khung.",
+          render: (fixed) => `
+            <div style="width:220px;border:2px dashed #94a3b8;padding:4px 0;background:#fff;">
+              <div style="width:220px;padding:18px;border:5px solid ${fixed ? "#059669" : "#dc2626"};box-sizing:${fixed ? "border-box" : "content-box"};background:${fixed ? "#ecfdf5" : "#fef2f2"};font-size:0.84rem;font-weight:700;text-align:center;">
+                ${fixed ? "Vừa khít khung (220px)" : "Bị tràn khung (266px)!"}
+              </div>
+            </div>
+          `
+        },
+        "relative": {
+          label: "2. Quên relative ở cha",
+          badText: "SAI: Thẻ cha chưa có position: relative nên nhãn HOT bay lên góc khung ngoài thay vì bám vào thẻ sản phẩm.",
+          goodText: "ĐÚNG: Thẻ cha có position: relative làm điểm tựa, nhãn HOT nằm gọn ngay góc thẻ.",
+          render: (fixed) => `
+            <div style="position:relative;height:132px;background:#e2e8f0;border-radius:10px;padding:24px 16px;">
+              <span style="font-size:0.72rem;color:#475569;">Khung ngoài (trang web)</span>
+              <div style="position:${fixed ? "relative" : "static"};width:220px;background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:16px;margin-top:10px;">
+                <strong style="font-size:0.9rem;">Thẻ sản phẩm</strong>
+                <div style="font-size:0.78rem;color:#64748b;">Giá: 86.000đ</div>
+                <span style="position:absolute;top:6px;right:6px;background:${fixed ? "#059669" : "#dc2626"};color:#fff;font-size:0.7rem;font-weight:700;padding:2px 8px;border-radius:99px;">HOT</span>
+              </div>
+            </div>
+          `
+        },
+        "sticky-bg": {
+          label: "3. Sticky quên màu nền",
+          badText: "SAI: Header sticky chưa có background-color (trong suốt) — hãy cuộn khung bên dưới để thấy chữ đè lên nhau!",
+          goodText: "ĐÚNG: Có background-color: #1e3a8a và z-index nên che kín chữ trôi bên dưới khi cuộn.",
+          render: (fixed) => `
+            <div style="height:125px;overflow-y:auto;border:1px solid #cbd5e1;border-radius:10px;background:#fff;">
+              <div style="position:sticky;top:0;z-index:2;padding:8px 12px;font-weight:700;font-size:0.86rem;background:${fixed ? "#1e3a8a" : "transparent"};color:${fixed ? "#fff" : "#dc2626"};">
+                Thanh Menu (cuộn thử xuống ↓)
+              </div>
+              <div style="padding:8px 12px;font-size:0.84rem;line-height:1.8;color:#334155;">
+                Dòng nội dung 1 — đang cuộn qua menu<br>
+                Dòng nội dung 2 — ${fixed ? "bị che gọn gàng" : "xuyên qua chữ menu!"}<br>
+                Dòng nội dung 3 — tiếp tục cuộn xuống<br>
+                Dòng nội dung 4 — cuối danh sách
+              </div>
+            </div>
+          `
+        }
+      };
+
+      const card = document.createElement("div");
+      card.className = "lab-card";
+      card.innerHTML = `
+        <div class="lab-head">
+          <h3>👀 Công tắc Sai vs Đúng — Thấy lỗi tận mắt</h3>
+          <span class="lab-tag">3 lỗi hay gặp</span>
+        </div>
+        <div class="ba-tabs" id="baTabs"></div>
+        <div class="ba-switch-bar">
+          <div class="ba-switch">
+            <button type="button" class="bad" id="baBad">❌ Khi quên code (Sai)</button>
+            <button type="button" class="good" id="baGood">✅ Khi sửa đúng</button>
+          </div>
+        </div>
+        <div class="ba-stage" id="baStage"></div>
+        <div class="ba-explain" id="baExplain"></div>
+      `;
+
+      const tabsEl = card.querySelector("#baTabs");
+      const btnBad = card.querySelector("#baBad");
+      const btnGood = card.querySelector("#baGood");
+      const stageEl = card.querySelector("#baStage");
+      const explainEl = card.querySelector("#baExplain");
+
+      function renderBA() {
+        tabsEl.innerHTML = "";
+        Object.keys(DEMOS).forEach((key) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "ba-tab" + (baState.active === key ? " active" : "");
+          b.textContent = DEMOS[key].label;
+          b.addEventListener("click", () => {
+            baState.active = key;
+            baState.fixed = false;
+            renderBA();
+          });
+          tabsEl.appendChild(b);
+        });
+
+        btnBad.classList.toggle("active", !baState.fixed);
+        btnGood.classList.toggle("active", baState.fixed);
+
+        const cur = DEMOS[baState.active];
+        stageEl.innerHTML = cur.render(baState.fixed);
+        explainEl.className = "ba-explain " + (baState.fixed ? "is-good" : "is-bad");
+        explainEl.textContent = baState.fixed ? cur.goodText : cur.badText;
+      }
+
+      btnBad.addEventListener("click", () => { baState.fixed = false; renderBA(); });
+      btnGood.addEventListener("click", () => { baState.fixed = true; renderBA(); });
+
+      renderBA();
       return card;
     }
 
