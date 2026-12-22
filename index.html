@@ -942,6 +942,77 @@
       border-left: 3px solid #059669;
     }
 
+    /* Unit Converter */
+    .uc-inputs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .uc-field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+
+    .uc-field input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .uc-field input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .uc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .uc-table th {
+      text-align: left;
+      background: #f1f5f9;
+      padding: 8px 12px;
+      font-size: 0.78rem;
+      color: #475569;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .uc-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .uc-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .uc-val {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 0.96rem;
+    }
+
+    .uc-formula {
+      color: #334155;
+      font-size: 0.82rem;
+    }
+
     @media (max-width: 720px) {
       .bm-grid {
         grid-template-columns: 1fr;
@@ -1532,16 +1603,16 @@
           {
             name: "rem vs em",
             short: "Đơn vị tương đối theo cỡ chữ",
-            desc: "rem (root em) tính theo cỡ chữ thẻ gốc <html> (mặc định 16px, nếu người dùng chỉnh Chrome cỡ Lớn sẽ thành 20px; đổi từ px: chia 16). em trong font-size tính theo thẻ cha; em ở thuộc tính khác (width, padding...) tính theo cỡ chữ chính nó.",
-            note: "Không dùng em cho danh mục lồng nhiều cấp vì bị nhân cộng dồn; hãy dùng rem cho cỡ chữ toàn trang.",
-            code: "/* 32px / 16 = 2rem; 14px / 16 = 0.875rem */\nh1 { font-size: 2rem; }\nfooter { font-size: 0.875rem; }"
+            desc: "rem (root em) tính theo cỡ chữ thẻ gốc <html> (Trung bình 16px, Lớn 20px). Công thức: rem = px ÷ cỡ chữ html | đổi ngược: px = rem × cỡ chữ html. em trong font-size nhân theo thẻ cha; em ở thuộc tính khác (width, padding) nhân theo cỡ chữ chính nó.",
+            note: "Không dùng em cho danh mục lồng nhiều cấp vì bị nhân cộng dồn (vd: 16 × 1.25 × 1.25 × 1.25 = 31.25px); hãy dùng rem cho cỡ chữ toàn trang.",
+            code: "/* 32px ÷ 16 = 2rem; 14px ÷ 16 = 0.875rem */\nh1 { font-size: 2rem; }\nfooter { font-size: 0.875rem; }"
           },
           {
             name: "%, vw, vh",
             short: "Tỷ lệ theo cha & màn hình",
-            desc: "% tính theo kích thước thẻ cha. vw là 1% bề rộng khung nhìn (viewport); vh là 1% chiều cao khung nhìn.",
+            desc: "% tính theo thẻ cha: (px ÷ rộng cha) × 100. vw là 1% bề rộng màn hình: (px ÷ rộng màn hình) × 100. vh là 1% chiều cao màn hình: (px ÷ cao màn hình) × 100.",
             note: "height: 100% không có tác dụng nếu thẻ cha (body) chưa có chiều cao cố định — khi cần cao bằng màn hình hãy dùng 100vh.",
-            code: "table { width: 100%; }\n.hero { height: 100vh; }"
+            code: "/* VD: 187 ÷ 374 × 100 = 50% */\nsection { width: 50%; }\n.hero { height: 100vh; }"
           },
           {
             name: "padding, border, margin",
@@ -1553,7 +1624,7 @@
           {
             name: "box-sizing: border-box",
             short: "Giữ cố định kích thước hộp",
-            desc: "Mặc định (content-box): width chỉ tính vùng nội dung, thêm padding và border sẽ làm hộp phình to và dễ gây cuộn ngang trên điện thoại. Đặt border-box để width bao gồm cả nội dung, padding và border.",
+            desc: "Công thức content-box (mặc định): Tổng rộng = width + 2×padding + 2×border (dễ tràn màn hình). Công thức border-box: Vùng nội dung = width − 2×padding − 2×border (tổng hộp luôn đúng bằng width).",
             note: "Quy ước luôn đặt * { box-sizing: border-box; } ngay đầu file CSS để quy tắc viết sau còn ghi đè được.",
             code: "* {\n  box-sizing: border-box;\n}"
           },
@@ -1878,6 +1949,7 @@
         }
         if (!keyword && group.id === "css-box") {
           section.appendChild(buildBoxModelCard());
+          section.appendChild(buildUnitConverterCard());
         }
         if (!keyword && group.id === "css-pos") {
           section.appendChild(buildBeforeAfterCard());
@@ -2959,13 +3031,13 @@
           contentW = Math.max(40, setW - bmState.pad * 2 - bmState.border * 2);
           lContent.style.width = contentW + "px";
           lContent.innerHTML = `Content<br>${contentW}px`;
-          readout.innerHTML = `✅ <b>border-box:</b> Tổng chiều rộng hộp (gồm viền) giữ đúng <b>${totalW}px</b>`;
+          readout.innerHTML = `✅ <b>border-box:</b> Tổng hộp giữ đúng <b>${totalW}px</b> &nbsp;(Content = 200 − ${bmState.pad * 2} pad − ${bmState.border * 2} viền = <b>${Math.max(0, setW - bmState.pad * 2 - bmState.border * 2)}px</b>)`;
         } else {
           contentW = setW;
           totalW = setW + bmState.pad * 2 + bmState.border * 2;
           lContent.style.width = contentW + "px";
           lContent.innerHTML = `Content<br>${contentW}px`;
-          readout.innerHTML = `⚠️ <b>content-box:</b> Bị phình thành <b>${totalW}px</b> (200 + ${bmState.pad * 2} pad + ${bmState.border * 2} viền)`;
+          readout.innerHTML = `⚠️ <b>content-box:</b> Tổng hộp = 200 + ${bmState.pad * 2} pad + ${bmState.border * 2} viền = <b>${totalW}px</b>`;
         }
       }
 
@@ -3081,6 +3153,130 @@
       btnGood.addEventListener("click", () => { baState.fixed = true; renderBA(); });
 
       renderBA();
+      return card;
+    }
+
+    const ucState = { px: 24, root: 16, parentW: 374, vw: 390, vh: 844 };
+
+    function fmtNum(n) {
+      return Number(n.toFixed(3)).toString();
+    }
+
+    function buildUnitConverterCard() {
+      const card = document.createElement("div");
+      card.className = "lab-card";
+      card.innerHTML = `
+        <div class="lab-head">
+          <h3>📐 Máy chuyển đổi đơn vị CSS &amp; Cách tính chi tiết</h3>
+          <span class="lab-tag">Tính tự động</span>
+        </div>
+        <div class="spec-presets">
+          <span style="font-size:0.78rem;color:#64748b;align-self:center;">Ví dụ nhanh:</span>
+          <button type="button" class="preset-chip uc-preset" data-px="14">14px (footer)</button>
+          <button type="button" class="preset-chip uc-preset" data-px="16">16px (body)</button>
+          <button type="button" class="preset-chip uc-preset" data-px="24">24px (h2)</button>
+          <button type="button" class="preset-chip uc-preset" data-px="32">32px (h1)</button>
+          <button type="button" class="preset-chip uc-preset" data-px="187">187px (50% mobile)</button>
+        </div>
+        <div class="uc-inputs">
+          <div class="uc-field">
+            <label for="ucPx">Giá trị cần đổi (px)</label>
+            <input type="number" id="ucPx" min="0" step="1" />
+          </div>
+          <div class="uc-field">
+            <label for="ucRoot">Cỡ chữ html (16 / 20)</label>
+            <input type="number" id="ucRoot" min="1" step="1" />
+          </div>
+          <div class="uc-field">
+            <label for="ucParent">Rộng thẻ cha (px)</label>
+            <input type="number" id="ucParent" min="1" step="1" />
+          </div>
+          <div class="uc-field">
+            <label for="ucVw">Rộng màn hình (px)</label>
+            <input type="number" id="ucVw" min="1" step="1" />
+          </div>
+          <div class="uc-field">
+            <label for="ucVh">Cao màn hình (px)</label>
+            <input type="number" id="ucVh" min="1" step="1" />
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="uc-table">
+            <thead>
+              <tr>
+                <th style="width:14%">Đơn vị</th>
+                <th style="width:22%">Kết quả</th>
+                <th style="width:64%">Công thức tính</th>
+              </tr>
+            </thead>
+            <tbody id="ucBody"></tbody>
+          </table>
+        </div>
+      `;
+
+      const inPx = card.querySelector("#ucPx");
+      const inRoot = card.querySelector("#ucRoot");
+      const inParent = card.querySelector("#ucParent");
+      const inVw = card.querySelector("#ucVw");
+      const inVh = card.querySelector("#ucVh");
+      const tbody = card.querySelector("#ucBody");
+
+      inPx.value = ucState.px;
+      inRoot.value = ucState.root;
+      inParent.value = ucState.parentW;
+      inVw.value = ucState.vw;
+      inVh.value = ucState.vh;
+
+      function updateUC() {
+        ucState.px = Math.max(0, Number(inPx.value) || 0);
+        ucState.root = Math.max(1, Number(inRoot.value) || 16);
+        ucState.parentW = Math.max(1, Number(inParent.value) || 374);
+        ucState.vw = Math.max(1, Number(inVw.value) || 390);
+        ucState.vh = Math.max(1, Number(inVh.value) || 844);
+
+        const rem = ucState.px / ucState.root;
+        const pct = (ucState.px / ucState.parentW) * 100;
+        const vw = (ucState.px / ucState.vw) * 100;
+        const vh = (ucState.px / ucState.vh) * 100;
+
+        tbody.innerHTML = `
+          <tr>
+            <td><b>rem</b></td>
+            <td class="uc-val">${fmtNum(rem)}rem</td>
+            <td class="uc-formula">${ucState.px} ÷ ${ucState.root} (cỡ chữ html) = <b>${fmtNum(rem)}rem</b></td>
+          </tr>
+          <tr>
+            <td><b>em</b></td>
+            <td class="uc-val">${fmtNum(rem)}em</td>
+            <td class="uc-formula">${ucState.px} ÷ ${ucState.root} (cỡ chữ cha) = <b>${fmtNum(rem)}em</b> *(đổi nếu cha khác ${ucState.root}px)*</td>
+          </tr>
+          <tr>
+            <td><b>%</b></td>
+            <td class="uc-val">${fmtNum(pct)}%</td>
+            <td class="uc-formula">(${ucState.px} ÷ ${ucState.parentW} rộng cha) × 100 = <b>${fmtNum(pct)}%</b></td>
+          </tr>
+          <tr>
+            <td><b>vw</b></td>
+            <td class="uc-val">${fmtNum(vw)}vw</td>
+            <td class="uc-formula">(${ucState.px} ÷ ${ucState.vw} rộng màn hình) × 100 = <b>${fmtNum(vw)}vw</b></td>
+          </tr>
+          <tr>
+            <td><b>vh</b></td>
+            <td class="uc-val">${fmtNum(vh)}vh</td>
+            <td class="uc-formula">(${ucState.px} ÷ ${ucState.vh} cao màn hình) × 100 = <b>${fmtNum(vh)}vh</b></td>
+          </tr>
+        `;
+      }
+
+      [inPx, inRoot, inParent, inVw, inVh].forEach((el) => el.addEventListener("input", updateUC));
+      card.querySelectorAll(".uc-preset").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          inPx.value = btn.dataset.px;
+          updateUC();
+        });
+      });
+
+      updateUC();
       return card;
     }
 
