@@ -193,16 +193,42 @@
     .popup {
       position: fixed;
       z-index: 1000;
-      width: min(420px, calc(100vw - 24px));
+      width: min(460px, calc(100vw - 24px));
       background: var(--surface);
       border: 1px solid #cbd5e1;
       border-radius: 16px;
       box-shadow: var(--shadow);
-      padding: 18px;
+      padding: 18px 20px;
       opacity: 0;
       pointer-events: none;
       transform: translateY(6px) scale(0.98);
       transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .popup-points {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .popup-points li {
+      line-height: 1.5;
+    }
+
+    .popup-points li::marker {
+      color: var(--primary);
+    }
+
+    .popup-key {
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .popup-when strong,
+    .popup-note strong {
+      font-weight: 700;
     }
 
     .popup.visible {
@@ -2144,10 +2170,9 @@
       "selector": "Bộ chọn: phần đứng trước dấu { để chọn thẻ HTML cần tô CSS."
     };
 
-    const jargonRegex = new RegExp("\\b(" + Object.keys(JARGON_MAP).join("|") + ")\\b", "gi");
+    const jargonRegex = new RegExp("(?<![a-zA-Z0-9-])(" + Object.keys(JARGON_MAP).join("|") + ")(?![a-zA-Z0-9-])", "gi");
 
-    function renderWithJargon(targetEl, text) {
-      targetEl.innerHTML = "";
+    function appendWithJargon(targetEl, text) {
       let lastIndex = 0;
       text.replace(jargonRegex, (match, _g, offset) => {
         if (offset > lastIndex) {
@@ -2166,6 +2191,38 @@
       }
     }
 
+    function renderFormattedDesc(targetEl, text) {
+      targetEl.innerHTML = "";
+      // Split sentences on ". " (avoiding decimal numbers like 1.6)
+      const parts = text
+        .split(/(?<![0-9])\.\s+(?=[A-ZÀ-Ỹa-z0-9<:.#*@])/)
+        .map((s) => s.trim().replace(/\.$/, ""))
+        .filter(Boolean);
+
+      if (parts.length <= 1) {
+        appendWithJargon(targetEl, text);
+        return;
+      }
+
+      const ul = document.createElement("ul");
+      ul.className = "popup-points";
+      parts.forEach((sentence) => {
+        const li = document.createElement("li");
+        const colonIdx = sentence.indexOf(": ");
+        if (colonIdx > 0 && colonIdx <= 34 && !sentence.slice(0, colonIdx).includes("(")) {
+          const strong = document.createElement("span");
+          strong.className = "popup-key";
+          strong.textContent = sentence.slice(0, colonIdx + 1) + " ";
+          li.appendChild(strong);
+          appendWithJargon(li, sentence.slice(colonIdx + 2));
+        } else {
+          appendWithJargon(li, sentence);
+        }
+        ul.appendChild(li);
+      });
+      targetEl.appendChild(ul);
+    }
+
     function showPopup(card, item, groupTitle) {
       clearTimeout(hideTimer);
       if (currentCard) currentCard.classList.remove("is-active");
@@ -2174,18 +2231,27 @@
 
       popupTitle.textContent = item.name;
       popupCat.textContent = groupTitle;
-      renderWithJargon(popupDesc, item.desc);
+      renderFormattedDesc(popupDesc, item.desc);
 
       const whenEl = document.getElementById("popupWhen");
       const whenText = item.when || WHEN_TO_USE[item.name] || "";
       if (whenText) {
-        whenEl.textContent = "Dùng khi nào? " + whenText;
+        whenEl.innerHTML = "";
+        const lbl = document.createElement("strong");
+        lbl.textContent = "Dùng khi nào: ";
+        whenEl.appendChild(lbl);
+        whenEl.appendChild(document.createTextNode(whenText));
         whenEl.classList.add("visible");
       } else {
         whenEl.classList.remove("visible");
       }
 
-      renderWithJargon(popupNote, "Lưu ý: " + item.note);
+      popupNote.innerHTML = "";
+      const noteLbl = document.createElement("strong");
+      noteLbl.textContent = "Lưu ý: ";
+      popupNote.appendChild(noteLbl);
+      popupNote.appendChild(document.createTextNode(item.note));
+
       popupCode.textContent = item.code;
 
       popup.classList.add("visible");
