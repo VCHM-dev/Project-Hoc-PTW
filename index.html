@@ -2104,50 +2104,173 @@
 
     const WHEN_TO_USE = {
       "<!DOCTYPE html>": "Dòng đầu tiên của mọi file HTML khi bắt đầu làm trang web.",
-      "<head> & <body>": "Đặt cài đặt/link CSS vào <head>; đặt toàn bộ chữ, ảnh, nút nhìn thấy vào <body>.",
-      "<meta>": "Mọi trang web tiếng Việt và muốn hiển thị đẹp trên điện thoại.",
-      "<h1> – <h6> & <p>": "<h1> cho tiêu đề chính của trang, <h2>/<h3> cho mục nhỏ, <p> cho đoạn văn.",
-      "<ul>, <ol>, <li>": "Làm menu điều hướng, danh sách tính năng hoặc các bước hướng dẫn.",
-      "<a> & <img>": "Chèn link chuyển trang, mở website ngoài và hiển thị ảnh sản phẩm/bìa sách.",
-      "<table>, <tr>, <th>, <td>": "Hiển thị dữ liệu dạng bảng như bảng giá, thời khóa biểu, bảng điểm.",
-      "<caption>, <thead>, <tbody>, <tfoot>": "Khi làm bảng dữ liệu chuẩn, dễ đọc cho cả người dùng lẫn trình đọc màn hình.",
-      "<br>, <hr> & <!-- ... -->": "Xuống dòng ngắn trong địa chỉ/thơ (<br>), kẻ vạch ngăn mục (<hr>), ghi chú nhắc mình.",
-      "<strong>, <b>, <em>, <i>": "Nhấn mạnh cảnh báo quan trọng (<strong>) hoặc từ khóa dễ nhìn (<b>).",
-      "<blockquote>": "Trích dẫn một câu nói hay hoặc đoạn văn từ nguồn khác.",
-      "<form>": "Trang đăng nhập, đăng ký, tìm kiếm, đặt hàng hoặc liên hệ.",
-      "<label> & <input>": "Tạo các ô nhập tên, email, mật khẩu, số điện thoại, tick chọn...",
-      "<select>, <textarea>, <button>": "Chọn tỉnh/thành (<select>), nhập ghi chú dài (<textarea>), nút Gửi (<button>).",
-      "<header>, <nav>, <main>, <footer>": "Dựng bộ khung chuẩn cho mọi website chuyên nghiệp.",
-      "<article>, <section>, <aside>": "Tách từng bài viết (<article>), từng khu vực nội dung (<section>) và cột phụ (<aside>).",
-      "<div> & <span>": "Khi cần gom hộp để làm CSS mà không có thẻ Semantic nào phù hợp.",
+      "<head> & <body>": [
+        "<head>: Khai báo bảng mã, tiêu đề tab, link CSS/font (không hiện lên trang).",
+        "<body>: Đặt toàn bộ chữ, ảnh, bảng, nút bấm người dùng nhìn thấy."
+      ],
+      "<meta>": [
+        "charset=\"UTF-8\": Bắt buộc cho mọi trang có tiếng Việt có dấu.",
+        "name=\"viewport\": Bắt buộc để giao diện không bị thu nhỏ bé xíu trên điện thoại."
+      ],
+      "<h1> – <h6> & <p>": [
+        "<h1>: Tiêu đề chính lớn nhất (mỗi trang chỉ nên có 1).",
+        "<h2> – <h6>: Chia tiêu đề mục lớn đến mục con theo đúng thứ tự.",
+        "<p>: Viết từng đoạn văn bản thông thường."
+      ],
+      "<ul>, <ol>, <li>": [
+        "<ul>: Menu điều hướng, danh sách tính năng không cần đánh số.",
+        "<ol>: Các bước hướng dẫn (Bước 1, 2, 3) hoặc bảng xếp hạng.",
+        "<li>: Từng dòng mục nằm bên trong <ul> hoặc <ol>."
+      ],
+      "<a> & <img>": [
+        "<a>: Chèn link chuyển trang, link menu hoặc mở tab ngoài (target=\"_blank\").",
+        "<img>: Chèn ảnh sản phẩm, ảnh đại diện, bìa sách (nhớ thêm alt)."
+      ],
+      "<table>, <tr>, <th>, <td>": [
+        "<table>: Khi cần hiển thị dữ liệu dạng bảng (bảng giá, lịch học, bảng điểm).",
+        "<tr>: Tạo thêm 1 hàng ngang mới trong bảng.",
+        "<th>: Ô tiêu đề cột/hàng (tự in đậm).",
+        "<td>: Ô chứa dữ liệu thường."
+      ],
+      "<caption>, <thead>, <tbody>, <tfoot>": [
+        "<caption>: Đặt tên/tiêu đề giải thích cho cả bảng.",
+        "<thead>: Gom nhóm các hàng tiêu đề cột ở đầu bảng.",
+        "<tbody>: Gom nhóm phần dữ liệu chính ở giữa bảng.",
+        "<tfoot>: Gom hàng tổng cộng, ghi chú ở chân bảng."
+      ],
+      "<br>, <hr> & <!-- ... -->": [
+        "<br>: Ngắt xuống dòng trong địa chỉ, thơ (không tách thành đoạn mới).",
+        "<hr>: Kẻ đường ngang chia tách 2 phần nội dung.",
+        "<!-- ... -->: Ghi chú nhắc bản thân hoặc tạm tắt 1 đoạn HTML."
+      ],
+      "<strong>, <b>, <em>, <i>": [
+        "<strong>: Nhấn mạnh cảnh báo/thông tin thực sự quan trọng.",
+        "<b>: In đậm mã sản phẩm, từ khóa cho dễ liếc mắt.",
+        "<em>: Nhấn giọng một từ khi đọc câu.",
+        "<i>: Ghi thuật ngữ, tên tác phẩm hoặc từ nước ngoài."
+      ],
+      "<blockquote>": "Trích dẫn một câu nói hay hoặc đoạn văn dài từ nguồn khác.",
+      "<form>": [
+        "method=\"GET\": Dùng cho ô tìm kiếm, bộ lọc (hiện trên thanh URL).",
+        "method=\"POST\": Dùng cho đăng nhập, đăng ký, đặt hàng (ẩn dữ liệu mật khẩu)."
+      ],
+      "<label> & <input>": [
+        "<label>: Gắn chữ mô tả — bấm vào chữ tự nhảy con trỏ vào ô nhập.",
+        "<input>: Tạo ô nhập theo loại (text, email, password, number, date, radio, checkbox)."
+      ],
+      "<select>, <textarea>, <button>": [
+        "<select>: Menu thả xuống chọn 1 trong nhiều mục (vd: tỉnh/thành).",
+        "<textarea>: Ô nhập ghi chú, bình luận dài nhiều dòng.",
+        "<button>: Nút Gửi form (type=\"submit\") hoặc Đặt lại (type=\"reset\")."
+      ],
+      "<header>, <nav>, <main>, <footer>": [
+        "<header>: Đầu trang (logo, thanh tìm kiếm, banner nhỏ).",
+        "<nav>: Thanh menu điều hướng chứa các link chính.",
+        "<main>: Vùng nội dung chính duy nhất của trang.",
+        "<footer>: Chân trang (địa chỉ, liên hệ, bản quyền)."
+      ],
+      "<article>, <section>, <aside>": [
+        "<article>: Một bài viết/thẻ sản phẩm độc lập, tách ra vẫn trọn ý.",
+        "<section>: Một khu vực chủ đề trong trang (luôn nên có tiêu đề).",
+        "<aside>: Cột phụ, ghi chú liên quan, gợi ý đọc thêm."
+      ],
+      "<div> & <span>": [
+        "<div>: Gom nhiều thẻ thành 1 khối để dàn layout bằng Flex/Grid.",
+        "<span>: Bọc 1–2 chữ giữa dòng để tô màu/đậm riêng (vd: giá tiền)."
+      ],
       "<dialog>": "Làm hộp thông báo/popup xác nhận bật lên giữa màn hình.",
-      "3 cách nhúng CSS": "Hầu như luôn dùng file .css riêng (External) để code gọn và tái sử dụng.",
-      "Tag, .Class, #ID, *": "Dùng .class để tạo kiểu hàng loạt; dùng * cho reset cơ bản đầu file.",
+      "3 cách nhúng CSS": [
+        "Inline (style=\"...\"): Chỉ dùng thử nhanh 1 thuộc tính trên 1 thẻ.",
+        "Internal (<style>): Khi làm file HTML nhỏ độc lập 1 trang.",
+        "External (<link>): Cách chuẩn luôn dùng trong dự án thật."
+      ],
+      "Tag, .Class, #ID, *": [
+        "Tag (p, h1): Đặt kiểu mặc định cho toàn bộ thẻ cùng loại.",
+        ".Class: Tạo kiểu dùng chung, lặp lại được cho nhiều thẻ.",
+        "#ID: Chọn đúng 1 phần tử duy nhất (ít dùng để style).",
+        "* (Toàn cục): Reset nhanh box-sizing, margin ở đầu file CSS."
+      ],
       "Specificity (Độ ưu tiên)": "Khi bạn viết CSS mà màu/cỡ chữ không chịu đổi vì bị dòng khác ghi đè.",
-      "Bộ chọn kết hợp": "Muốn chỉ đổi kiểu cho thẻ <a> bên trong <nav> mà không ảnh hưởng chỗ khác.",
+      "Bộ chọn kết hợp": [
+        "A B: Style mọi B nằm bên trong A (vd: nav a).",
+        "A > B: Chỉ style con trực tiếp ngay dưới A.",
+        "A, B: Dùng chung 1 đoạn CSS cho nhiều thẻ.",
+        ".a.b: Chỉ chọn thẻ có đồng thời cả 2 class."
+      ],
       "Biến CSS (--var & var())": "Khi cả web dùng chung 1–2 màu chủ đạo — đổi 1 chỗ là cả web đổi theo.",
-      "Typography & Color": "Mọi lúc chỉnh màu chữ, phông chữ, độ đậm và giãn dòng dễ đọc.",
-      "Google Fonts (preconnect & @import)": "Khi muốn dùng phông chữ đẹp từ Google Fonts (Be Vietnam Pro, Lora...).",
-      "CSS Nesting": "Khi muốn viết CSS gọn hơn, gom các kiểu con ngay trong khối cha.",
+      "Typography & Color": [
+        "color / background-color: Đổi màu chữ và màu nền.",
+        "font-family / font-size / font-weight: Chọn phông, cỡ chữ và độ đậm.",
+        "line-height: Giãn dòng (1.5–1.6) cho đoạn văn dễ đọc.",
+        "text-transform / text-decoration / letter-spacing: Đổi chữ hoa, bỏ gạch chân link <a>, giãn chữ.",
+        "text-align: Căn trái, giữa hoặc phải cho chữ."
+      ],
+      "Google Fonts (preconnect & @import)": [
+        "<link rel=\"preconnect\">: Kết nối sớm giúp tải font Google nhanh hơn.",
+        "@import: Khi muốn nhúng font/CSS khác ngay ở dòng 1 của file .css."
+      ],
+      "CSS Nesting": "Khi muốn viết CSS gọn hơn, gom các kiểu con và :hover ngay trong khối cha.",
       ":has() Selector": "Khi muốn đổi màu cả thẻ cha nếu ô checkbox bên trong được tick chọn.",
       "px (Pixels)": "Chỉnh viền mảnh (1px), bo góc nhỏ (8px) hoặc kích thước cố định.",
-      "rem vs em": "Luôn dùng rem cho cỡ chữ để chữ tự to lên khi người đọc chỉnh cỡ chữ trình duyệt.",
-      "%, vw, vh": "Dùng % cho bề rộng theo thẻ cha; dùng vh khi muốn khối cao bằng màn hình.",
-      "padding, border, margin": "padding đẩy chữ cách mép thẻ; border vẽ viền; margin đẩy các thẻ khác ra xa.",
+      "rem vs em": [
+        "rem: Dùng cho cỡ chữ toàn trang (tự to theo cài đặt cỡ chữ trình duyệt).",
+        "em: Dùng khi muốn padding/width tỉ lệ theo cỡ chữ của chính nút đó (tránh dùng cho font-size lồng nhau)."
+      ],
+      "%, vw, vh": [
+        "%: Chia bề rộng co giãn theo thẻ cha (vd: table { width: 100%; }).",
+        "vw: Bề rộng hoặc kích thước bám theo độ rộng màn hình.",
+        "vh: Chiều cao bám theo độ cao màn hình (vd: banner 100vh)."
+      ],
+      "padding, border, margin": [
+        "padding: Đẩy chữ/ảnh bên trong cách xa mép viền thẻ (có ăn màu nền).",
+        "border: Vẽ đường viền bao quanh thẻ (nhớ ghi solid).",
+        "margin: Đẩy khoảng cách giữa các thẻ bên ngoài (trong suốt) hoặc căn giữa (margin: 0 auto)."
+      ],
       "box-sizing: border-box": "Luôn đặt ngay đầu file CSS để thêm padding/border không làm vỡ khung.",
-      "dvh, svh, lvh": "Làm banner toàn màn hình trên điện thoại mà không bị thanh địa chỉ che mất.",
+      "dvh, svh, lvh": [
+        "dvh: Banner full màn hình điện thoại tự co giãn theo thanh địa chỉ.",
+        "svh: Chiều cao an toàn lúc thanh địa chỉ đang hiện đầy đủ.",
+        "lvh: Chiều cao tối đa lúc thanh địa chỉ đã thu gọn."
+      ],
       "clamp(min, val, max)": "Làm tiêu đề lớn tự nhỏ lại trên điện thoại mà không cần viết @media.",
-      "position: static, relative, absolute": "Ghim nhãn SALE/HOT hoặc nút đóng (×) vào góc của một thẻ sản phẩm.",
-      "position: fixed & sticky": "Làm thanh menu bám trên đầu khi cuộn trang (sticky) hoặc nút Lên đầu trang (fixed).",
-      "z-index & Stacking Context": "Khi thanh menu bị nội dung bên dưới đè lên khi cuộn trang.",
-      "Pseudo-classes (:hover...)": "Đổi màu nút khi rê chuột vào hoặc làm nổi bật ô đang gõ chữ.",
-      "Pseudo-elements (::before, ::after)": "Thêm chữ/icon trang trí (vd: NEW, dấu *) mà không phải sửa HTML.",
-      "Background CSS": "Làm ảnh nền phủ kín banner (cover) mà không bị méo ảnh.",
+      "position: static, relative, absolute": [
+        "static: Mặc định, không cần chỉnh tọa độ.",
+        "relative: Dời nhẹ mà vẫn giữ chỗ cũ, hoặc đặt lên cha làm điểm tựa.",
+        "absolute: Ghim nhãn SALE/HOT hoặc nút đóng (×) vào góc thẻ cha."
+      ],
+      "position: fixed & sticky": [
+        "fixed: Nút Lên đầu trang, nút Chat luôn đứng yên 1 góc màn hình.",
+        "sticky: Thanh menu trôi tới đỉnh (top: 0) thì bám dính lại."
+      ],
+      "z-index & Stacking Context": "Khi thanh menu sticky bị thẻ/ảnh bên dưới đè lên lúc cuộn trang.",
+      "Pseudo-classes (:hover...)": [
+        ":hover: Đổi màu, nổi nhẹ khi người dùng rê chuột vào.",
+        ":active: Hiệu ứng nhấn xuống ngay lúc click.",
+        ":focus: Làm nổi bật ô nhập liệu khi đang gõ.",
+        ":first-child / :last-child: Chọn riêng phần tử đầu hoặc cuối danh sách."
+      ],
+      "Pseudo-elements (::before, ::after)": [
+        "::before: Chèn icon/ký hiệu trang trí phía trước nội dung.",
+        "::after: Chèn nhãn (vd: NEW, dấu *) phía sau nội dung mà không sửa HTML."
+      ],
+      "Background CSS": [
+        "background-image: Chèn ảnh nền hoặc dải màu gradient phía sau chữ.",
+        "background-size: cover: Phủ kín toàn bộ banner/khung mà không làm méo ảnh.",
+        "background-position: center: Giữ phần giữa của ảnh nền luôn nằm trong khung.",
+        "background (shorthand): Viết gộp cả url, vị trí, kích thước và no-repeat trên 1 dòng."
+      ],
       "display: flex": "Xếp menu, danh sách nút, hoặc ảnh + chữ nằm ngang trên 1 hàng.",
-      "justify-content & align-items": "Căn giữa 1 nút/chữ nằm gọn chính giữa màn hình hoặc đẩy 2 đầu header.",
+      "justify-content & align-items": [
+        "justify-content: Căn dọc theo hướng xếp chính (giữa, dạt 2 đầu header).",
+        "align-items: Căn theo chiều vuông góc (giúp chữ và icon thẳng hàng ngang)."
+      ],
       "flex-wrap: wrap": "Làm danh sách thẻ sản phẩm tự rớt xuống dòng khi màn hình hẹp.",
       "display: grid": "Chia lưới nhiều hàng × nhiều cột (như trang danh sách sản phẩm).",
-      "Chuẩn BEM": "Khi dự án lớn dần và muốn tên class rõ nghĩa, không bao giờ đụng nhau.",
+      "Chuẩn BEM": [
+        "Block: Tên khối lớn độc lập (vd: .card, .btn).",
+        "__Element: Phần tử con bên trong khối (vd: .card__title).",
+        "--Modifier: Biến thể màu sắc/kích thước (vd: .btn--primary)."
+      ],
       "@media queries": "Khi giao diện đẹp trên máy tính nhưng bị vỡ/tràn trên điện thoại.",
       "@container": "Khi 1 thẻ Card dùng ở cả cột phụ hẹp lẫn vùng nội dung rộng."
     };
@@ -2193,10 +2316,10 @@
 
     function renderFormattedDesc(targetEl, text) {
       targetEl.innerHTML = "";
-      // Split sentences on ". " (avoiding decimal numbers like 1.6)
+      // Split sentences on ". " or "; " (avoiding decimal numbers like 1.6)
       const parts = text
-        .split(/(?<![0-9])\.\s+(?=[A-ZÀ-Ỹa-z0-9<:.#*@])/)
-        .map((s) => s.trim().replace(/\.$/, ""))
+        .split(/(?:(?<![0-9])\.\s+|;\s+)(?=[A-ZÀ-Ỹa-z0-9<:.#*@])/)
+        .map((s) => s.trim().replace(/[.;]$/, ""))
         .filter(Boolean);
 
       if (parts.length <= 1) {
@@ -2234,13 +2357,32 @@
       renderFormattedDesc(popupDesc, item.desc);
 
       const whenEl = document.getElementById("popupWhen");
-      const whenText = item.when || WHEN_TO_USE[item.name] || "";
-      if (whenText) {
+      const whenData = item.when || WHEN_TO_USE[item.name];
+      if (whenData) {
         whenEl.innerHTML = "";
         const lbl = document.createElement("strong");
-        lbl.textContent = "Dùng khi nào: ";
+        lbl.textContent = "Dùng khi nào:";
         whenEl.appendChild(lbl);
-        whenEl.appendChild(document.createTextNode(whenText));
+        if (Array.isArray(whenData)) {
+          const ul = document.createElement("ul");
+          ul.style.cssText = "margin:4px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:3px;";
+          whenData.forEach((line) => {
+            const li = document.createElement("li");
+            const idx = line.indexOf(": ");
+            if (idx > 0 && idx <= 34) {
+              const key = document.createElement("strong");
+              key.textContent = line.slice(0, idx + 1) + " ";
+              li.appendChild(key);
+              li.appendChild(document.createTextNode(line.slice(idx + 2)));
+            } else {
+              li.textContent = line;
+            }
+            ul.appendChild(li);
+          });
+          whenEl.appendChild(ul);
+        } else {
+          whenEl.appendChild(document.createTextNode(" " + whenData));
+        }
         whenEl.classList.add("visible");
       } else {
         whenEl.classList.remove("visible");
