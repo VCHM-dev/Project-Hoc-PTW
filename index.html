@@ -419,6 +419,296 @@
       transform: translateY(1px);
     }
 
+    /* Interactive Visual Labs */
+    .lab-card {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.06);
+    }
+
+    .lab-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .lab-head h3 {
+      font-size: 1.02rem;
+      color: #1e3a8a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lab-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+    }
+
+    /* Specificity Calculator */
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .spec-col {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .spec-col.winner {
+      border-color: #10b981;
+      background: #ecfdf5;
+    }
+
+    .spec-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .spec-input {
+      width: 100%;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.92rem;
+      padding: 9px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      outline: none;
+      margin-bottom: 10px;
+    }
+
+    .spec-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .spec-scores {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .score-pill {
+      flex: 1 1 70px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+      text-align: center;
+    }
+
+    .score-pill .num {
+      display: block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .score-pill .lbl {
+      font-size: 0.68rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .score-id .num { color: #2563eb; }
+    .score-cls .num { color: #7c3aed; }
+    .score-el .num { color: #0f766e; }
+
+    .spec-tokens {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.76rem;
+    }
+
+    .spec-tok {
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-weight: 600;
+    }
+
+    .spec-tok-id { background: #dbeafe; color: #1e40af; }
+    .spec-tok-cls { background: #ede9fe; color: #5b21b6; }
+    .spec-tok-el { background: #ccfbf1; color: #115e59; }
+
+    .spec-result-bar {
+      margin-top: 12px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #0f172a;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .spec-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .preset-chip {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: #334155;
+      cursor: pointer;
+    }
+
+    .preset-chip:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Flexbox Playground */
+    .flex-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .ctrl-group label {
+      display: block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+
+    .ctrl-group select,
+    .ctrl-group input[type="range"] {
+      width: 100%;
+    }
+
+    .ctrl-group select {
+      padding: 7px 9px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.83rem;
+      outline: none;
+    }
+
+    .ctrl-group select:focus {
+      border-color: var(--primary);
+    }
+
+    .flex-stage-wrap {
+      border: 2px dashed #93c5fd;
+      border-radius: 12px;
+      background: #f8fafc;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .flex-axis-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .flex-stage {
+      min-height: 190px;
+      display: flex;
+      background: #eff6ff;
+      border-radius: 10px;
+      padding: 10px;
+      transition: all 0.2s ease;
+    }
+
+    .flex-item {
+      min-width: 58px;
+      min-height: 52px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      color: #fff;
+      font-weight: 800;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.14);
+    }
+
+    .flex-code-bar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.83rem;
+      white-space: pre-wrap;
+    }
+
+    .copy-css-btn {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #475569;
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .copy-css-btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    @media (max-width: 720px) {
+      .spec-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .section-header {
       display: flex;
       flex-wrap: wrap;
@@ -1342,6 +1632,14 @@
         });
 
         section.appendChild(grid);
+
+        if (!keyword && group.id === "css-basic") {
+          section.appendChild(buildSpecificityCard());
+        }
+        if (!keyword && group.id === "css-layout") {
+          section.appendChild(buildFlexPlaygroundCard());
+        }
+
         contentRoot.appendChild(section);
       });
 
@@ -1893,6 +2191,317 @@
     practiceBackdrop.addEventListener("click", (e) => {
       if (e.target === practiceBackdrop) practiceBackdrop.classList.remove("open");
     });
+
+    // Interactive Labs State (persisted while filtering)
+    const specState = { a: "header nav .btn.primary", b: "#submit" };
+    const flexState = {
+      direction: "row",
+      justify: "center",
+      align: "center",
+      wrap: "nowrap",
+      gap: 12,
+      count: 4
+    };
+
+    function calcSpecificity(raw) {
+      let s = (raw || "").trim();
+      const ids = [];
+      const classes = [];
+      const elements = [];
+
+      if (!s) return { id: 0, cls: 0, el: 0, ids, classes, elements };
+
+      // Strip :where(...) completely (0 specificity)
+      s = s.replace(/:where\([^)]*\)/g, " ");
+      // Remove :not / :is / :has wrappers so inner selectors still count
+      s = s.replace(/:(not|is|has)\(/g, " ").replace(/\)/g, " ");
+      // Remove universal selector *
+      s = s.replace(/\*/g, " ");
+
+      // Attribute selectors [attr...]
+      s = s.replace(/\[[^\]]+\]/g, (m) => { classes.push(m); return " "; });
+      // Pseudo-elements ::before, ::after...
+      s = s.replace(/::[a-zA-Z0-9_-]+/g, (m) => { elements.push(m); return " "; });
+      // IDs #id
+      s = s.replace(/#[a-zA-Z0-9_-]+/g, (m) => { ids.push(m); return " "; });
+      // Classes .class
+      s = s.replace(/\.[a-zA-Z0-9_-]+/g, (m) => { classes.push(m); return " "; });
+      // Pseudo-classes :hover, :first-child...
+      s = s.replace(/:[a-zA-Z0-9_-]+/g, (m) => { classes.push(m); return " "; });
+      // Combinators & punctuation
+      s = s.replace(/[>+~,\s]+/g, " ").trim();
+      // Remaining words are element/type selectors
+      if (s) {
+        s.split(" ").forEach((tok) => {
+          if (/^[a-zA-Z][a-zA-Z0-9-]*$/.test(tok)) elements.push(tok);
+        });
+      }
+
+      return { id: ids.length, cls: classes.length, el: elements.length, ids, classes, elements };
+    }
+
+    function compareSpec(a, b) {
+      if (a.id !== b.id) return a.id > b.id ? 1 : -1;
+      if (a.cls !== b.cls) return a.cls > b.cls ? 1 : -1;
+      if (a.el !== b.el) return a.el > b.el ? 1 : -1;
+      return 0;
+    }
+
+    function buildSpecificityCard() {
+      const card = document.createElement("div");
+      card.className = "lab-card";
+      card.innerHTML = `
+        <div class="lab-head">
+          <h3>🧮 Specificity Calculator — Tính &amp; so sánh độ ưu tiên CSS</h3>
+          <span class="lab-tag">Học trực quan</span>
+        </div>
+        <div class="spec-presets">
+          <span style="font-size:0.78rem;color:#64748b;align-self:center;">Thử nhanh:</span>
+          <button type="button" class="preset-chip" data-a="p" data-b=".price">p vs .price</button>
+          <button type="button" class="preset-chip" data-a=".nav .link.active" data-b="#menu">.nav .link.active vs #menu</button>
+          <button type="button" class="preset-chip" data-a="header nav a:hover" data-b=".btn.primary">header nav a:hover vs .btn.primary</button>
+          <button type="button" class="preset-chip" data-a="div#app p" data-b="#app .text">div#app p vs #app .text</button>
+        </div>
+        <div class="spec-grid">
+          <div class="spec-col" id="specColA">
+            <div class="spec-label-row"><span>Selector A</span><span id="specTupleA"></span></div>
+            <input type="text" class="spec-input" id="specInputA" placeholder="vd: header nav .btn" />
+            <div class="spec-scores">
+              <div class="score-pill score-id"><span class="num" id="specAId">0</span><span class="lbl">#ID</span></div>
+              <div class="score-pill score-cls"><span class="num" id="specACls">0</span><span class="lbl">.Class / :pseudo</span></div>
+              <div class="score-pill score-el"><span class="num" id="specAEl">0</span><span class="lbl">Thẻ / ::el</span></div>
+            </div>
+            <div class="spec-tokens" id="specTokA"></div>
+          </div>
+          <div class="spec-col" id="specColB">
+            <div class="spec-label-row"><span>Selector B</span><span id="specTupleB"></span></div>
+            <input type="text" class="spec-input" id="specInputB" placeholder="vd: #submit" />
+            <div class="spec-scores">
+              <div class="score-pill score-id"><span class="num" id="specBId">0</span><span class="lbl">#ID</span></div>
+              <div class="score-pill score-cls"><span class="num" id="specBCls">0</span><span class="lbl">.Class / :pseudo</span></div>
+              <div class="score-pill score-el"><span class="num" id="specBEl">0</span><span class="lbl">Thẻ / ::el</span></div>
+            </div>
+            <div class="spec-tokens" id="specTokB"></div>
+          </div>
+        </div>
+        <div class="spec-result-bar">
+          <span id="specWinner"></span>
+          <span style="font-size:0.78rem;color:#64748b;font-weight:500;">Lưu ý: Inline style = (1,0,0,0) luôn thắng cả #ID</span>
+        </div>
+      `;
+
+      const inA = card.querySelector("#specInputA");
+      const inB = card.querySelector("#specInputB");
+      inA.value = specState.a;
+      inB.value = specState.b;
+
+      function renderTokens(el, res) {
+        el.innerHTML = "";
+        res.ids.forEach((t) => { const s = document.createElement("span"); s.className = "spec-tok spec-tok-id"; s.textContent = t; el.appendChild(s); });
+        res.classes.forEach((t) => { const s = document.createElement("span"); s.className = "spec-tok spec-tok-cls"; s.textContent = t; el.appendChild(s); });
+        res.elements.forEach((t) => { const s = document.createElement("span"); s.className = "spec-tok spec-tok-el"; s.textContent = t; el.appendChild(s); });
+      }
+
+      function updateSpec() {
+        specState.a = inA.value;
+        specState.b = inB.value;
+        const rA = calcSpecificity(specState.a);
+        const rB = calcSpecificity(specState.b);
+
+        card.querySelector("#specAId").textContent = rA.id;
+        card.querySelector("#specACls").textContent = rA.cls;
+        card.querySelector("#specAEl").textContent = rA.el;
+        card.querySelector("#specTupleA").textContent = `(0, ${rA.id}, ${rA.cls}, ${rA.el})`;
+
+        card.querySelector("#specBId").textContent = rB.id;
+        card.querySelector("#specBCls").textContent = rB.cls;
+        card.querySelector("#specBEl").textContent = rB.el;
+        card.querySelector("#specTupleB").textContent = `(0, ${rB.id}, ${rB.cls}, ${rB.el})`;
+
+        renderTokens(card.querySelector("#specTokA"), rA);
+        renderTokens(card.querySelector("#specTokB"), rB);
+
+        const colA = card.querySelector("#specColA");
+        const colB = card.querySelector("#specColB");
+        colA.classList.remove("winner");
+        colB.classList.remove("winner");
+
+        const cmp = compareSpec(rA, rB);
+        const winnerEl = card.querySelector("#specWinner");
+        if (cmp > 0) {
+          colA.classList.add("winner");
+          winnerEl.textContent = `🏆 Selector A thắng! (${rA.id}, ${rA.cls}, ${rA.el}) > (${rB.id}, ${rB.cls}, ${rB.el})`;
+        } else if (cmp < 0) {
+          colB.classList.add("winner");
+          winnerEl.textContent = `🏆 Selector B thắng! (${rB.id}, ${rB.cls}, ${rB.el}) > (${rA.id}, ${rA.cls}, ${rA.el})`;
+        } else {
+          winnerEl.textContent = `⚖️ Hòa điểm (${rA.id}, ${rA.cls}, ${rA.el}) — Quy tắc nào viết SAU sẽ thắng (Cascade)`;
+        }
+      }
+
+      inA.addEventListener("input", updateSpec);
+      inB.addEventListener("input", updateSpec);
+      card.querySelectorAll(".preset-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          inA.value = chip.dataset.a;
+          inB.value = chip.dataset.b;
+          updateSpec();
+        });
+      });
+
+      updateSpec();
+      return card;
+    }
+
+    function buildFlexPlaygroundCard() {
+      const colors = ["#2563eb", "#0f766e", "#7c3aed", "#ea580c", "#db2777", "#0891b2", "#4f46e5", "#16a34a"];
+      const card = document.createElement("div");
+      card.className = "lab-card";
+      card.innerHTML = `
+        <div class="lab-head">
+          <h3>🎮 Flexbox Playground — Thử dàn trang trực quan</h3>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <button type="button" class="btn-secondary" id="flexSubItem" style="padding:4px 10px;">- Bớt ô</button>
+            <button type="button" class="btn-secondary" id="flexAddItem" style="padding:4px 10px;">+ Thêm ô</button>
+          </div>
+        </div>
+        <div class="flex-controls">
+          <div class="ctrl-group">
+            <label for="flexDir">flex-direction</label>
+            <select id="flexDir">
+              <option value="row">row (ngang)</option>
+              <option value="row-reverse">row-reverse</option>
+              <option value="column">column (dọc)</option>
+              <option value="column-reverse">column-reverse</option>
+            </select>
+          </div>
+          <div class="ctrl-group">
+            <label for="flexJustify">justify-content (trục chính)</label>
+            <select id="flexJustify">
+              <option value="flex-start">flex-start</option>
+              <option value="center">center</option>
+              <option value="flex-end">flex-end</option>
+              <option value="space-between">space-between</option>
+              <option value="space-around">space-around</option>
+              <option value="space-evenly">space-evenly</option>
+            </select>
+          </div>
+          <div class="ctrl-group">
+            <label for="flexAlign">align-items (trục phụ)</label>
+            <select id="flexAlign">
+              <option value="stretch">stretch</option>
+              <option value="flex-start">flex-start</option>
+              <option value="center">center</option>
+              <option value="flex-end">flex-end</option>
+            </select>
+          </div>
+          <div class="ctrl-group">
+            <label for="flexWrap">flex-wrap</label>
+            <select id="flexWrap">
+              <option value="nowrap">nowrap</option>
+              <option value="wrap">wrap</option>
+            </select>
+          </div>
+          <div class="ctrl-group">
+            <label for="flexGap">gap: <span id="flexGapVal">12px</span></label>
+            <input type="range" id="flexGap" min="0" max="32" step="2" value="12" />
+          </div>
+        </div>
+        <div class="flex-stage-wrap">
+          <div class="flex-axis-bar">
+            <span id="flexAxisHint"></span>
+            <span id="flexCountHint"></span>
+          </div>
+          <div class="flex-stage" id="flexStage"></div>
+        </div>
+        <div class="flex-code-bar">
+          <code id="flexCodeOut"></code>
+          <button type="button" class="copy-css-btn" id="copyFlexCss">Copy CSS</button>
+        </div>
+      `;
+
+      const dirEl = card.querySelector("#flexDir");
+      const justEl = card.querySelector("#flexJustify");
+      const alignEl = card.querySelector("#flexAlign");
+      const wrapEl = card.querySelector("#flexWrap");
+      const gapEl = card.querySelector("#flexGap");
+      const gapVal = card.querySelector("#flexGapVal");
+      const stage = card.querySelector("#flexStage");
+      const codeOut = card.querySelector("#flexCodeOut");
+      const axisHint = card.querySelector("#flexAxisHint");
+      const countHint = card.querySelector("#flexCountHint");
+      const copyBtn = card.querySelector("#copyFlexCss");
+
+      dirEl.value = flexState.direction;
+      justEl.value = flexState.justify;
+      alignEl.value = flexState.align;
+      wrapEl.value = flexState.wrap;
+      gapEl.value = flexState.gap;
+
+      function updateFlex() {
+        flexState.direction = dirEl.value;
+        flexState.justify = justEl.value;
+        flexState.align = alignEl.value;
+        flexState.wrap = wrapEl.value;
+        flexState.gap = Number(gapEl.value);
+
+        gapVal.textContent = flexState.gap + "px";
+        stage.style.flexDirection = flexState.direction;
+        stage.style.justifyContent = flexState.justify;
+        stage.style.alignItems = flexState.align;
+        stage.style.flexWrap = flexState.wrap;
+        stage.style.gap = flexState.gap + "px";
+
+        const isRow = flexState.direction.startsWith("row");
+        axisHint.textContent = isRow
+          ? "Main Axis: Ngang (→) | Cross Axis: Dọc (↓)"
+          : "Main Axis: Dọc (↓) | Cross Axis: Ngang (→)";
+        countHint.textContent = `${flexState.count} ô con`;
+
+        stage.innerHTML = "";
+        for (let i = 1; i <= flexState.count; i++) {
+          const box = document.createElement("div");
+          box.className = "flex-item";
+          box.style.background = colors[(i - 1) % colors.length];
+          if (flexState.align !== "stretch" && i === 2) {
+            box.style.minHeight = "74px";
+          }
+          box.textContent = i;
+          stage.appendChild(box);
+        }
+
+        codeOut.textContent =
+`.container {
+  display: flex;
+  flex-direction: ${flexState.direction};
+  justify-content: ${flexState.justify};
+  align-items: ${flexState.align};
+  flex-wrap: ${flexState.wrap};
+  gap: ${flexState.gap}px;
+}`;
+      }
+
+      [dirEl, justEl, alignEl, wrapEl, gapEl].forEach((el) => el.addEventListener("input", updateFlex));
+      card.querySelector("#flexAddItem").addEventListener("click", () => {
+        if (flexState.count < 8) { flexState.count++; updateFlex(); }
+      });
+      card.querySelector("#flexSubItem").addEventListener("click", () => {
+        if (flexState.count > 2) { flexState.count--; updateFlex(); }
+      });
+      copyBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(codeOut.textContent);
+          copyBtn.textContent = "Đã copy!";
+          setTimeout(() => (copyBtn.textContent = "Copy CSS"), 1500);
+        } catch (_) {
+          copyBtn.textContent = "Copy lỗi";
+          setTimeout(() => (copyBtn.textContent = "Copy CSS"), 1500);
+        }
+      });
+
+      updateFlex();
+      return card;
+    }
 
     renderFilters();
     renderContent();
