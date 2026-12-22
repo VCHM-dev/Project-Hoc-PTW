@@ -2252,41 +2252,44 @@
       card.className = "lab-card";
       card.innerHTML = `
         <div class="lab-head">
-          <h3>🧮 Specificity Calculator — Tính &amp; so sánh độ ưu tiên CSS</h3>
+          <h3>🧮 So sánh độ mạnh Selector (bên nào sẽ thắng?)</h3>
           <span class="lab-tag">Học trực quan</span>
         </div>
+        <div style="font-size:0.86rem;color:#334155;background:#eff6ff;padding:9px 12px;border-radius:8px;margin-bottom:10px;border-left:3px solid #2563eb;">
+          <b>Cách nhớ siêu dễ:</b> So sánh từ <b>trái sang phải</b> giống số 3 chữ số: <b>#ID</b> (hàng trăm) &gt; <b>.class</b> (hàng chục) &gt; <b>thẻ HTML</b> (hàng đơn vị). Bên nào lớn hơn trước là <b>THẮNG</b> — không cần đếm tổng!
+        </div>
         <div class="spec-presets">
-          <span style="font-size:0.78rem;color:#64748b;align-self:center;">Thử nhanh:</span>
+          <span style="font-size:0.78rem;color:#64748b;align-self:center;">Bấm thử nhanh:</span>
           <button type="button" class="preset-chip" data-a="p" data-b=".price">p vs .price</button>
-          <button type="button" class="preset-chip" data-a=".nav .link.active" data-b="#menu">.nav .link.active vs #menu</button>
+          <button type="button" class="preset-chip" data-a=".nav .link.active" data-b="#menu">3 .class vs 1 #ID</button>
           <button type="button" class="preset-chip" data-a="header nav a:hover" data-b=".btn.primary">header nav a:hover vs .btn.primary</button>
           <button type="button" class="preset-chip" data-a="div#app p" data-b="#app .text">div#app p vs #app .text</button>
         </div>
         <div class="spec-grid">
           <div class="spec-col" id="specColA">
-            <div class="spec-label-row"><span>Selector A</span><span id="specTupleA"></span></div>
+            <div class="spec-label-row"><span>Cách viết A</span><span id="specTupleA"></span></div>
             <input type="text" class="spec-input" id="specInputA" placeholder="vd: header nav .btn" />
             <div class="spec-scores">
-              <div class="score-pill score-id"><span class="num" id="specAId">0</span><span class="lbl">#ID</span></div>
-              <div class="score-pill score-cls"><span class="num" id="specACls">0</span><span class="lbl">.Class / :pseudo</span></div>
-              <div class="score-pill score-el"><span class="num" id="specAEl">0</span><span class="lbl">Thẻ / ::el</span></div>
+              <div class="score-pill score-id"><span class="num" id="specAId">0</span><span class="lbl">Mạnh (#ID)</span></div>
+              <div class="score-pill score-cls"><span class="num" id="specACls">0</span><span class="lbl">Vừa (.class)</span></div>
+              <div class="score-pill score-el"><span class="num" id="specAEl">0</span><span class="lbl">Yếu (thẻ)</span></div>
             </div>
             <div class="spec-tokens" id="specTokA"></div>
           </div>
           <div class="spec-col" id="specColB">
-            <div class="spec-label-row"><span>Selector B</span><span id="specTupleB"></span></div>
+            <div class="spec-label-row"><span>Cách viết B</span><span id="specTupleB"></span></div>
             <input type="text" class="spec-input" id="specInputB" placeholder="vd: #submit" />
             <div class="spec-scores">
-              <div class="score-pill score-id"><span class="num" id="specBId">0</span><span class="lbl">#ID</span></div>
-              <div class="score-pill score-cls"><span class="num" id="specBCls">0</span><span class="lbl">.Class / :pseudo</span></div>
-              <div class="score-pill score-el"><span class="num" id="specBEl">0</span><span class="lbl">Thẻ / ::el</span></div>
+              <div class="score-pill score-id"><span class="num" id="specBId">0</span><span class="lbl">Mạnh (#ID)</span></div>
+              <div class="score-pill score-cls"><span class="num" id="specBCls">0</span><span class="lbl">Vừa (.class)</span></div>
+              <div class="score-pill score-el"><span class="num" id="specBEl">0</span><span class="lbl">Yếu (thẻ)</span></div>
             </div>
             <div class="spec-tokens" id="specTokB"></div>
           </div>
         </div>
         <div class="spec-result-bar">
           <span id="specWinner"></span>
-          <span style="font-size:0.78rem;color:#64748b;font-weight:500;">Lưu ý: Inline style = (1,0,0,0) luôn thắng cả #ID</span>
+          <span style="font-size:0.78rem;color:#64748b;font-weight:500;">Mẹo: <code>style="..."</code> viết thẳng trên thẻ mạnh hơn cả #ID</span>
         </div>
       `;
 
@@ -2330,12 +2333,22 @@
         const winnerEl = card.querySelector("#specWinner");
         if (cmp > 0) {
           colA.classList.add("winner");
-          winnerEl.textContent = `🏆 Selector A thắng! (${rA.id}, ${rA.cls}, ${rA.el}) > (${rB.id}, ${rB.cls}, ${rB.el})`;
+          const why = rA.id !== rB.id
+            ? `vì A có ${rA.id} #ID > ${rB.id} #ID (ưu tiên cao nhất)`
+            : rA.cls !== rB.cls
+              ? `cùng ${rA.id} #ID, nhưng A có ${rA.cls} .class > ${rB.cls} .class`
+              : `cùng #ID và .class, nhưng A có ${rA.el} thẻ > ${rB.el} thẻ`;
+          winnerEl.textContent = `🏆 Cách viết A thắng — ${why}!`;
         } else if (cmp < 0) {
           colB.classList.add("winner");
-          winnerEl.textContent = `🏆 Selector B thắng! (${rB.id}, ${rB.cls}, ${rB.el}) > (${rA.id}, ${rA.cls}, ${rA.el})`;
+          const why = rB.id !== rA.id
+            ? `vì B có ${rB.id} #ID > ${rA.id} #ID (ưu tiên cao nhất)`
+            : rB.cls !== rA.cls
+              ? `cùng ${rB.id} #ID, nhưng B có ${rB.cls} .class > ${rA.cls} .class`
+              : `cùng #ID và .class, nhưng B có ${rB.el} thẻ > ${rA.el} thẻ`;
+          winnerEl.textContent = `🏆 Cách viết B thắng — ${why}!`;
         } else {
-          winnerEl.textContent = `⚖️ Hòa điểm (${rA.id}, ${rA.cls}, ${rA.el}) — Quy tắc nào viết SAU sẽ thắng (Cascade)`;
+          winnerEl.textContent = `⚖️ Hòa nhau — dòng CSS nào viết Ở DƯỚI (sau) sẽ thắng!`;
         }
       }
 
@@ -2359,51 +2372,58 @@
       card.className = "lab-card";
       card.innerHTML = `
         <div class="lab-head">
-          <h3>🎮 Flexbox Playground — Thử dàn trang trực quan</h3>
+          <h3>🎮 Thử dàn trang Flexbox trực quan</h3>
           <div style="display:flex;gap:6px;align-items:center;">
             <button type="button" class="btn-secondary" id="flexSubItem" style="padding:4px 10px;">- Bớt ô</button>
             <button type="button" class="btn-secondary" id="flexAddItem" style="padding:4px 10px;">+ Thêm ô</button>
           </div>
         </div>
+        <div class="spec-presets">
+          <span style="font-size:0.78rem;color:#64748b;align-self:center;">Bố cục hay dùng:</span>
+          <button type="button" class="preset-chip flex-preset" data-dir="row" data-just="center" data-align="center" data-wrap="nowrap">🎯 Căn giữa mọi thứ</button>
+          <button type="button" class="preset-chip flex-preset" data-dir="row" data-just="space-between" data-align="center" data-wrap="nowrap">↔️ Đẩy 2 đầu (Header)</button>
+          <button type="button" class="preset-chip flex-preset" data-dir="column" data-just="center" data-align="center" data-wrap="nowrap">⬇️ Xếp dọc căn giữa</button>
+          <button type="button" class="preset-chip flex-preset" data-dir="row" data-just="flex-start" data-align="flex-start" data-wrap="wrap">📦 Tự xuống dòng</button>
+        </div>
         <div class="flex-controls">
           <div class="ctrl-group">
-            <label for="flexDir">flex-direction</label>
+            <label for="flexDir">1. Hướng xếp (flex-direction)</label>
             <select id="flexDir">
-              <option value="row">row (ngang)</option>
-              <option value="row-reverse">row-reverse</option>
-              <option value="column">column (dọc)</option>
-              <option value="column-reverse">column-reverse</option>
+              <option value="row">row (xếp ngang →)</option>
+              <option value="row-reverse">row-reverse (ngang ngược ←)</option>
+              <option value="column">column (xếp dọc ↓)</option>
+              <option value="column-reverse">column-reverse (dọc ngược ↑)</option>
             </select>
           </div>
           <div class="ctrl-group">
-            <label for="flexJustify">justify-content (trục chính)</label>
+            <label for="flexJustify">2. Căn theo hướng xếp (justify)</label>
             <select id="flexJustify">
-              <option value="flex-start">flex-start</option>
-              <option value="center">center</option>
-              <option value="flex-end">flex-end</option>
-              <option value="space-between">space-between</option>
-              <option value="space-around">space-around</option>
-              <option value="space-evenly">space-evenly</option>
+              <option value="flex-start">flex-start (dồn đầu)</option>
+              <option value="center">center (ở giữa)</option>
+              <option value="flex-end">flex-end (dồn cuối)</option>
+              <option value="space-between">space-between (dạt 2 đầu)</option>
+              <option value="space-around">space-around (cách đều 2 bên)</option>
+              <option value="space-evenly">space-evenly (khoảng trống bằng nhau)</option>
             </select>
           </div>
           <div class="ctrl-group">
-            <label for="flexAlign">align-items (trục phụ)</label>
+            <label for="flexAlign">3. Căn chiều còn lại (align)</label>
             <select id="flexAlign">
-              <option value="stretch">stretch</option>
-              <option value="flex-start">flex-start</option>
-              <option value="center">center</option>
-              <option value="flex-end">flex-end</option>
+              <option value="stretch">stretch (kéo giãn bằng nhau)</option>
+              <option value="flex-start">flex-start (sát mép đầu)</option>
+              <option value="center">center (canh giữa)</option>
+              <option value="flex-end">flex-end (sát mép cuối)</option>
             </select>
           </div>
           <div class="ctrl-group">
-            <label for="flexWrap">flex-wrap</label>
+            <label for="flexWrap">4. Hết chỗ thì (flex-wrap)</label>
             <select id="flexWrap">
-              <option value="nowrap">nowrap</option>
-              <option value="wrap">wrap</option>
+              <option value="nowrap">nowrap (ép chung 1 dòng)</option>
+              <option value="wrap">wrap (tự xuống dòng)</option>
             </select>
           </div>
           <div class="ctrl-group">
-            <label for="flexGap">gap: <span id="flexGapVal">12px</span></label>
+            <label for="flexGap">5. Khoảng cách (gap): <span id="flexGapVal">12px</span></label>
             <input type="range" id="flexGap" min="0" max="32" step="2" value="12" />
           </div>
         </div>
@@ -2482,6 +2502,16 @@
       }
 
       [dirEl, justEl, alignEl, wrapEl, gapEl].forEach((el) => el.addEventListener("input", updateFlex));
+      card.querySelectorAll(".flex-preset").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          dirEl.value = chip.dataset.dir;
+          justEl.value = chip.dataset.just;
+          alignEl.value = chip.dataset.align;
+          wrapEl.value = chip.dataset.wrap;
+          if (chip.dataset.wrap === "wrap" && flexState.count < 6) flexState.count = 6;
+          updateFlex();
+        });
+      });
       card.querySelector("#flexAddItem").addEventListener("click", () => {
         if (flexState.count < 8) { flexState.count++; updateFlex(); }
       });
