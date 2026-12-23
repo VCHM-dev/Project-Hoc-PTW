@@ -1785,24 +1785,45 @@
         items: [
           {
             name: "display: flex",
-            short: "Bật bố cục Flexbox",
-            desc: "Đặt lên thẻ cha để sắp xếp các thẻ con nằm ngang (hoặc dọc) linh hoạt, dễ căn giữa và chia khoảng cách.",
-            note: "Mặc định flex-direction là row (nằm ngang từ trái sang phải).",
-            code: ".row {\n  display: flex;\n  gap: 16px;\n}"
+            short: "Bật bố cục Flexbox (cha vs con)",
+            desc: "Đặt lên thẻ cha (flex container) để biến các con trực tiếp thành flex item xếp trên 1 hàng; Thẻ cháu không bị ảnh hưởng; Trục chính (Main Axis) mặc định ngang từ trái sang phải, trục phụ (Cross Axis) vuông góc từ trên xuống; Đặt nhầm lên con (nav li) hoặc ông (nav) sẽ không dàn được hàng ngang.",
+            note: "Với danh sách menu <ul>, nhớ thêm padding: 0; list-style: none; để xóa lề trái 40px và dấu chấm đầu dòng.",
+            code: "nav ul {\n  display: flex;\n  padding: 0;\n  list-style: none;\n}"
+          },
+          {
+            name: "flex-direction & flex-flow",
+            short: "Đổi hướng xếp hàng/cột & viết gọn",
+            desc: "row (mặc định): ngang từ trái sang phải; row-reverse: ngang từ phải sang trái; column: dọc từ trên xuống dưới; column-reverse: dọc từ dưới lên trên; flex-flow: viết gọn cả hướng và xuống dòng (vd: flex-flow: row wrap;).",
+            note: "row-reverse / column-reverse chỉ đổi hiển thị, không đổi thứ tự HTML/phím Tab — muốn đổi thứ tự đọc thì phải sửa HTML.",
+            code: ".list {\n  display: flex;\n  flex-flow: row wrap;\n}"
           },
           {
             name: "justify-content & align-items",
-            short: "Căn chỉnh trục chính & trục phụ",
-            desc: "justify-content căn dọc theo trục chính (thường là ngang: center, space-between). align-items căn theo trục vuông góc (thường là dọc: center).",
-            note: "Combo căn giữa hoàn hảo: display: flex; justify-content: center; align-items: center;",
-            code: ".center-box {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}"
+            short: "Căn chỉnh trục chính, trục phụ & align-content",
+            desc: "justify-content (chia chỗ trống trục chính): flex-start, center, flex-end, space-between (2 mép = 0), space-around (mép = nửa giữa), space-evenly (tất cả bằng nhau); align-items (trục phụ): stretch (mặc định), flex-start, center, flex-end, baseline (thẳng chân chữ); align-content: chia khoảng giữa nhiều dòng khi có flex-wrap: wrap và cha cao hơn tổng các dòng.",
+            note: "Khi align-items: center không đổi gì, hãy mở DevTools kiểm tra xem cha có thực sự cao hơn con không (vd: header vs nav ul).",
+            code: "header {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: space-between;\n  align-items: center;\n}"
           },
           {
             name: "flex-wrap: wrap",
             short: "Tự xuống dòng khi hết chỗ",
-            desc: "Cho phép các thẻ con trong Flexbox tự động rớt xuống hàng mới khi chiều rộng màn hình không đủ chứa.",
-            note: "Rất hữu ích khi làm lưới danh sách sản phẩm hoặc thẻ bài viết.",
-            code: ".list {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px;\n}"
+            desc: "nowrap (mặc định): ép tất cả trên 1 dòng, thiếu chỗ sẽ bị co hoặc tràn ngang trên điện thoại; wrap: phần tử không vừa tự rớt xuống dòng dưới; wrap-reverse: dòng mới đẩy lên phía trên.",
+            note: "Với danh sách nhãn (tag/chip) trên màn hình nhỏ (390px), luôn bật flex-wrap: wrap để tránh cuộn ngang.",
+            code: ".genre-list {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 0.5rem;\n}"
+          },
+          {
+            name: "gap, row-gap, column-gap",
+            short: "Khoảng cách giữa các phần tử Flex/Grid",
+            desc: "gap: chỉ chèn khoảng trống giữa 2 phần tử liền nhau, không tạo khoảng thừa ở mép ngoài; row-gap: khoảng cách giữa các hàng dọc; column-gap: khoảng cách giữa các cột ngang; Viết gọn: gap: 0.75rem 0.5rem (dọc 12px, ngang 8px).",
+            note: "Ưu tiên dùng gap trên hộp cha thay vì margin-right/margin-bottom từng con (vì margin thừa ở cuối dòng làm rớt dòng sớm).",
+            code: ".genre-list {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 0.75rem 0.5rem;\n}"
+          },
+          {
+            name: "flex: 1 (grow, shrink, basis)",
+            short: "Thuộc tính đặt trên phần tử con",
+            desc: "flex-basis: kích thước cơ sở trước khi chia chỗ (mặc định auto); flex-grow: hệ số giãn nhận chỗ thừa (mặc định 0); flex-shrink: hệ số co khi thiếu chỗ (mặc định 1); Công thức viết gọn: flex: 1 = flex-grow: 1; flex-shrink: 1; flex-basis: 0%;.",
+            note: "flex: 1 chỉ giãn được khi hộp cha trực tiếp thực sự còn chỗ thừa bên trong (vd: ô input trong .search-form).",
+            code: ".search-form {\n  display: flex;\n  gap: 0.5rem;\n}\n.search-form input {\n  flex: 1;\n}"
           },
           {
             name: "display: grid",
@@ -2337,12 +2358,34 @@
         "background-position: center: Giữ phần giữa của ảnh nền luôn nằm trong khung.",
         "background (shorthand): Viết gộp cả url, vị trí, kích thước và no-repeat trên 1 dòng."
       ],
-      "display: flex": "Xếp menu, danh sách nút, hoặc ảnh + chữ nằm ngang trên 1 hàng.",
-      "justify-content & align-items": [
-        "justify-content: Căn dọc theo hướng xếp chính (giữa, dạt 2 đầu header).",
-        "align-items: Căn theo chiều vuông góc (giúp chữ và icon thẳng hàng ngang)."
+      "display: flex": [
+        "Đặt lên cha trực tiếp: Khi muốn các phần tử con nằm gọn trên 1 hàng (menu, nút bấm, thẻ ngang).",
+        "Figma Auto Layout ↔ CSS: Direction = flex-direction, Gap = gap, Alignment = justify/align."
       ],
-      "flex-wrap: wrap": "Làm danh sách thẻ sản phẩm tự rớt xuống dòng khi màn hình hẹp.",
+      "flex-direction & flex-flow": [
+        "row / column: Chọn xếp ngang hay xếp dọc (thường dùng column cho bố cục trên điện thoại).",
+        "row-reverse / column-reverse: Khi chỉ cần đảo vị trí hiển thị mà không đổi thứ tự DOM.",
+        "flex-flow: Viết gộp cả flex-direction và flex-wrap trong 1 dòng."
+      ],
+      "justify-content & align-items": [
+        "justify-content: Đẩy 2 đầu header (space-between), căn giữa ngang (center) hoặc chia đều khoảng trống (space-evenly).",
+        "align-items: Giúp chữ, icon và ô nhập thẳng hàng ngang với nhau (center) hoặc thẳng chân chữ (baseline).",
+        "align-content: Chia đều khoảng cách giữa các hàng khi danh sách có nhiều dòng (flex-wrap: wrap)."
+      ],
+      "flex-wrap: wrap": [
+        "nowrap: Khi muốn giữ cố định đúng 1 dòng (cẩn thận bị tràn ngang trên màn hình nhỏ).",
+        "wrap: Cho các nhãn (tag), thẻ sản phẩm tự rớt xuống hàng mới khi hết chỗ.",
+        "wrap-reverse: Đẩy hàng mới lên phía trên thay vì xuống dưới."
+      ],
+      "gap, row-gap, column-gap": [
+        "gap: Tạo khoảng cách đều giữa các nút, thẻ hoặc link menu mà không bị dư lề ngoài.",
+        "row-gap / column-gap: Khi muốn khoảng cách giữa các hàng dọc khác với khoảng cách cột ngang."
+      ],
+      "flex: 1 (grow, shrink, basis)": [
+        "flex-grow / flex: 1: Cho ô tìm kiếm hoặc vùng nội dung chính tự giãn hết phần chỗ trống còn thừa.",
+        "flex-shrink: Kiểm soát việc co lại khi màn hình quá hẹp.",
+        "flex-basis: Đặt kích thước ban đầu của thẻ con trước khi chia chỗ trống."
+      ],
       "display: grid": "Chia lưới nhiều hàng × nhiều cột (như trang danh sách sản phẩm).",
       "Chuẩn BEM": [
         "Block: Tên khối lớn độc lập (vd: .card, .btn).",
