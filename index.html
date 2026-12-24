@@ -267,6 +267,26 @@
       font-size: 0.8rem;
     }
 
+    .popup-preview-wrap {
+      margin-top: 12px;
+      display: none;
+    }
+
+    .popup-preview-wrap.visible {
+      display: block;
+    }
+
+    .popup-preview-box {
+      margin-top: 6px;
+      background: #ffffff;
+      border: 1px dashed #93c5fd;
+      border-radius: 10px;
+      padding: 12px;
+      color: #1e293b;
+      font-size: 0.86rem;
+      overflow-x: auto;
+    }
+
     .popup.visible {
       opacity: 1;
       pointer-events: auto;
@@ -1683,6 +1703,10 @@
           <button type="button" class="copy-css-btn" id="copyPopupCode">Copy code</button>
         </div>
         <pre class="popup-code" id="popupCode"></pre>
+        <div class="popup-preview-wrap" id="popupPreviewWrap">
+          <div class="popup-code-label">👁 Kết quả hiển thị thật</div>
+          <div class="popup-preview-box" id="popupPreview"></div>
+        </div>
       </div>
     </aside>
   </div>
@@ -2835,6 +2859,59 @@
       }
     };
 
+    const CODE_PREVIEWS = {
+      "<!DOCTYPE html>": `<div style="font-size:0.78rem;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;padding:8px 10px;border-radius:6px;">✅ Trình duyệt nhận diện <b>chuẩn HTML5</b> — bố cục hiển thị đúng như thiết kế.</div>`,
+      "<head> & <body>": `<div style="border:1px solid #cbd5e1;border-radius:8px;overflow:hidden;font-size:0.78rem;"><div style="background:#e2e8f0;padding:4px 10px;font-weight:700;color:#334155;">Tab trình duyệt: Trang của tôi ← từ &lt;head&gt;</div><div style="padding:10px;background:#fff;"><strong style="font-size:1.1rem;">Xin chào</strong> <span style="color:#64748b;">← từ &lt;body&gt;</span></div></div>`,
+      "<meta>": `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:0.76rem;"><div style="background:#ecfdf5;padding:7px 9px;border-radius:6px;"><b>UTF-8:</b> Tiếng Việt hiển thị đúng dấu ✓</div><div style="background:#eff6ff;padding:7px 9px;border-radius:6px;"><b>Viewport:</b> Chữ vừa màn hình điện thoại ✓</div></div>`,
+      "<h1> – <h6> & <p>": `<div style="line-height:1.4;"><div style="font-size:1.35rem;font-weight:800;">Giới thiệu khóa học</div><div style="font-size:1.02rem;font-weight:700;margin-top:2px;">Bài 1: HTML</div><div style="font-size:0.86rem;color:#475569;margin-top:2px;">Học cách dựng khung trang web.</div></div>`,
+      "<ul>, <ol>, <li>": `<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:0.82rem;"><ul style="margin:0;padding-left:18px;"><li>HTML</li><li>CSS</li></ul><ol style="margin:0;padding-left:18px;"><li>Bước 1</li><li>Bước 2</li></ol></div>`,
+      "<a> & <img>": `<div style="display:flex;align-items:center;gap:12px;"><a href="javascript:void(0)" style="color:#2563eb;text-decoration:underline;font-weight:600;">Mở Google ↗</a><div style="width:68px;height:46px;border-radius:6px;background:linear-gradient(135deg,#93c5fd,#3b82f6);color:#fff;font-size:0.66rem;display:flex;align-items:center;justify-content:center;font-weight:700;">Ảnh mẫu</div></div>`,
+      "<table>, <tr>, <th>, <td>": `<table style="width:100%;border-collapse:collapse;font-size:0.82rem;"><tr><th style="border:1px solid #cbd5e1;padding:5px 8px;background:#f1f5f9;">Tên</th><th style="border:1px solid #cbd5e1;padding:5px 8px;background:#f1f5f9;">Điểm</th></tr><tr><td style="border:1px solid #cbd5e1;padding:5px 8px;">An</td><td style="border:1px solid #cbd5e1;padding:5px 8px;">9.5</td></tr></table>`,
+      "<caption>, <thead>, <tbody>, <tfoot>": `<table style="width:100%;border-collapse:collapse;font-size:0.8rem;"><caption style="font-weight:700;margin-bottom:4px;color:#0f172a;">Bảng giá sách</caption><thead><tr><th style="border:1px solid #cbd5e1;padding:4px 8px;background:#eff6ff;">Loại</th><th style="border:1px solid #cbd5e1;padding:4px 8px;background:#eff6ff;">Giá</th></tr></thead><tbody><tr><td style="border:1px solid #cbd5e1;padding:4px 8px;">Tản văn</td><td style="border:1px solid #cbd5e1;padding:4px 8px;">86.000đ</td></tr></tbody><tfoot><tr><td colspan="2" style="border:1px solid #cbd5e1;padding:4px 8px;background:#f8fafc;color:#64748b;text-align:center;">Đã gồm VAT</td></tr></tfoot></table>`,
+      "<br>, <hr> & <!-- ... -->": `<div style="font-size:0.84rem;">Tác giả: Thu Miên<br>Thể loại: Tản văn<hr style="border:none;border-top:1px solid #cbd5e1;margin:8px 0;"><span style="font-size:0.74rem;color:#94a3b8;">(Dòng &lt;!-- ... --&gt; bị ẩn hoàn toàn)</span></div>`,
+      "<strong>, <b>, <em>, <i>": `<div style="font-size:0.88rem;"><strong>Lưu ý:</strong> Đọc kỹ <em>một</em> lần trước khi <b>nộp</b> (<i>Deadline</i>).</div>`,
+      "<blockquote>": `<blockquote style="margin:0;padding:8px 14px;border-left:4px solid #2563eb;background:#f8fafc;color:#334155;font-style:italic;">“Đèn hiên chỉ đủ sáng một trang sách.”</blockquote>`,
+      "<form>": `<form onsubmit="return false;" style="display:flex;gap:8px;align-items:center;font-size:0.82rem;"><input type="text" placeholder="Nhập email..." style="flex:1;padding:6px 8px;border:1px solid #cbd5e1;border-radius:6px;"><button style="padding:6px 12px;background:#2563eb;color:#fff;border:none;border-radius:6px;font-weight:600;">Gửi</button></form>`,
+      "<label> & <input>": `<div style="font-size:0.82rem;display:flex;align-items:center;gap:8px;"><label style="font-weight:600;">Email:</label><input type="email" placeholder="an@gmail.com" style="flex:1;padding:6px 8px;border:1px solid #cbd5e1;border-radius:6px;"></div>`,
+      "<select>, <textarea>, <button>": `<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:0.82rem;"><select style="padding:5px 8px;border:1px solid #cbd5e1;border-radius:6px;"><option>K26</option><option>K27</option></select><textarea rows="1" placeholder="Ghi chú..." style="flex:1;min-width:100px;padding:5px 8px;border:1px solid #cbd5e1;border-radius:6px;"></textarea><button style="padding:6px 12px;background:#0f766e;color:#fff;border:none;border-radius:6px;font-weight:600;">Gửi</button></div>`,
+      "<header>, <nav>, <main>, <footer>": `<div style="display:flex;flex-direction:column;gap:4px;font-size:0.74rem;text-align:center;font-weight:700;"><div style="background:#dbeafe;color:#1e3a8a;padding:5px;border-radius:5px;">&lt;header&gt; + &lt;nav&gt;</div><div style="background:#dcfce7;color:#166534;padding:10px;border-radius:5px;">&lt;main&gt; (Nội dung chính)</div><div style="background:#e2e8f0;color:#334155;padding:4px;border-radius:5px;">&lt;footer&gt;</div></div>`,
+      "<article>, <section>, <aside>": `<div style="display:grid;grid-template-columns:2fr 1fr;gap:6px;font-size:0.74rem;font-weight:700;text-align:center;"><div style="background:#eff6ff;border:1px solid #bfdbfe;padding:8px;border-radius:6px;color:#1e3a8a;">&lt;article&gt;<div style="margin-top:4px;background:#fff;padding:4px;border-radius:4px;color:#334155;">&lt;section&gt;</div></div><div style="background:#fef3c7;border:1px solid #fde68a;padding:8px;border-radius:6px;color:#92400e;display:flex;align-items:center;justify-content:center;">&lt;aside&gt;</div></div>`,
+      "<div> & <span>": `<div style="background:#f1f5f9;padding:8px 12px;border-radius:8px;font-size:0.86rem;">Giá bán: <span style="color:#b5462a;font-weight:800;">99.000đ</span></div>`,
+      "<dialog>": `<div style="background:rgba(15,23,42,0.12);padding:12px;border-radius:8px;display:flex;justify-content:center;"><div style="background:#fff;padding:10px 16px;border-radius:8px;box-shadow:0 6px 18px rgba(15,23,42,0.18);font-size:0.8rem;text-align:center;"><strong>Thông báo mới!</strong><div style="margin-top:6px;"><span style="background:#2563eb;color:#fff;padding:2px 10px;border-radius:6px;font-size:0.74rem;">Đóng</span></div></div></div>`,
+      "3 cách nhúng CSS": `<div style="display:flex;align-items:center;justify-content:center;gap:8px;font-size:0.78rem;font-weight:700;"><span style="background:#ffedd5;color:#9a3412;padding:5px 10px;border-radius:6px;">index.html</span><span>→ &lt;link&gt; →</span><span style="background:#dbeafe;color:#1e40af;padding:5px 10px;border-radius:6px;">style.css</span></div>`,
+      "Tag, .Class, #ID, *": `<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;"><button style="background:#2563eb;color:#fff;border:none;padding:6px 12px;border-radius:6px;font-size:0.8rem;">.btn</button><span style="background:#f1f5f9;padding:5px 10px;border-radius:6px;font-size:0.78rem;font-weight:700;">#header (height: 60px)</span></div>`,
+      "Specificity (Độ ưu tiên)": `<div style="font-size:0.84rem;display:flex;align-items:center;gap:10px;"><span style="color:#dc2626;font-weight:800;">#title (100đ — THẮNG!)</span><span style="color:#94a3b8;text-decoration:line-through;">.heading (10đ)</span></div>`,
+      "Bộ chọn kết hợp": `<div style="font-size:0.82rem;display:flex;gap:10px;align-items:center;"><a href="javascript:void(0)" style="color:#2563eb;text-decoration:none;font-weight:600;">nav a (bỏ gạch chân)</a><span style="background:#b5462a;color:#fff;padding:2px 8px;border-radius:99px;font-size:0.72rem;font-weight:700;">.btn.primary</span></div>`,
+      "Biến CSS (--var & var())": `<div style="display:flex;align-items:center;gap:10px;font-size:0.82rem;"><span style="width:20px;height:20px;border-radius:50%;background:#2563eb;display:inline-block;"></span><strong style="color:#2563eb;">Tiêu đề dùng var(--main-color)</strong></div>`,
+      "Typography & Color": `<div style="color:#1e293b;font-family:Arial,sans-serif;line-height:1.6;font-size:0.84rem;">Chữ màu <code>#1e293b</code>, giãn dòng <b>1.6</b> dễ đọc.<br><span style="letter-spacing:1px;text-transform:uppercase;color:#1f4e78;font-weight:700;font-size:0.78rem;">Trang chủ</span></div>`,
+      "Google Fonts (preconnect & @import)": `<div style="font-size:0.78rem;display:flex;align-items:center;justify-content:center;gap:8px;"><span style="background:#f1f5f9;padding:4px 8px;border-radius:6px;">preconnect</span><span>→</span><span style="background:#dcfce7;color:#166534;padding:4px 8px;border-radius:6px;font-weight:700;">Tải font nhanh hơn</span></div>`,
+      "CSS Nesting": `<div style="padding:10px 14px;border:1px solid #2563eb;border-radius:8px;background:#eff6ff;"><div style="font-size:0.95rem;font-weight:700;color:#1e3a8a;">Thẻ Card (hover viền xanh)</div></div>`,
+      ":has() Selector": `<label style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid #2563eb;background:#eff6ff;border-radius:8px;font-size:0.82rem;cursor:pointer;"><input type="checkbox" checked> <span>Thẻ cha tự đổi màu xanh!</span></label>`,
+      "px (Pixels)": `<div style="border:1px solid #cbd5e1;border-radius:12px;padding:8px 12px;font-size:0.82rem;background:#f8fafc;">Viền cố định <code>1px</code>, bo góc <code>12px</code></div>`,
+      "rem vs em": `<div style="display:flex;align-items:baseline;gap:14px;"><span style="font-size:1.5rem;font-weight:800;color:#1e3a8a;">2rem (32px)</span><span style="font-size:0.875rem;color:#64748b;">0.875rem (14px)</span></div>`,
+      "%, vw, vh": `<div style="width:50%;background:#dbeafe;color:#1e3a8a;padding:6px 10px;border-radius:6px;font-size:0.78rem;font-weight:700;text-align:center;">width: 50% (nửa thẻ cha)</div>`,
+      "padding, border, margin": `<div style="width:90%;margin:0 auto;padding:12px 18px;border:1px solid #d9d2c5;border-radius:8px;background:#fffbf5;font-size:0.82rem;"><strong>.book-card</strong> — căn giữa 90%, bo góc 8px, viền <code>#d9d2c5</code></div>`,
+      "box-sizing: border-box": `<div style="width:100%;box-sizing:border-box;padding:10px 14px;border:2px solid #059669;border-radius:8px;background:#ecfdf5;font-size:0.8rem;color:#065f46;font-weight:600;text-align:center;">Tổng hộp luôn gọn đúng width đặt ra ✓</div>`,
+      "dvh, svh, lvh": `<div style="height:56px;background:linear-gradient(135deg,#2563eb,#0f766e);border-radius:8px;color:#fff;font-size:0.78rem;font-weight:700;display:flex;align-items:center;justify-content:center;">100dvh — không bị thanh địa chỉ di động che</div>`,
+      "clamp(min, val, max)": `<div style="font-size:clamp(1.05rem, 2.5vw, 1.45rem);font-weight:800;color:#1e3a8a;">Chữ tự co giãn mượt mà</div>`,
+      "position: static, relative, absolute": `<div style="position:relative;padding:14px;border:1px solid #d9d2c5;border-radius:8px;background:#fffbf5;"><span style="position:absolute;top:8px;right:8px;background:#b5462a;color:#fff;padding:2px 8px;border-radius:99px;font-size:0.68rem;font-weight:700;">Bán chạy</span><strong style="font-size:0.88rem;">Ngọn Đèn Bên Hiên</strong></div>`,
+      "position: fixed & sticky": `<div style="height:68px;overflow-y:auto;border:1px solid #cbd5e1;border-radius:8px;font-size:0.76rem;"><div style="position:sticky;top:0;background:#fbf7f0;padding:5px 10px;font-weight:700;border-bottom:1px solid #e2e8f0;">Header dính (cuộn thử ↓)</div><div style="padding:6px 10px;color:#475569;line-height:1.8;">Nội dung dòng 1<br>Nội dung dòng 2<br>Nội dung dòng 3</div></div>`,
+      "z-index & Stacking Context": `<div style="position:relative;height:52px;"><div style="position:absolute;left:10px;top:6px;padding:6px 14px;background:#cbd5e1;border-radius:6px;font-size:0.76rem;">z-index: 1 (dưới)</div><div style="position:absolute;left:70px;top:16px;padding:6px 14px;background:#2563eb;color:#fff;border-radius:6px;font-size:0.76rem;font-weight:700;z-index:10;box-shadow:0 4px 10px rgba(37,99,235,0.3);">z-index: 10 (trên)</div></div>`,
+      "Pseudo-classes (:hover...)": `<button style="background:#1d4ed8;color:#fff;border:none;padding:7px 14px;border-radius:8px;font-size:0.8rem;font-weight:600;cursor:pointer;">Trạng thái khi :hover</button>`,
+      "Pseudo-elements (::before, ::after)": `<div style="font-size:0.88rem;font-weight:600;">Khóa học hay <span style="color:#dc2626;font-size:0.72rem;font-weight:800;">NEW</span></div>`,
+      "Background CSS": `<div style="height:56px;border-radius:8px;background:linear-gradient(120deg,#1e3a8a,#3b82f6,#0f766e);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.82rem;">Ảnh/màu nền phủ kín (cover &amp; center)</div>`,
+      "display: flex": `<nav style="display:flex;gap:14px;font-size:0.82rem;font-weight:600;color:#1e40af;"><span>Trang chủ</span><span>Đặt sách</span><span>Giờ mở cửa</span></nav>`,
+      "flex-direction & flex-flow": `<div style="display:flex;flex-flow:row wrap;gap:6px;"><span style="background:#dbeafe;padding:4px 10px;border-radius:99px;font-size:0.76rem;">Tản văn</span><span style="background:#dbeafe;padding:4px 10px;border-radius:99px;font-size:0.76rem;">Du ký</span><span style="background:#dbeafe;padding:4px 10px;border-radius:99px;font-size:0.76rem;">Tiểu thuyết</span></div>`,
+      "justify-content & align-items": `<div style="display:flex;justify-content:space-between;align-items:center;background:#eff6ff;padding:8px 12px;border-radius:8px;font-size:0.8rem;"><strong>Logo</strong><span style="color:#2563eb;font-weight:600;">Menu</span></div>`,
+      "flex-wrap: wrap": `<div style="display:flex;flex-wrap:wrap;gap:6px;font-size:0.75rem;"><span style="background:#f1f5f9;border:1px solid #cbd5e1;padding:3px 9px;border-radius:99px;">Tản văn</span><span style="background:#f1f5f9;border:1px solid #cbd5e1;padding:3px 9px;border-radius:99px;">Du ký</span><span style="background:#f1f5f9;border:1px solid #cbd5e1;padding:3px 9px;border-radius:99px;">Ẩm thực</span><span style="background:#f1f5f9;border:1px solid #cbd5e1;padding:3px 9px;border-radius:99px;">Kỹ năng</span></div>`,
+      "gap, row-gap, column-gap": `<div style="display:flex;gap:8px;background:#f8fafc;padding:6px;border-radius:8px;"><div style="flex:1;background:#2563eb;color:#fff;padding:6px;text-align:center;border-radius:6px;font-size:0.76rem;">Ô 1</div><div style="flex:1;background:#2563eb;color:#fff;padding:6px;text-align:center;border-radius:6px;font-size:0.76rem;">Ô 2</div><div style="flex:1;background:#2563eb;color:#fff;padding:6px;text-align:center;border-radius:6px;font-size:0.76rem;">Ô 3</div></div>`,
+      "flex: 1 (grow, shrink, basis)": `<div style="display:flex;gap:6px;font-size:0.76rem;"><input type="text" placeholder="input (flex: 1 tự giãn)" style="flex:1;padding:5px 8px;border:1px solid #cbd5e1;border-radius:6px;"><button style="padding:5px 10px;background:#2563eb;color:#fff;border:none;border-radius:6px;">Tìm</button></div>`,
+      "display: grid": `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:0.76rem;text-align:center;font-weight:700;"><div style="background:#dbeafe;padding:8px;border-radius:6px;">Cột 1</div><div style="background:#dbeafe;padding:8px;border-radius:6px;">Cột 2</div><div style="background:#dbeafe;padding:8px;border-radius:6px;">Cột 3</div></div>`,
+      "Chuẩn BEM": `<button style="background:#2563eb;color:#fff;border:none;padding:6px 14px;border-radius:8px;font-size:0.8rem;font-weight:600;">★ Lưu <span style="opacity:0.75;font-size:0.7rem;">(.btn__icon)</span></button>`,
+      "@media queries": `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:0.74rem;text-align:center;"><div style="background:#dbeafe;padding:6px;border-radius:6px;">PC: 3 cột</div><div style="background:#dcfce7;padding:6px;border-radius:6px;">Mobile: 1 cột</div></div>`,
+      "@container": `<div style="display:grid;grid-template-columns:1.5fr 1fr;gap:8px;font-size:0.74rem;text-align:center;"><div style="background:#eff6ff;padding:6px;border-radius:6px;">Cha rộng → ngang</div><div style="background:#fef3c7;padding:6px;border-radius:6px;">Cha hẹp → dọc</div></div>`
+    };
+
     function showPopup(card, item, groupTitle) {
       if (currentCard) currentCard.classList.remove("is-selected");
       currentCard = card;
@@ -2915,6 +2992,17 @@
       }
 
       popupCode.textContent = item.code;
+
+      const previewWrap = document.getElementById("popupPreviewWrap");
+      const previewEl = document.getElementById("popupPreview");
+      const previewHtml = CODE_PREVIEWS[item.name];
+      if (previewHtml) {
+        previewEl.innerHTML = previewHtml;
+        previewWrap.classList.add("visible");
+      } else {
+        previewEl.innerHTML = "";
+        previewWrap.classList.remove("visible");
+      }
 
       readerPlaceholder.style.display = "none";
       readerBody.style.display = "block";
