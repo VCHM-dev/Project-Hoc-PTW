@@ -1385,6 +1385,200 @@
       border: 1px solid #fecaca;
     }
 
+    /* 3 Main Tabs & Docked Reader Panel */
+    .main-tabs {
+      max-width: 1180px;
+      margin: -22px auto 14px;
+      padding: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      flex-wrap: wrap;
+      width: fit-content;
+    }
+
+    .main-tab {
+      border: none;
+      background: transparent;
+      color: #475569;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .main-tab:hover {
+      background: var(--surface-alt);
+      color: #0f172a;
+    }
+
+    .main-tab.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    }
+
+    .toolbar {
+      margin-top: 0;
+      margin-bottom: 22px;
+      max-width: 1240px;
+    }
+
+    .workspace-shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .workspace-shell.has-reader {
+      grid-template-columns: minmax(0, 1fr) 420px;
+    }
+
+    .workspace-shell main {
+      max-width: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .reader-panel {
+      display: none;
+      position: sticky;
+      top: 16px;
+      max-height: calc(100vh - 32px);
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    }
+
+    .workspace-shell.has-reader .reader-panel {
+      display: block;
+    }
+
+    .reader-placeholder {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .reader-placeholder strong {
+      display: block;
+      color: #0f172a;
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .reader-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .reader-close {
+      border: none;
+      background: #f1f5f9;
+      color: #475569;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      font-size: 1.2rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .reader-close:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .reader-code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .reader-code-head .popup-code-label {
+      margin-bottom: 0;
+    }
+
+    .topic-card.is-selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    .labs-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .labs-stack .lab-card {
+      margin-top: 0;
+    }
+
+    .practice-overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .practice-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    .practice-card h3 {
+      font-size: 0.98rem;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .practice-card p {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 980px) {
+      .workspace-shell.has-reader {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .reader-panel {
+        position: fixed;
+        inset: auto 12px 12px 12px;
+        top: auto;
+        z-index: 1500;
+        max-height: 75vh;
+        display: none !important;
+      }
+      .reader-panel.mobile-open {
+        display: block !important;
+      }
+    }
+
     @media (max-width: 760px) {
       .practice-workspace {
         grid-template-columns: 1fr;
@@ -1395,8 +1589,14 @@
       header h1 {
         font-size: 1.5rem;
       }
-      .toolbar {
-        margin-top: -16px;
+      .main-tabs {
+        width: calc(100% - 24px);
+        border-radius: 16px;
+      }
+      .main-tab {
+        flex: 1 1 auto;
+        padding: 8px 10px;
+        font-size: 0.83rem;
       }
     }
   </style>
@@ -1404,29 +1604,51 @@
 <body>
   <header>
     <h1>Bảng tổng hợp kiến thức HTML &amp; CSS</h1>
-    <p>Trỏ chuột vào từng thẻ / khái niệm (hoặc chạm trên điện thoại) để xem popup giải thích dễ hiểu, lưu ý và ví dụ thực tế.</p>
+    <p>Chọn tab để học gọn gàng: bấm vào thẻ để mở khung đọc cố định bên phải, thử trực quan, hoặc làm bài tập live.</p>
   </header>
 
-  <div class="toolbar">
+  <nav class="main-tabs" id="mainTabs" aria-label="Điều hướng chính">
+    <button type="button" class="main-tab active" data-tab="learn">📚 Kiến thức</button>
+    <button type="button" class="main-tab" data-tab="labs">🧪 Thử trực quan (5)</button>
+    <button type="button" class="main-tab" data-tab="practice">💻 Thực hành &amp; Tra cứu</button>
+  </nav>
+
+  <div class="toolbar" id="toolbar">
     <div class="search-box">
       <input type="text" id="searchInput" placeholder="Tìm nhanh: ví dụ form, flex, rem, position, table..." />
     </div>
     <div class="filters" id="filterBar"></div>
   </div>
 
-  <main id="contentRoot"></main>
-  <div class="empty-state" id="emptyState">Không tìm thấy kiến thức nào khớp với từ khóa của bạn.</div>
-
-  <div class="popup" id="popup" role="dialog" aria-live="polite">
-    <div class="popup-header">
-      <div class="popup-title" id="popupTitle"></div>
-      <div class="popup-cat" id="popupCat"></div>
+  <div class="workspace-shell has-reader" id="workspaceShell">
+    <div>
+      <main id="contentRoot"></main>
+      <div class="empty-state" id="emptyState">Không tìm thấy kiến thức nào khớp với từ khóa của bạn.</div>
     </div>
-    <div class="popup-desc" id="popupDesc"></div>
-    <div class="popup-when" id="popupWhen"></div>
-    <div class="popup-note" id="popupNote"></div>
-    <div class="popup-code-label">Ví dụ minh họa</div>
-    <pre class="popup-code" id="popupCode"></pre>
+
+    <aside class="reader-panel" id="readerPanel" aria-live="polite">
+      <div class="reader-placeholder" id="readerPlaceholder">
+        <strong>👈 Bấm vào 1 thẻ bất kỳ</strong>
+        Chi tiết, công thức tính, <em>Dùng khi nào</em>, <em>Lưu ý</em> và code mẫu sẽ đứng yên ở đây để bạn đọc thoải mái (không tự tắt khi rê chuột).
+      </div>
+      <div id="readerBody" style="display:none;">
+        <div class="popup-header">
+          <div class="popup-title" id="popupTitle"></div>
+          <div class="reader-top-actions">
+            <span class="popup-cat" id="popupCat"></span>
+            <button type="button" class="reader-close" id="closeReader" title="Đóng">&times;</button>
+          </div>
+        </div>
+        <div class="popup-desc" id="popupDesc"></div>
+        <div class="popup-when" id="popupWhen"></div>
+        <div class="popup-note" id="popupNote"></div>
+        <div class="reader-code-head">
+          <span class="popup-code-label">Ví dụ minh họa</span>
+          <button type="button" class="copy-css-btn" id="copyPopupCode">Copy code</button>
+        </div>
+        <pre class="popup-code" id="popupCode"></pre>
+      </div>
+    </aside>
   </div>
 
   <div class="practice-backdrop" id="practiceBackdrop" role="dialog" aria-modal="true">
@@ -1858,20 +2080,27 @@
     ];
 
     const filterBar = document.getElementById("filterBar");
+    const toolbar = document.getElementById("toolbar");
+    const workspaceShell = document.getElementById("workspaceShell");
     const contentRoot = document.getElementById("contentRoot");
     const searchInput = document.getElementById("searchInput");
     const emptyState = document.getElementById("emptyState");
 
-    const popup = document.getElementById("popup");
+    const readerPanel = document.getElementById("readerPanel");
+    const readerPlaceholder = document.getElementById("readerPlaceholder");
+    const readerBody = document.getElementById("readerBody");
+    const closeReaderBtn = document.getElementById("closeReader");
+    const copyPopupCodeBtn = document.getElementById("copyPopupCode");
     const popupTitle = document.getElementById("popupTitle");
     const popupCat = document.getElementById("popupCat");
     const popupDesc = document.getElementById("popupDesc");
     const popupNote = document.getElementById("popupNote");
     const popupCode = document.getElementById("popupCode");
 
+    let activeTab = "learn";
     let activeGroup = "all";
-    let hideTimer = null;
     let currentCard = null;
+    let selectedItemName = null;
 
     const GLOSSARY_TERMS = [
       {
@@ -1952,12 +2181,24 @@
     ];
 
     function renderFilters() {
+      filterBar.innerHTML = "";
       const allBtn = createFilterBtn("all", "Tất cả");
       filterBar.appendChild(allBtn);
       KNOWLEDGE_GROUPS.forEach((g) => {
         filterBar.appendChild(createFilterBtn(g.id, g.title));
       });
-      filterBar.appendChild(createFilterBtn("glossary", "Thuật ngữ chuyên ngành"));
+    }
+
+    function initMainTabs() {
+      document.querySelectorAll(".main-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeTab = btn.dataset.tab;
+          document.querySelectorAll(".main-tab").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          readerPanel.classList.remove("mobile-open");
+          renderContent();
+        });
+      });
     }
 
     function createFilterBtn(id, label) {
@@ -1978,98 +2219,128 @@
       contentRoot.innerHTML = "";
       let totalVisible = 0;
 
-      KNOWLEDGE_GROUPS.forEach((group) => {
-        if (activeGroup !== "all" && activeGroup !== group.id) return;
+      // Toggle layout shell & toolbar visibility per tab
+      const isLearn = activeTab === "learn";
+      const isLabs = activeTab === "labs";
+      const isPractice = activeTab === "practice";
 
-        const matched = group.items.filter((item) => {
-          if (!keyword) return true;
-          return (
-            item.name.toLowerCase().includes(keyword) ||
-            item.short.toLowerCase().includes(keyword) ||
-            item.desc.toLowerCase().includes(keyword)
-          );
-        });
+      workspaceShell.classList.toggle("has-reader", isLearn);
+      toolbar.style.display = isLabs ? "none" : "flex";
+      filterBar.style.display = isLearn ? "flex" : "none";
+      searchInput.placeholder = isPractice
+        ? "Tìm thuật ngữ: ví dụ viewport, cascade, BEM..."
+        : "Tìm nhanh: ví dụ form, flex, rem, position, table...";
 
-        if (matched.length === 0) return;
-        totalVisible += matched.length;
+      if (isLearn) {
+        KNOWLEDGE_GROUPS.forEach((group) => {
+          if (activeGroup !== "all" && activeGroup !== group.id) return;
 
-        const section = document.createElement("section");
-        section.className = "section-block";
-
-        const header = document.createElement("div");
-        header.className = "section-header";
-
-        const title = document.createElement("h2");
-        title.className = "section-title";
-        title.innerHTML = `${group.title} <span class="section-badge">${matched.length} mục</span>`;
-        header.appendChild(title);
-
-        const groupExercises = EXERCISES[group.id] || [];
-        if (groupExercises.length > 0) {
-          const doneCount = groupExercises.filter((ex) => solvedMap[ex.id]).length;
-          const pBtn = document.createElement("button");
-          pBtn.className = "practice-btn" + (doneCount === groupExercises.length ? " all-done" : "");
-          pBtn.textContent =
-            doneCount === groupExercises.length
-              ? `✓ Bài tập (${doneCount}/${groupExercises.length})`
-              : `💻 Bài tập thực hành (${doneCount}/${groupExercises.length})`;
-          pBtn.addEventListener("click", () => openPractice(group));
-          header.appendChild(pBtn);
-        }
-
-        section.appendChild(header);
-
-        const grid = document.createElement("div");
-        grid.className = "grid";
-
-        matched.forEach((item) => {
-          const card = document.createElement("div");
-          card.className = "topic-card";
-          card.tabIndex = 0;
-
-          const nameEl = document.createElement("div");
-          nameEl.className = "topic-name";
-          nameEl.textContent = item.name;
-
-          const shortEl = document.createElement("div");
-          shortEl.className = "topic-short";
-          shortEl.textContent = item.short;
-
-          card.appendChild(nameEl);
-          card.appendChild(shortEl);
-
-          card.addEventListener("mouseenter", () => showPopup(card, item, group.title));
-          card.addEventListener("mouseleave", scheduleHide);
-          card.addEventListener("focus", () => showPopup(card, item, group.title));
-          card.addEventListener("blur", scheduleHide);
-          card.addEventListener("click", (e) => {
-            e.stopPropagation();
-            showPopup(card, item, group.title);
+          const matched = group.items.filter((item) => {
+            if (!keyword) return true;
+            return (
+              item.name.toLowerCase().includes(keyword) ||
+              item.short.toLowerCase().includes(keyword) ||
+              item.desc.toLowerCase().includes(keyword)
+            );
           });
 
-          grid.appendChild(card);
+          if (matched.length === 0) return;
+          totalVisible += matched.length;
+
+          const section = document.createElement("section");
+          section.className = "section-block";
+
+          const header = document.createElement("div");
+          header.className = "section-header";
+
+          const title = document.createElement("h2");
+          title.className = "section-title";
+          title.innerHTML = `${group.title} <span class="section-badge">${matched.length} mục</span>`;
+          header.appendChild(title);
+          section.appendChild(header);
+
+          const grid = document.createElement("div");
+          grid.className = "grid";
+
+          matched.forEach((item) => {
+            const card = document.createElement("div");
+            card.className = "topic-card" + (selectedItemName === item.name ? " is-selected" : "");
+            card.tabIndex = 0;
+            if (selectedItemName === item.name) currentCard = card;
+
+            const nameEl = document.createElement("div");
+            nameEl.className = "topic-name";
+            nameEl.textContent = item.name;
+
+            const shortEl = document.createElement("div");
+            shortEl.className = "topic-short";
+            shortEl.textContent = item.short;
+
+            card.appendChild(nameEl);
+            card.appendChild(shortEl);
+
+            card.addEventListener("click", () => showPopup(card, item, group.title));
+            card.addEventListener("keydown", (e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                showPopup(card, item, group.title);
+              }
+            });
+
+            grid.appendChild(card);
+          });
+
+          section.appendChild(grid);
+          contentRoot.appendChild(section);
         });
+      }
 
-        section.appendChild(grid);
+      if (isLabs) {
+        totalVisible = 5;
+        const stack = document.createElement("div");
+        stack.className = "labs-stack";
+        stack.appendChild(buildBoxModelCard());
+        stack.appendChild(buildUnitConverterCard());
+        stack.appendChild(buildSpecificityCard());
+        stack.appendChild(buildBeforeAfterCard());
+        stack.appendChild(buildFlexPlaygroundCard());
+        contentRoot.appendChild(stack);
+      }
 
-        if (!keyword && group.id === "css-basic") {
-          section.appendChild(buildSpecificityCard());
-        }
-        if (!keyword && group.id === "css-box") {
-          section.appendChild(buildBoxModelCard());
-          section.appendChild(buildUnitConverterCard());
-        }
-        if (!keyword && group.id === "css-pos") {
-          section.appendChild(buildBeforeAfterCard());
-        }
-        if (!keyword && group.id === "css-layout") {
-          section.appendChild(buildFlexPlaygroundCard());
+      if (isPractice) {
+        if (!keyword) {
+          const exSec = document.createElement("section");
+          exSec.className = "section-block";
+          exSec.innerHTML = `<div class="section-header"><h2 class="section-title">Bài tập thực hành trực tiếp <span class="section-badge">Gõ code &amp; chấm ngay</span></h2></div>`;
+          const exGrid = document.createElement("div");
+          exGrid.className = "practice-overview-grid";
+          KNOWLEDGE_GROUPS.forEach((group) => {
+            const list = EXERCISES[group.id] || [];
+            if (!list.length) return;
+            const doneCount = list.filter((ex) => solvedMap[ex.id]).length;
+            const pCard = document.createElement("div");
+            pCard.className = "practice-card";
+            pCard.innerHTML = `
+              <div>
+                <h3>${group.title}</h3>
+                <p>${list.length} bài tập thực hành có khung xem trước &amp; chấm tự động.</p>
+              </div>
+            `;
+            const pBtn = document.createElement("button");
+            pBtn.className = "practice-btn" + (doneCount === list.length ? " all-done" : "");
+            pBtn.textContent =
+              doneCount === list.length
+                ? `✓ Đã xong (${doneCount}/${list.length})`
+                : `💻 Làm bài (${doneCount}/${list.length})`;
+            pBtn.addEventListener("click", () => openPractice(group));
+            pCard.appendChild(pBtn);
+            exGrid.appendChild(pCard);
+          });
+          exSec.appendChild(exGrid);
+          contentRoot.appendChild(exSec);
+          totalVisible += 1;
         }
 
-        contentRoot.appendChild(section);
-      });
-
-      if (activeGroup === "all" || activeGroup === "glossary") {
         const matchedTerms = GLOSSARY_TERMS.filter((t) => {
           if (!keyword) return true;
           return (
@@ -2468,10 +2739,10 @@
     }
 
     function showPopup(card, item, groupTitle) {
-      clearTimeout(hideTimer);
-      if (currentCard) currentCard.classList.remove("is-active");
+      if (currentCard) currentCard.classList.remove("is-selected");
       currentCard = card;
-      card.classList.add("is-active");
+      selectedItemName = item.name;
+      card.classList.add("is-selected");
 
       popupTitle.textContent = item.name;
       popupCat.textContent = groupTitle;
@@ -2517,56 +2788,36 @@
 
       popupCode.textContent = item.code;
 
-      popup.classList.add("visible");
-      positionPopup(card);
+      readerPlaceholder.style.display = "none";
+      readerBody.style.display = "block";
+      readerPanel.classList.add("mobile-open");
     }
 
-    function positionPopup(card) {
-      const rect = card.getBoundingClientRect();
-      const popRect = popup.getBoundingClientRect();
-      const margin = 12;
-
-      let left = rect.left;
-      if (left + popRect.width > window.innerWidth - margin) {
-        left = window.innerWidth - popRect.width - margin;
-      }
-      if (left < margin) left = margin;
-
-      let top = rect.bottom + 10;
-      if (top + popRect.height > window.innerHeight - margin) {
-        const aboveTop = rect.top - popRect.height - 10;
-        top = aboveTop >= margin ? aboveTop : Math.max(margin, window.innerHeight - popRect.height - margin);
-      }
-
-      popup.style.left = left + "px";
-      popup.style.top = top + "px";
-    }
-
-    function scheduleHide() {
-      clearTimeout(hideTimer);
-      hideTimer = setTimeout(() => {
-        popup.classList.remove("visible");
-        if (currentCard) {
-          currentCard.classList.remove("is-active");
-          currentCard = null;
-        }
-      }, 150);
-    }
-
-    popup.addEventListener("mouseenter", () => clearTimeout(hideTimer));
-    popup.addEventListener("mouseleave", scheduleHide);
-    document.addEventListener("click", () => {
-      popup.classList.remove("visible");
+    function closeReader() {
       if (currentCard) {
-        currentCard.classList.remove("is-active");
+        currentCard.classList.remove("is-selected");
         currentCard = null;
       }
-    });
-    window.addEventListener("scroll", () => {
-      if (popup.classList.contains("visible") && currentCard) {
-        positionPopup(currentCard);
+      selectedItemName = null;
+      readerBody.style.display = "none";
+      readerPlaceholder.style.display = "block";
+      readerPanel.classList.remove("mobile-open");
+    }
+
+    closeReaderBtn.addEventListener("click", closeReader);
+    copyPopupCodeBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(popupCode.textContent);
+        copyPopupCodeBtn.textContent = "Đã copy!";
+        setTimeout(() => (copyPopupCodeBtn.textContent = "Copy code"), 1400);
+      } catch (_) {
+        copyPopupCodeBtn.textContent = "Copy lỗi";
+        setTimeout(() => (copyPopupCodeBtn.textContent = "Copy code"), 1400);
       }
-    }, { passive: true });
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeReader();
+    });
 
     searchInput.addEventListener("input", renderContent);
 
@@ -3628,6 +3879,7 @@
       return card;
     }
 
+    initMainTabs();
     renderFilters();
     renderContent();
   </script>
