@@ -6,10 +6,12 @@
   <title>Tổng hợp kiến thức HTML &amp; CSS</title>
   <style>
     :root {
-      --bg: #f5f7fb;
+      --bg: #f6f8fc;
+      --dot-color: rgba(15, 23, 42, 0.065);
       --surface: #ffffff;
-      --surface-alt: #f0f4fa;
-      --text: #1e293b;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-body: #334155;
       --muted: #64748b;
       --border: #e2e8f0;
       --primary: #2563eb;
@@ -18,10 +20,30 @@
       --accent-soft: #f0fdfa;
       --warn: #b45309;
       --warn-soft: #fffbeb;
-      --code-bg: #0f172a;
+      --code-bg: #0b1120;
       --code-text: #e2e8f0;
-      --shadow: 0 18px 40px rgba(15, 23, 42, 0.16);
-      --radius: 14px;
+      --shadow: 0 20px 44px rgba(15, 23, 42, 0.14);
+      --radius: 15px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --dot-color: rgba(148, 163, 184, 0.12);
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --text: #f1f5f9;
+      --text-body: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #1e293b;
+      --primary: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --accent: #2dd4bf;
+      --accent-soft: rgba(20, 184, 166, 0.15);
+      --warn: #fbbf24;
+      --warn-soft: rgba(245, 158, 11, 0.14);
+      --code-bg: #020617;
+      --code-text: #e2e8f0;
+      --shadow: 0 20px 44px rgba(0, 0, 0, 0.5);
     }
 
     * {
@@ -32,40 +54,86 @@
 
     body {
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--dot-color) 1.2px, transparent 1.2px);
+      background-size: 22px 22px;
       color: var(--text);
       line-height: 1.6;
-      padding-bottom: 80px;
+      padding-bottom: 84px;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     header {
-      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      background:
+        radial-gradient(circle at 18% 20%, rgba(56, 189, 248, 0.25), transparent 42%),
+        radial-gradient(circle at 82% 15%, rgba(167, 139, 250, 0.28), transparent 45%),
+        linear-gradient(135deg, #0f172a 0%, #1e3a8a 52%, #312e81 100%);
       color: #fff;
-      padding: 36px 20px 30px;
+      padding: 20px 20px 44px;
       text-align: center;
+      position: relative;
+    }
+
+    .hero-top {
+      max-width: 1240px;
+      margin: 0 auto 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hero-progress {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(8px);
+      color: #f8fafc;
+    }
+
+    .theme-toggle {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: background 0.15s ease;
+    }
+
+    .theme-toggle:hover {
+      background: rgba(255, 255, 255, 0.26);
     }
 
     header h1 {
-      font-size: 1.9rem;
-      font-weight: 700;
+      font-size: 2.05rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
       margin-bottom: 8px;
     }
 
     header p {
-      font-size: 0.98rem;
-      opacity: 0.92;
-      max-width: 680px;
+      font-size: 0.96rem;
+      opacity: 0.88;
+      max-width: 640px;
       margin: 0 auto;
     }
 
     .toolbar {
       max-width: 1140px;
       margin: -22px auto 26px;
-      padding: 16px;
+      padding: 14px 16px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
@@ -82,15 +150,18 @@
       width: 100%;
       padding: 10px 14px;
       border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
       border-radius: 10px;
       font-size: 0.95rem;
       outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
     }
 
     .search-box input:focus {
+      background: var(--surface);
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
     }
 
     .filters {
@@ -102,11 +173,11 @@
     .filter-btn {
       border: 1px solid var(--border);
       background: var(--surface-alt);
-      color: var(--text);
+      color: var(--text-body);
       padding: 7px 13px;
       border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 500;
+      font-size: 0.84rem;
+      font-weight: 600;
       cursor: pointer;
       transition: all 0.15s ease;
     }
@@ -129,65 +200,159 @@
     }
 
     .section-block {
-      margin-bottom: 32px;
+      margin-bottom: 30px;
     }
 
     .section-title {
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 1.2rem;
-      font-weight: 700;
+      font-size: 1.18rem;
+      font-weight: 800;
       margin-bottom: 14px;
-      color: #0f172a;
+      color: var(--text);
     }
 
     .section-badge {
-      font-size: 0.78rem;
-      font-weight: 600;
+      font-size: 0.74rem;
+      font-weight: 700;
       padding: 3px 10px;
       border-radius: 999px;
-      background: var(--primary-soft);
-      color: var(--primary);
+      background: var(--g-soft, var(--primary-soft));
+      color: var(--g-color, var(--primary));
     }
 
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 12px;
+      gap: 13px;
     }
 
     .topic-card {
+      position: relative;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
+      border-top: 3px solid var(--g-color, var(--primary));
+      border-radius: 13px;
+      padding: 15px 16px;
       cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
       outline: none;
     }
 
     .topic-card:hover,
-    .topic-card:focus-visible,
-    .topic-card.is-active {
-      transform: translateY(-2px);
-      border-color: var(--primary);
-      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.12);
+    .topic-card:focus-visible {
+      transform: translateY(-3px);
+      border-color: var(--g-color, var(--primary));
+      box-shadow: 0 12px 24px -6px var(--g-glow, rgba(37, 99, 235, 0.22));
     }
 
     .topic-name {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: var(--primary);
-      margin-bottom: 4px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--g-color, var(--primary));
+      margin-bottom: 5px;
       word-break: break-word;
     }
 
     .topic-short {
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       color: var(--muted);
+      line-height: 1.45;
     }
+
+    /* Dark Mode compatibility for sub-components */
+    html[data-theme="dark"] .reader-panel,
+    html[data-theme="dark"] .anatomy-card,
+    html[data-theme="dark"] .glossary-wrap,
+    html[data-theme="dark"] .lab-card,
+    html[data-theme="dark"] .practice-card,
+    html[data-theme="dark"] .practice-modal {
+      border-color: #334155;
+    }
+    html[data-theme="dark"] .anatomy-card h3,
+    html[data-theme="dark"] .practice-card h3,
+    html[data-theme="dark"] .practice-top h3,
+    html[data-theme="dark"] .popup-title,
+    html[data-theme="dark"] .popup-key,
+    html[data-theme="dark"] .reader-placeholder strong {
+      color: #f8fafc;
+    }
+    html[data-theme="dark"] .glossary-table th,
+    html[data-theme="dark"] .uc-table th,
+    html[data-theme="dark"] .practice-top,
+    html[data-theme="dark"] .pane-label {
+      background: #1e293b;
+      color: #e2e8f0;
+      border-color: #334155;
+    }
+    html[data-theme="dark"] .glossary-table tbody tr:nth-child(even) {
+      background: rgba(30, 41, 59, 0.45);
+    }
+    html[data-theme="dark"] .glossary-table td,
+    html[data-theme="dark"] .uc-table td {
+      border-color: #1e293b;
+    }
+    html[data-theme="dark"] .term-example,
+    html[data-theme="dark"] .anatomy-legend code,
+    html[data-theme="dark"] .spec-col,
+    html[data-theme="dark"] .spec-result-bar,
+    html[data-theme="dark"] .bm-visual-wrap,
+    html[data-theme="dark"] .ba-stage,
+    html[data-theme="dark"] .flex-stage-wrap {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-color: #334155;
+    }
+    html[data-theme="dark"] .spec-input,
+    html[data-theme="dark"] .uc-field input,
+    html[data-theme="dark"] .ctrl-group select,
+    html[data-theme="dark"] .score-pill,
+    html[data-theme="dark"] .preset-chip,
+    html[data-theme="dark"] .bm-mode-btn,
+    html[data-theme="dark"] .ba-tab,
+    html[data-theme="dark"] .uc-table {
+      background: #1e293b;
+      color: #f1f5f9;
+      border-color: #334155;
+    }
+    html[data-theme="dark"] .popup-desc,
+    html[data-theme="dark"] .anatomy-legend,
+    html[data-theme="dark"] .uc-formula,
+    html[data-theme="dark"] .bm-readout {
+      color: #cbd5e1;
+    }
+    html[data-theme="dark"] .popup-preview-box {
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    html[data-theme="dark"] .reader-close {
+      background: #1e293b;
+      color: #cbd5e1;
+    }
+    html[data-theme="dark"] .main-tab {
+      color: #94a3b8;
+    }
+    html[data-theme="dark"] .main-tab.active {
+      color: #fff;
+    }
+    html[data-theme="dark"] .popup-when {
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+    }
+    html[data-theme="dark"] .jargon-tip {
+      color: #93c5fd;
+      border-bottom-color: #60a5fa;
+    }
+
+    /* Syntax Highlighting */
+    .hl-com { color: #64748b; font-style: italic; }
+    .hl-tag { color: #7dd3fc; }
+    .hl-prop { color: #6ee7b7; }
+    .hl-str { color: #fcd34d; }
+    .hl-num { color: #f472b6; }
 
     /* Floating Popup */
     .popup {
@@ -1659,6 +1824,10 @@
 </head>
 <body>
   <header>
+    <div class="hero-top">
+      <span class="hero-progress" id="heroProgress">🎯 0/13 bài tập hoàn thành</span>
+      <button type="button" class="theme-toggle" id="themeToggle">🌙 Chế độ tối</button>
+    </div>
     <h1>Bảng tổng hợp kiến thức HTML &amp; CSS</h1>
     <p>Chọn tab để học gọn gàng: bấm vào thẻ để mở khung đọc cố định bên phải, thử trực quan, hoặc làm bài tập live.</p>
   </header>
@@ -2309,13 +2478,17 @@
 
           const section = document.createElement("section");
           section.className = "section-block";
+          const meta = GROUP_META[group.id] || { icon: "📘", color: "#2563eb", soft: "#eff6ff", glow: "rgba(37,99,235,0.2)" };
+          section.style.setProperty("--g-color", meta.color);
+          section.style.setProperty("--g-soft", meta.soft);
+          section.style.setProperty("--g-glow", meta.glow);
 
           const header = document.createElement("div");
           header.className = "section-header";
 
           const title = document.createElement("h2");
           title.className = "section-title";
-          title.innerHTML = `${group.title} <span class="section-badge">${matched.length} mục</span>`;
+          title.innerHTML = `<span>${meta.icon}</span><span>${group.title}</span> <span class="section-badge">${matched.length} mục</span>`;
           header.appendChild(title);
           section.appendChild(header);
 
@@ -2991,7 +3164,7 @@
         popupNote.appendChild(document.createTextNode(item.note));
       }
 
-      popupCode.textContent = item.code;
+      popupCode.innerHTML = highlightCode(item.code);
 
       const previewWrap = document.getElementById("popupPreviewWrap");
       const previewEl = document.getElementById("popupPreview");
@@ -3381,6 +3554,7 @@
         checkFeedback.textContent = "🎉 Chính xác! Bạn đã hoàn thành " + ex.title + ".";
         renderPracticeTabs();
         renderContent();
+        updateHeroProgress();
       } else {
         checkFeedback.className = "check-feedback fail";
         checkFeedback.textContent = "Chưa đạt: " + errorMsg;
@@ -4095,6 +4269,73 @@
       return card;
     }
 
+    const GROUP_META = {
+      "html-basic": { icon: "🧱", color: "#ea580c", soft: "rgba(234,88,12,0.12)", glow: "rgba(234,88,12,0.22)" },
+      "html-form":  { icon: "📝", color: "#0d9488", soft: "rgba(13,148,136,0.12)", glow: "rgba(13,148,136,0.22)" },
+      "css-basic":  { icon: "🎨", color: "#2563eb", soft: "rgba(37,99,235,0.12)", glow: "rgba(37,99,235,0.22)" },
+      "css-box":    { icon: "📦", color: "#7c3aed", soft: "rgba(124,58,237,0.12)", glow: "rgba(124,58,237,0.22)" },
+      "css-pos":    { icon: "📌", color: "#db2777", soft: "rgba(219,39,119,0.12)", glow: "rgba(219,39,119,0.22)" },
+      "css-layout": { icon: "📐", color: "#059669", soft: "rgba(5,150,105,0.12)", glow: "rgba(5,150,105,0.22)" }
+    };
+
+    function escapeHtml(s) {
+      return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function highlightCode(raw) {
+      let html = escapeHtml(raw || "");
+      // Comments (CSS & HTML)
+      html = html.replace(/(\/\*[\s\S]*?\*\/|&lt;!--[\s\S]*?--&gt;)/g, '<span class="hl-com">$1</span>');
+      // Quoted strings
+      html = html.replace(/("[^"\n]*"|'[^'\n]*')/g, '<span class="hl-str">$1</span>');
+      // HTML tags
+      html = html.replace(/(&lt;\/?[a-zA-Z0-9-]+)/g, '<span class="hl-tag">$1</span>');
+      // CSS properties (word-with-dash before colon at start of line or after { ;)
+      html = html.replace(/(^|[\s{;])([a-z-]+)(\s*:)/gm, '$1<span class="hl-prop">$2</span>$3');
+      // Numbers with CSS units
+      html = html.replace(/\b(\d+(?:\.\d+)?(?:px|rem|em|vh|vw|dvh|svh|lvh|fr|%)?)\b/g, (m, _g, off, str) => {
+        const prev = str.slice(Math.max(0, off - 12), off);
+        if (prev.includes("hl-")) return m;
+        return '<span class="hl-num">' + m + '</span>';
+      });
+      return html;
+    }
+
+    function updateHeroProgress() {
+      const el = document.getElementById("heroProgress");
+      if (!el) return;
+      let total = 0;
+      let done = 0;
+      Object.values(EXERCISES).forEach((arr) => {
+        total += arr.length;
+        arr.forEach((ex) => { if (solvedMap[ex.id]) done++; });
+      });
+      el.textContent = `🎯 ${done}/${total} bài tập hoàn thành`;
+    }
+
+    function initThemeToggle() {
+      const btn = document.getElementById("themeToggle");
+      const saved = localStorage.getItem("html_css_theme");
+      if (saved === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+        btn.textContent = "☀️ Chế độ sáng";
+      }
+      btn.addEventListener("click", () => {
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        if (isDark) {
+          document.documentElement.removeAttribute("data-theme");
+          localStorage.setItem("html_css_theme", "light");
+          btn.textContent = "🌙 Chế độ tối";
+        } else {
+          document.documentElement.setAttribute("data-theme", "dark");
+          localStorage.setItem("html_css_theme", "dark");
+          btn.textContent = "☀️ Chế độ sáng";
+        }
+      });
+    }
+
+    initThemeToggle();
+    updateHeroProgress();
     initMainTabs();
     renderFilters();
     renderContent();
