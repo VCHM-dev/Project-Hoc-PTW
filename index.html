@@ -452,6 +452,45 @@
       overflow-x: auto;
     }
 
+    .reader-code-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .reader-code-editor {
+      display: none;
+      width: 100%;
+      min-height: 155px;
+      background: var(--code-bg);
+      color: var(--code-text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      padding: 10px 12px;
+      border: 1px solid #3b82f6;
+      border-radius: 10px;
+      resize: vertical;
+      outline: none;
+    }
+
+    .reader-live-frame {
+      display: none;
+      width: 100%;
+      min-height: 118px;
+      border: 1px solid #93c5fd;
+      border-radius: 10px;
+      background: #fff;
+      margin-top: 6px;
+    }
+
+    .edit-hint {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 4px;
+      display: none;
+    }
+
     .popup.visible {
       opacity: 1;
       pointer-events: auto;
@@ -1869,12 +1908,19 @@
         <div class="popup-note" id="popupNote"></div>
         <div class="reader-code-head">
           <span class="popup-code-label">Ví dụ minh họa</span>
-          <button type="button" class="copy-css-btn" id="copyPopupCode">Copy code</button>
+          <div class="reader-code-actions">
+            <button type="button" class="copy-css-btn" id="toggleEditCode">✏️ Sửa thử</button>
+            <button type="button" class="copy-css-btn" id="resetEditCode" style="display:none;">↺ Đặt lại</button>
+            <button type="button" class="copy-css-btn" id="copyPopupCode">Copy code</button>
+          </div>
         </div>
         <pre class="popup-code" id="popupCode"></pre>
+        <textarea class="reader-code-editor" id="popupCodeEditor" spellcheck="false"></textarea>
+        <div class="edit-hint" id="editHint">Gõ sửa code trực tiếp ở ô trên (hỗ trợ phím <code>Tab</code>) — khung bên dưới tự cập nhật ngay!</div>
         <div class="popup-preview-wrap" id="popupPreviewWrap">
           <div class="popup-code-label">👁 Kết quả hiển thị thật</div>
           <div class="popup-preview-box" id="popupPreview"></div>
+          <iframe class="reader-live-frame" id="popupLiveFrame" sandbox="allow-same-origin"></iframe>
         </div>
       </div>
     </aside>
@@ -3165,6 +3211,9 @@
       }
 
       popupCode.innerHTML = highlightCode(item.code);
+      currentItemRef = item;
+      popupCodeEditor.value = item.code;
+      exitCodeEditMode();
 
       const previewWrap = document.getElementById("popupPreviewWrap");
       const previewEl = document.getElementById("popupPreview");
@@ -3182,6 +3231,123 @@
       readerPanel.classList.add("mobile-open");
     }
 
+    const popupCodeEditor = document.getElementById("popupCodeEditor");
+    const popupLiveFrame = document.getElementById("popupLiveFrame");
+    const toggleEditCodeBtn = document.getElementById("toggleEditCode");
+    const resetEditCodeBtn = document.getElementById("resetEditCode");
+    const editHintEl = document.getElementById("editHint");
+    let currentItemRef = null;
+    let isEditingCode = false;
+
+    const LIVE_HTML_TEMPLATES = {
+      "Tag, .Class, #ID, *": `<button class="btn">Nút .btn</button><div id="header" style="background:#f1f5f9;padding:6px 10px;margin-top:6px;">#header</div>`,
+      "Specificity (Độ ưu tiên)": `<h3 id="title" class="heading">Tiêu đề so sánh độ ưu tiên</h3>`,
+      "Bộ chọn kết hợp": `<nav><a href="#">Trang chủ</a> | <a href="#">Liên hệ</a></nav><section><p>Đoạn văn trong section.</p></section><button class="sale hot btn primary">Nút kết hợp</button>`,
+      "Biến CSS (--var & var())": `<h1>Tiêu đề dùng biến CSS</h1>`,
+      "Typography & Color": `<body><p>Đoạn văn mẫu dễ đọc tiếng Việt.</p><nav><a href="#">Trang chủ</a></nav></body>`,
+      "CSS Nesting": `<div class="card"><h2>Thẻ Card (rê chuột thử)</h2></div>`,
+      ":has() Selector": `<label class="card" style="display:inline-block;padding:8px 12px;border:1px solid #cbd5e1;border-radius:8px;cursor:pointer;"><input type="checkbox"> Tick chọn để đổi màu thẻ cha</label>`,
+      "px (Pixels)": `<div class="card" style="padding:10px;">Thẻ .card mẫu</div>`,
+      "rem vs em": `<h1>Tiêu đề h1</h1><footer>Chân trang footer</footer>`,
+      "%, vw, vh": `<section style="background:#dbeafe;padding:8px;">section</section><div class="hero" style="background:#eff6ff;padding:8px;margin-top:6px;">.hero</div>`,
+      "padding, border, margin": `<div class="book-card"><strong>Thẻ .book-card</strong><p style="margin:4px 0 0;">Chỉnh padding / border / radius để thấy thay đổi!</p></div>`,
+      "box-sizing: border-box": `<div style="width:180px;padding:18px;border:4px solid #2563eb;background:#eff6ff;">Hộp width 180px</div>`,
+      "dvh, svh, lvh": `<div class="full-screen" style="background:#dbeafe;padding:10px;">.full-screen</div>`,
+      "clamp(min, val, max)": `<h1>Tiêu đề co giãn clamp()</h1>`,
+      "position: static, relative, absolute": `<div class="book-card" style="background:#fffbf5;border:1px solid #d9d2c5;padding:14px;border-radius:8px;"><strong>Ngọn Đèn Bên Hiên</strong><p class="badge" style="background:#b5462a;color:#fff;padding:2px 8px;border-radius:99px;font-size:12px;">Bán chạy</p></div>`,
+      "position: fixed & sticky": `<header>Header dính (cuộn xuống ↓)</header><div style="height:180px;padding-top:10px;">Nội dung 1<br><br>Nội dung 2<br><br>Nội dung 3<br><br>Nội dung 4</div>`,
+      "z-index & Stacking Context": `<header style="padding:6px;">Header (sticky)</header><div class="book-card" style="background:#dbeafe;padding:18px;margin-top:-6px;">.book-card</div>`,
+      "Pseudo-classes (:hover...)": `<button class="btn" style="padding:8px 14px;background:#2563eb;color:#fff;border:none;border-radius:6px;cursor:pointer;">Rê chuột vào tôi</button>`,
+      "Pseudo-elements (::before, ::after)": `<span class="hot">Khóa học hay</span>`,
+      "Background CSS": `<div class="banner" style="padding:22px;background:#dbeafe;border-radius:8px;font-weight:700;">.banner</div>`,
+      "display: flex": `<nav><ul><li>Trang chủ</li><li>Đặt sách</li><li>Giờ mở cửa</li></ul></nav>`,
+      "flex-direction & flex-flow": `<div class="list"><span style="background:#dbeafe;padding:4px 10px;border-radius:6px;">Tản văn</span><span style="background:#dbeafe;padding:4px 10px;border-radius:6px;">Du ký</span><span style="background:#dbeafe;padding:4px 10px;border-radius:6px;">Truyện</span></div>`,
+      "justify-content & align-items": `<header style="background:#eff6ff;padding:8px 12px;border-radius:8px;"><strong>Logo</strong><span>Menu</span></header>`,
+      "flex-wrap: wrap": `<div class="genre-list"><span style="background:#f1f5f9;padding:4px 10px;border-radius:6px;">Tản văn</span><span style="background:#f1f5f9;padding:4px 10px;border-radius:6px;">Du ký</span><span style="background:#f1f5f9;padding:4px 10px;border-radius:6px;">Ẩm thực</span><span style="background:#f1f5f9;padding:4px 10px;border-radius:6px;">Kỹ năng</span></div>`,
+      "gap, row-gap, column-gap": `<div class="genre-list"><span style="background:#dbeafe;padding:6px 10px;border-radius:6px;">Ô 1</span><span style="background:#dbeafe;padding:6px 10px;border-radius:6px;">Ô 2</span><span style="background:#dbeafe;padding:6px 10px;border-radius:6px;">Ô 3</span></div>`,
+      "flex: 1 (grow, shrink, basis)": `<div class="search-form"><input placeholder="Ô nhập tự giãn"><button>Tìm</button></div>`,
+      "display: grid": `<div class="grid"><div style="background:#dbeafe;padding:10px;text-align:center;border-radius:6px;">1</div><div style="background:#dbeafe;padding:10px;text-align:center;border-radius:6px;">2</div><div style="background:#dbeafe;padding:10px;text-align:center;border-radius:6px;">3</div></div>`,
+      "@media queries": `<div class="grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;"><div style="background:#dbeafe;padding:8px;text-align:center;">1</div><div style="background:#dbeafe;padding:8px;text-align:center;">2</div><div style="background:#dbeafe;padding:8px;text-align:center;">3</div></div>`,
+      "@container": `<div class="wrapper"><div class="card" style="display:flex;gap:8px;"><div style="background:#dbeafe;padding:8px;">Ô A</div><div style="background:#fef3c7;padding:8px;">Ô B</div></div></div>`
+    };
+
+    function exitCodeEditMode() {
+      isEditingCode = false;
+      popupCode.style.display = "block";
+      popupCodeEditor.style.display = "none";
+      editHintEl.style.display = "none";
+      resetEditCodeBtn.style.display = "none";
+      popupLiveFrame.style.display = "none";
+      document.getElementById("popupPreview").style.display = "block";
+      toggleEditCodeBtn.textContent = "✏️ Sửa thử";
+    }
+
+    function updateReaderLivePreview() {
+      const doc = popupLiveFrame.contentDocument;
+      if (!doc || !currentItemRef) return;
+      const code = popupCodeEditor.value;
+      const isHtml = /^\s*</.test(code) || /<(table|h1|h2|p|ul|ol|form|label|input|select|textarea|button|header|nav|main|footer|article|section|aside|div|span|dialog|blockquote|a|img)/i.test(code);
+      const baseCss = `
+        body { font-family: system-ui, -apple-system, sans-serif; padding: 10px; margin: 0; font-size: 14px; color: #1e293b; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #cbd5e1; padding: 5px 8px; }
+        th { background: #eff6ff; }
+        caption { font-weight: 700; margin-bottom: 4px; }
+        tfoot td { background: #f8fafc; color: #64748b; text-align: center; }
+        blockquote { margin: 0; padding: 6px 12px; border-left: 3px solid #2563eb; background: #f8fafc; }
+      `;
+      let bodyHtml = "";
+      if (isHtml) {
+        bodyHtml = `<style>${baseCss}</style>${code}`;
+      } else {
+        const tmpl = LIVE_HTML_TEMPLATES[currentItemRef.name] || `<div class="demo">Nội dung mẫu</div>`;
+        bodyHtml = `<style>${baseCss}\n${code}</style>${tmpl}`;
+      }
+      doc.open();
+      doc.write(`<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"></head><body>${bodyHtml}</body></html>`);
+      doc.close();
+    }
+
+    toggleEditCodeBtn.addEventListener("click", () => {
+      if (!currentItemRef) return;
+      isEditingCode = !isEditingCode;
+      const previewWrap = document.getElementById("popupPreviewWrap");
+      const staticPreview = document.getElementById("popupPreview");
+      if (isEditingCode) {
+        popupCode.style.display = "none";
+        popupCodeEditor.style.display = "block";
+        editHintEl.style.display = "block";
+        resetEditCodeBtn.style.display = "inline-block";
+        staticPreview.style.display = "none";
+        popupLiveFrame.style.display = "block";
+        previewWrap.classList.add("visible");
+        toggleEditCodeBtn.textContent = "Xem màu code";
+        updateReaderLivePreview();
+        popupCodeEditor.focus();
+      } else {
+        popupCode.innerHTML = highlightCode(popupCodeEditor.value);
+        exitCodeEditMode();
+      }
+    });
+
+    resetEditCodeBtn.addEventListener("click", () => {
+      if (!currentItemRef) return;
+      popupCodeEditor.value = currentItemRef.code;
+      updateReaderLivePreview();
+    });
+
+    popupCodeEditor.addEventListener("input", updateReaderLivePreview);
+    popupCodeEditor.addEventListener("keydown", (e) => {
+      if (e.key === "Tab") {
+        e.preventDefault();
+        const start = popupCodeEditor.selectionStart;
+        const end = popupCodeEditor.selectionEnd;
+        popupCodeEditor.value = popupCodeEditor.value.substring(0, start) + "  " + popupCodeEditor.value.substring(end);
+        popupCodeEditor.selectionStart = popupCodeEditor.selectionEnd = start + 2;
+        updateReaderLivePreview();
+      }
+    });
+
     function closeReader() {
       if (currentCard) {
         currentCard.classList.remove("is-selected");
@@ -3196,7 +3362,8 @@
     closeReaderBtn.addEventListener("click", closeReader);
     copyPopupCodeBtn.addEventListener("click", async () => {
       try {
-        await navigator.clipboard.writeText(popupCode.textContent);
+        const textToCopy = isEditingCode ? popupCodeEditor.value : (popupCodeEditor.value || popupCode.textContent);
+        await navigator.clipboard.writeText(textToCopy);
         copyPopupCodeBtn.textContent = "Đã copy!";
         setTimeout(() => (copyPopupCodeBtn.textContent = "Copy code"), 1400);
       } catch (_) {
