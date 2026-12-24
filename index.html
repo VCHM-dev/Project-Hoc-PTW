@@ -231,6 +231,42 @@
       font-weight: 700;
     }
 
+    .note-compare {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+    }
+
+    .note-line {
+      padding: 4px 8px;
+      border-radius: 6px;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+
+    .note-bad {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .note-good {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .note-demo-box {
+      margin-top: 8px;
+      background: #fff;
+      border: 1px solid #fcd34d;
+      border-radius: 8px;
+      padding: 8px 10px;
+      color: #1e293b;
+      font-size: 0.8rem;
+    }
+
     .popup.visible {
       opacity: 1;
       pointer-events: auto;
@@ -2738,6 +2774,67 @@
       targetEl.appendChild(ul);
     }
 
+    const NOTE_DEMOS = {
+      "padding, border, margin": {
+        text: "Viền bắt buộc phải ghi kiểu nét (như solid) thì mới hiện ra — quên chữ này là đường viền biến mất luôn.",
+        bad: "border: 2px #2563eb;  (thiếu solid → không thấy viền)",
+        good: "border: 2px solid #2563eb;  (hiện viền rõ ràng)",
+        html: `
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <div style="background:#f1f5f9;padding:8px;text-align:center;border-radius:6px;font-size:0.75rem;">Thiếu <code>solid</code><br><span style="color:#64748b;">(mất viền!)</span></div>
+            <div style="background:#eff6ff;padding:8px;text-align:center;border:2px solid #2563eb;border-radius:6px;font-size:0.75rem;">Có <code>solid</code><br><span style="color:#1e40af;">(rõ viền)</span></div>
+          </div>
+        `
+      },
+      "display: flex": {
+        text: "Muốn các nút/mục nằm ngang thì phải đặt flex lên THẺ CHA trực tiếp (vd: ul), không đặt nhầm lên từng thẻ con (li).",
+        bad: "nav li { display: flex; }  (vẫn xếp dọc)",
+        good: "nav ul { display: flex; padding: 0; list-style: none; }",
+        html: `
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:0.74rem;">
+            <div style="background:#fef2f2;padding:6px 8px;border-radius:6px;">
+              <div style="color:#991b1b;font-weight:700;margin-bottom:2px;">❌ Sai (trên li)</div>
+              <div>• Trang chủ<br>• Sản phẩm<br>• Liên hệ</div>
+            </div>
+            <div style="background:#ecfdf5;padding:6px 8px;border-radius:6px;">
+              <div style="color:#166534;font-weight:700;margin-bottom:4px;">✅ Đúng (trên ul)</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;font-weight:600;"><span>Trang chủ</span><span>Sản phẩm</span></div>
+            </div>
+          </div>
+        `
+      },
+      "<strong>, <b>, <em>, <i>": {
+        text: "Mắt người nhìn thấy giống nhau, nhưng máy đọc màn hình sẽ đọc nhấn giọng hơn với <strong> và <em>.",
+        html: `
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:0.78rem;">
+            <div style="background:#f8fafc;padding:5px 8px;border-radius:6px;"><strong>strong</strong> — quan trọng thật</div>
+            <div style="background:#f8fafc;padding:5px 8px;border-radius:6px;"><b>b</b> — đậm cho dễ thấy</div>
+            <div style="background:#f8fafc;padding:5px 8px;border-radius:6px;"><em>em</em> — nhấn giọng đọc</div>
+            <div style="background:#f8fafc;padding:5px 8px;border-radius:6px;"><i>i</i> — thuật ngữ / ngoại ngữ</div>
+          </div>
+        `
+      },
+      "position: static, relative, absolute": {
+        text: "Thẻ <p> mặc định luôn có khoảng hở phía trên (margin). Ghim nhãn <p class=\"badge\"> lên góc mà quên xóa margin: 0 là nhãn bị tụt xuống.",
+        bad: ".badge { position: absolute; top: 8px; right: 8px; }",
+        good: ".badge { position: absolute; top: 8px; right: 8px; margin: 0; }",
+        html: `
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:0.74rem;">
+            <div style="position:relative;height:56px;background:#fef2f2;border:1px solid #fecaca;border-radius:6px;padding:8px;">
+              <span>Thẻ sách</span>
+              <span style="position:absolute;top:18px;right:6px;background:#dc2626;color:#fff;padding:1px 6px;border-radius:99px;font-size:0.65rem;">HOT</span>
+              <div style="font-size:0.65rem;color:#991b1b;margin-top:8px;">❌ Bị tụt xuống</div>
+            </div>
+            <div style="position:relative;height:56px;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:6px;padding:8px;">
+              <span>Thẻ sách</span>
+              <span style="position:absolute;top:6px;right:6px;background:#059669;color:#fff;padding:1px 6px;border-radius:99px;font-size:0.65rem;">HOT</span>
+              <div style="font-size:0.65rem;color:#166534;margin-top:8px;">✅ Sát góc đẹp</div>
+            </div>
+          </div>
+        `
+      }
+    };
+
     function showPopup(card, item, groupTitle) {
       if (currentCard) currentCard.classList.remove("is-selected");
       currentCard = card;
@@ -2781,10 +2878,41 @@
       }
 
       popupNote.innerHTML = "";
-      const noteLbl = document.createElement("strong");
-      noteLbl.textContent = "Lưu ý: ";
-      popupNote.appendChild(noteLbl);
-      popupNote.appendChild(document.createTextNode(item.note));
+      const noteDemo = NOTE_DEMOS[item.name];
+      if (noteDemo) {
+        const noteLbl = document.createElement("strong");
+        noteLbl.textContent = "Lưu ý dễ hiểu: ";
+        popupNote.appendChild(noteLbl);
+        popupNote.appendChild(document.createTextNode(noteDemo.text));
+        if (noteDemo.bad || noteDemo.good) {
+          const cmp = document.createElement("div");
+          cmp.className = "note-compare";
+          if (noteDemo.bad) {
+            const b = document.createElement("div");
+            b.className = "note-line note-bad";
+            b.textContent = "❌ " + noteDemo.bad;
+            cmp.appendChild(b);
+          }
+          if (noteDemo.good) {
+            const g = document.createElement("div");
+            g.className = "note-line note-good";
+            g.textContent = "✅ " + noteDemo.good;
+            cmp.appendChild(g);
+          }
+          popupNote.appendChild(cmp);
+        }
+        if (noteDemo.html) {
+          const demo = document.createElement("div");
+          demo.className = "note-demo-box";
+          demo.innerHTML = noteDemo.html;
+          popupNote.appendChild(demo);
+        }
+      } else {
+        const noteLbl = document.createElement("strong");
+        noteLbl.textContent = "Lưu ý: ";
+        popupNote.appendChild(noteLbl);
+        popupNote.appendChild(document.createTextNode(item.note));
+      }
 
       popupCode.textContent = item.code;
 
