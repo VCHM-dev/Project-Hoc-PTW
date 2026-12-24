@@ -1793,15 +1793,15 @@
           {
             name: "flex-direction & flex-flow",
             short: "Đổi hướng xếp hàng/cột & viết gọn",
-            desc: "row (mặc định): ngang từ trái sang phải; row-reverse: ngang từ phải sang trái; column: dọc từ trên xuống dưới; column-reverse: dọc từ dưới lên trên; flex-flow: viết gọn cả hướng và xuống dòng (vd: flex-flow: row wrap;).",
+            desc: "row (mặc định): ngang theo hướng chữ (trái→phải ở LTR); row-reverse: ngang ngược chiều; column: dọc từ trên xuống dưới; column-reverse: dọc từ dưới lên trên; flex-flow: viết gọn cả hướng và xuống dòng (vd: flex-flow: row wrap;).",
             note: "row-reverse / column-reverse chỉ đổi hiển thị, không đổi thứ tự HTML/phím Tab — muốn đổi thứ tự đọc thì phải sửa HTML.",
             code: ".list {\n  display: flex;\n  flex-flow: row wrap;\n}"
           },
           {
             name: "justify-content & align-items",
             short: "Căn chỉnh trục chính, trục phụ & align-content",
-            desc: "justify-content (chia chỗ trống trục chính): flex-start, center, flex-end, space-between (2 mép = 0), space-around (mép = nửa giữa), space-evenly (tất cả bằng nhau); align-items (trục phụ): stretch (mặc định), flex-start, center, flex-end, baseline (thẳng chân chữ); align-content: chia khoảng giữa nhiều dòng khi có flex-wrap: wrap và cha cao hơn tổng các dòng.",
-            note: "Khi align-items: center không đổi gì, hãy mở DevTools kiểm tra xem cha có thực sự cao hơn con không (vd: header vs nav ul).",
+            desc: "justify-content (chia chỗ trống trục chính): flex-start, center, flex-end, space-between (2 mép = 0), space-around (mép = nửa giữa), space-evenly (tất cả bằng nhau); align-items (trục phụ): stretch (mặc định), flex-start, center, flex-end, baseline (thẳng chân chữ); align-content (chỉ chạy khi có nhiều dòng flex-wrap: wrap): stretch, flex-start, flex-end, center, space-between, space-around.",
+            note: "align-content không có tác dụng nếu chỉ có 1 dòng flex item. Khi align-items: center không đổi gì, hãy mở DevTools kiểm tra xem cha có cao hơn con không.",
             code: "header {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: space-between;\n  align-items: center;\n}"
           },
           {
@@ -2946,6 +2946,7 @@
       justify: "center",
       align: "center",
       wrap: "nowrap",
+      alignContent: "stretch",
       gap: 12,
       count: 4
     };
@@ -3160,6 +3161,7 @@
               <option value="flex-start">flex-start (sát mép đầu)</option>
               <option value="center">center (canh giữa)</option>
               <option value="flex-end">flex-end (sát mép cuối)</option>
+              <option value="baseline">baseline (thẳng chân chữ)</option>
             </select>
           </div>
           <div class="ctrl-group">
@@ -3167,10 +3169,22 @@
             <select id="flexWrap">
               <option value="nowrap">nowrap (ép chung 1 dòng)</option>
               <option value="wrap">wrap (tự xuống dòng)</option>
+              <option value="wrap-reverse">wrap-reverse (đẩy dòng mới lên trên)</option>
             </select>
           </div>
           <div class="ctrl-group">
-            <label for="flexGap">5. Khoảng cách (gap): <span id="flexGapVal">12px</span></label>
+            <label for="flexAlignContent">5. Nhiều dòng (align-content)</label>
+            <select id="flexAlignContent">
+              <option value="stretch">stretch (mặc định)</option>
+              <option value="flex-start">flex-start (dồn lên trên)</option>
+              <option value="center">center (gom giữa)</option>
+              <option value="flex-end">flex-end (dồn xuống dưới)</option>
+              <option value="space-between">space-between (dạt 2 mép)</option>
+              <option value="space-around">space-around (đều quanh dòng)</option>
+            </select>
+          </div>
+          <div class="ctrl-group">
+            <label for="flexGap">6. Khoảng cách (gap): <span id="flexGapVal">12px</span></label>
             <input type="range" id="flexGap" min="0" max="32" step="2" value="12" />
           </div>
         </div>
@@ -3191,6 +3205,7 @@
       const justEl = card.querySelector("#flexJustify");
       const alignEl = card.querySelector("#flexAlign");
       const wrapEl = card.querySelector("#flexWrap");
+      const alignContentEl = card.querySelector("#flexAlignContent");
       const gapEl = card.querySelector("#flexGap");
       const gapVal = card.querySelector("#flexGapVal");
       const stage = card.querySelector("#flexStage");
@@ -3203,6 +3218,7 @@
       justEl.value = flexState.justify;
       alignEl.value = flexState.align;
       wrapEl.value = flexState.wrap;
+      alignContentEl.value = flexState.alignContent;
       gapEl.value = flexState.gap;
 
       function updateFlex() {
@@ -3210,6 +3226,7 @@
         flexState.justify = justEl.value;
         flexState.align = alignEl.value;
         flexState.wrap = wrapEl.value;
+        flexState.alignContent = alignContentEl.value;
         flexState.gap = Number(gapEl.value);
 
         gapVal.textContent = flexState.gap + "px";
@@ -3217,6 +3234,7 @@
         stage.style.justifyContent = flexState.justify;
         stage.style.alignItems = flexState.align;
         stage.style.flexWrap = flexState.wrap;
+        stage.style.alignContent = flexState.alignContent;
         stage.style.gap = flexState.gap + "px";
 
         const isRow = flexState.direction.startsWith("row");
@@ -3244,11 +3262,12 @@
   justify-content: ${flexState.justify};
   align-items: ${flexState.align};
   flex-wrap: ${flexState.wrap};
+  align-content: ${flexState.alignContent};
   gap: ${flexState.gap}px;
 }`;
       }
 
-      [dirEl, justEl, alignEl, wrapEl, gapEl].forEach((el) => el.addEventListener("input", updateFlex));
+      [dirEl, justEl, alignEl, wrapEl, alignContentEl, gapEl].forEach((el) => el.addEventListener("input", updateFlex));
       card.querySelectorAll(".flex-preset").forEach((chip) => {
         chip.addEventListener("click", () => {
           dirEl.value = chip.dataset.dir;
